@@ -829,14 +829,49 @@
     const STORAGE_KEY = 'nsca_cpt_tracker_v2';
     const QUIZ_GATES_KEY = 'nsca_cpt_quiz_gates_v1';
 
-    const CHAPTER_QUIZZES = {
-      ch1: {
-        slug: 'nsca_cpt_chapter_1_vocabulary_quiz_flashcards.html',
-        label: 'Ch. 1 Quiz & Flashcards',
-        chapterLabel: 'Ch. 1',
-        requiredPct: 85
+    const CHAPTER_QUIZZES = {};
+    DEFAULT_CURRICULUM.forEach(ch => {
+      const isCh1 = ch.id === 'ch1';
+      CHAPTER_QUIZZES[ch.id] = {
+        chapterId: ch.id,
+        chapterLabel: ch.number,
+        label: `${ch.number} Quiz & Flashcards`,
+        requiredPct: 85,
+        hasQuestions: isCh1,
+        questionCount: isCh1 ? 71 : 0,
+        standaloneSlug: isCh1 ? 'nsca_cpt_chapter_1_vocabulary_quiz_flashcards.html' : null,
+        viewerHref: isCh1
+          ? '/study/nsca_cpt_chapter_1_vocabulary_quiz_flashcards.html'
+          : `/study/lab/${ch.id}`
+      };
+    });
+
+    async function syncLiveQuizCatalog() {
+      try {
+        const res = await fetch('/api/study/catalog', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !Array.isArray(data.chapters)) return;
+
+        data.chapters.forEach(entry => {
+          if (CHAPTER_QUIZZES[entry.chapterId]) {
+            CHAPTER_QUIZZES[entry.chapterId] = {
+              ...CHAPTER_QUIZZES[entry.chapterId],
+              hasQuestions: Boolean(entry.hasQuestions),
+              questionCount: entry.questionCount || 0,
+              requiredPct: entry.requiredPct || 85,
+              standaloneSlug: entry.standaloneSlug || null,
+              viewerHref: entry.viewerHref || `/study/lab/${entry.chapterId}`
+            };
+          }
+        });
+
+        state = loadState();
+        refreshAll();
+      } catch (e) {
+        // Offline / local file fallback uses default CHAPTER_QUIZZES
       }
-    };
+    }
 
     let pendingGateQuizChapterId = 'ch1';
 
@@ -862,11 +897,11 @@
       const targetIdx = DEFAULT_CURRICULUM.findIndex(c => c.id === targetChapterId);
       if (targetIdx === -1) return null;
 
-      // Check all chapters up to and including targetChapterId for unpassed required quizzes
+      // Check all chapters up to and including targetChapterId that currently have live quiz questions
       for (let i = 0; i <= targetIdx; i++) {
         const checkId = DEFAULT_CURRICULUM[i].id;
         const qStatus = getChapterQuizStatus(checkId);
-        if (qStatus && !qStatus.passed) {
+        if (qStatus && qStatus.hasQuestions && !qStatus.passed) {
           return {
             blockingChapterId: checkId,
             isSelf: checkId === targetChapterId,
@@ -881,14 +916,18 @@
       const cfg = CHAPTER_QUIZZES[chId];
       if (!cfg) return;
       try {
-        if (window.top && window.top !== window && window.top.location.pathname.startsWith('/study/')) {
-          window.top.location.href = `/study/${cfg.slug}`;
+        if (window.top && window.top !== window && window.top.location.pathname.startsWith('/study')) {
+          window.top.location.href = cfg.viewerHref;
           return;
         }
       } catch (e) {
-        // Fallback to relative path
+        // Cross-origin fallback
       }
-      window.location.href = cfg.slug;
+      if (cfg.standaloneSlug && window.location.pathname.includes('/api/study/doc/')) {
+        window.location.href = cfg.standaloneSlug;
+        return;
+      }
+      window.location.href = cfg.viewerHref;
     }
 
     function showQuizGateModal(blocker, attemptedChapterNumber) {
@@ -940,7 +979,7 @@
           if (parsed && Array.isArray(parsed.chapters) && parsed.chapters.length === DEFAULT_CURRICULUM.length) {
             parsed.chapters.forEach(ch => {
               const qStatus = getChapterQuizStatus(ch.id);
-              if (qStatus && !qStatus.passed && ch.completed) {
+              if (qStatus && qStatus.hasQuestions && !qStatus.passed && ch.completed) {
                 ch.completed = false;
                 ch.actualDate = '';
               }
@@ -1166,8 +1205,14 @@
           `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border ${getDomainBadgeClasses(d)}">${d}</span>`
         ).join('');
 
+        const firstUnpassedIdx = DEFAULT_CURRICULUM.findIndex(item => {
+          const qs = getChapterQuizStatus(item.id);
+          return qs && qs.hasQuestions && !qs.passed;
+        });
+        const currentIdx = DEFAULT_CURRICULUM.findIndex(item => item.id === ch.id);
+
         let quizBadgeHtml = '';
-        if (quizStatus) {
+        if (quizStatus && quizStatus.hasQuestions) {
           if (quizStatus.passed) {
             quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">&#10003; Quiz Passed (${quizStatus.bestScorePct}% &bull; ${quizStatus.attempts} tr${quizStatus.attempts === 1 ? 'y' : 'ies'})</span>`;
           } else if (quizStatus.attempts > 0) {
@@ -1175,8 +1220,11 @@
           } else {
             quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-nsca-50 text-nsca-800 border border-nsca-200">Quiz Gate: ${quizStatus.requiredPct}%+ Required</span>`;
           }
-        } else if (blocker && !blocker.isSelf && ch.id === 'ch2') {
-          quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">&#128274; Pass ${blocker.chapterLabel} Quiz (${blocker.requiredPct}%+) First</span>`;
+        } else if (blocker && !blocker.isSelf && firstUnpassedIdx !== -1 && currentIdx === firstUnpassedIdx + 1) {
+          quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50/80 text-amber-800 border border-amber-200">&#128274; Pass ${blocker.chapterLabel} Quiz (${blocker.requiredPct}%+) First</span>`;
+        } else if (quizStatus) {
+          const secCount = ch.subtopics.filter(s => s !== 'Conclusion' && s !== 'Exercise Finder').length;
+          quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Quiz Lab Staged (${secCount} Sections)</span>`;
         }
 
         const priorityBadge = ch.priority
@@ -1237,14 +1285,24 @@
 
                 <!-- Right: Target Date, Actual Date, Quiz Launch, Sub-topic Toggle -->
                 <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 lg:justify-end pl-9 lg:pl-0">
-                  ${quizStatus ? `
-                    <button
-                      type="button"
-                      onclick="openChapterQuiz('${ch.id}')"
-                      class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer ${quizStatus.passed ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-nsca-600 hover:bg-nsca-500 text-white'}">
-                      <span>${quizStatus.passed ? 'Quiz &amp; Cards &#10003;' : 'Quiz &amp; Flashcards &rarr;'}</span>
-                    </button>
-                  ` : ''}
+                  ${quizStatus ? (
+                    quizStatus.hasQuestions ? `
+                      <button
+                        type="button"
+                        onclick="openChapterQuiz('${ch.id}')"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer ${quizStatus.passed ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-nsca-600 hover:bg-nsca-500 text-white'}">
+                        <span>${quizStatus.passed ? 'Quiz &amp; Cards &#10003;' : 'Quiz &amp; Flashcards &rarr;'}</span>
+                      </button>
+                    ` : `
+                      <button
+                        type="button"
+                        onclick="openChapterQuiz('${ch.id}')"
+                        title="Open prepared ${ch.number} section lab"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm border border-nsca-200 bg-nsca-50/60 hover:bg-nsca-100/70 text-nsca-800 transition cursor-pointer">
+                        <span>Quiz Lab (Staged) &rarr;</span>
+                      </button>
+                    `
+                  ) : ''}
 
                   <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-left">
                     <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Target Date</div>
@@ -1635,8 +1693,9 @@
       refreshAll();
     });
 
-    // Initial Render
+    // Initial Render + Live Catalog Sync
     refreshAll();
+    syncLiveQuizCatalog();
   </script>
 </body>
 </html>

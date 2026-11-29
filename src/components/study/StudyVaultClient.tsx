@@ -14,6 +14,8 @@ import {
   Trophy,
   Target,
   CalendarRange,
+  Layers,
+  ArrowRight,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -21,18 +23,23 @@ import { cn } from '@/lib/utils';
 import { useCyberPinGate } from '@/hooks/useCyberPinGate';
 import { useStudyQuizGates } from '@/hooks/useStudyQuizGates';
 import CyberPinPad from './CyberPinPad';
-import type { StudyDocumentMeta } from '@/lib/study-vault/study-catalog';
+import type {
+  ChapterLabCatalogEntry,
+  StudyDocumentMeta,
+} from '@/lib/study-vault/study-catalog';
 
 interface StudyVaultClientProps {
   authenticated: boolean;
   initialPinLength: number;
   documents: StudyDocumentMeta[];
+  chapterLabs: ChapterLabCatalogEntry[];
 }
 
 export default function StudyVaultClient({
   authenticated,
   initialPinLength,
   documents,
+  chapterLabs,
 }: StudyVaultClientProps) {
   const router = useRouter();
   const [locking, setLocking] = useState(false);
@@ -91,22 +98,28 @@ export default function StudyVaultClient({
     );
   }
 
+  // Inline-populated blueprint labs (where no standalone .html file was dropped, but questions were added to curriculum-blueprint.ts)
+  const activeInlineLabs = chapterLabs.filter((lab) => lab.hasQuestions && !lab.standaloneSlug);
+  const stagedLabs = chapterLabs.filter((lab) => !lab.hasQuestions);
+  const liveCount = chapterLabs.length - stagedLabs.length;
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Vault Header Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#00ffff]/30 pb-6">
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-[#33ff33] uppercase tracking-[0.2em] mb-2">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>RESTRICTED SCRIBE ARCHIVE // SESSION UNSEALED</span>
+            <span>RESTRICTED SCRIBE ARCHIVE // ALL 26 UNITS WIRED</span>
           </div>
           <h1 className="font-headline text-3xl sm:text-4xl font-bold tracking-wider text-[#00ffff]">
             PER-ANKH STUDY VAULT
           </h1>
           <p className="font-mono text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl">
-            Master Study Schedule &amp; Chapter Mastery Labs. Quizzes allow{' '}
+            Master Study Schedule &amp; 26 Chapter Mastery Labs ({liveCount} live, {stagedLabs.length}{' '}
+            staged with sections pre-wired). Quizzes allow{' '}
             <span className="text-[#33ff33]">unlimited attempts</span> and require{' '}
-            <span className="text-[#ffaa00]">85%+</span> to pass and unlock the next chapter.
+            <span className="text-[#ffaa00]">85%+</span> to pass and unlock moving on.
           </p>
         </div>
 
@@ -130,8 +143,8 @@ export default function StudyVaultClient({
         </div>
       </div>
 
-      {/* Study Scrolls Grid */}
-      {documents.length === 0 ? (
+      {/* Active Study Scrolls Grid */}
+      {documents.length === 0 && activeInlineLabs.length === 0 ? (
         <Card className="bg-black/70 border-[#00ffff]/25 text-center py-14 font-mono">
           <CardContent className="space-y-3">
             <FolderOpen className="h-10 w-10 text-[#00ffff]/60 mx-auto" />
@@ -245,7 +258,112 @@ export default function StudyVaultClient({
               </Card>
             );
           })}
+
+          {activeInlineLabs.map((lab) => {
+            const quizGate = gates[lab.chapterId];
+            return (
+              <Card
+                key={lab.chapterId}
+                className="bg-black/80 border-[#00ffff]/30 hover:border-[#33ff33]/70 transition-colors flex flex-col justify-between overflow-hidden"
+              >
+                <CardHeader className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono">
+                    <Badge
+                      variant="outline"
+                      className="border-[#00ffff]/50 text-[#00ffff] bg-[#00ffff]/10 text-[10px] tracking-widest"
+                    >
+                      {lab.badge} QUIZ &amp; CARDS
+                    </Badge>
+                    <span className="text-[11px] text-[#33ff33]">
+                      {quizGate?.passed ? `PASSED (${quizGate.bestScorePct}%)` : `${lab.questionCount} TERMS`}
+                    </span>
+                  </div>
+                  <CardTitle className="font-headline text-xl text-white leading-snug">
+                    {lab.numberLabel}: {lab.title}
+                  </CardTitle>
+                  <p className="font-mono text-xs text-[#00ffff]/80">
+                    {lab.sections.length} Sections • Unlimited Retakes • {lab.requiredPct}%+ Pass Gate
+                  </p>
+                </CardHeader>
+                <CardContent className="pt-2">
+                  <Link
+                    href={lab.viewerHref}
+                    className="cyber-keypad-btn cyber-keypad-btn-enter w-full py-2.5 px-4 rounded-sm text-xs font-bold font-mono uppercase tracking-widest flex items-center justify-center gap-2"
+                  >
+                    <BookOpen className="h-4 w-4" />
+                    LAUNCH QUIZ &amp; FLASHCARDS
+                  </Link>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
+      )}
+
+      {/* Staged Upcoming Chapters Grid (Ch. 2 - Ch. 25 + Appendix) */}
+      {stagedLabs.length > 0 && (
+        <section className="space-y-4 pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#00ffff]/20 pb-3">
+            <div>
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#ffaa00]">
+                <Layers className="h-3.5 w-3.5" />
+                <span>PRE-WIRED CHAPTER LAB SHELLS ({stagedLabs.length} UNITS STAGED)</span>
+              </div>
+              <h2 className="font-headline text-xl sm:text-2xl font-bold text-white mt-1">
+                Prepared Upcoming Chapter Setups
+              </h2>
+            </div>
+            <p className="font-mono text-[11px] text-slate-400">
+              Textbook sections &amp; 85% gate wired • Ready for question banks
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {stagedLabs.map((lab) => (
+              <Link
+                key={lab.chapterId}
+                href={lab.viewerHref}
+                className="group rounded-md border border-[#00ffff]/20 bg-black/75 hover:border-[#00ffff]/70 hover:bg-[#06101d] p-4 transition-all flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2 font-mono">
+                    <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold tracking-widest bg-[#00ffff]/10 text-[#00ffff] border border-[#00ffff]/30">
+                      {lab.badge}
+                    </span>
+                    <span className="text-[10px] text-slate-400 tracking-wider uppercase">
+                      {lab.sections.length} {lab.sections.length === 1 ? 'Section' : 'Sections'} Ready
+                    </span>
+                  </div>
+
+                  <h3 className="font-headline text-sm font-bold text-white group-hover:text-[#33ff33] transition-colors leading-snug line-clamp-2">
+                    {lab.title}
+                  </h3>
+
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    {lab.domains.map((dom) => (
+                      <span
+                        key={dom}
+                        className="font-mono text-[10px] px-1.5 py-0.5 rounded-sm bg-white/5 text-slate-300 border border-white/10"
+                      >
+                        {dom}
+                      </span>
+                    ))}
+                    {lab.priority && (
+                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-sm bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                        High Priority
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-white/10 flex items-center justify-between font-mono text-[11px] text-[#00ffff]/80 group-hover:text-[#33ff33]">
+                  <span>VIEW PREPARED SECTIONS</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

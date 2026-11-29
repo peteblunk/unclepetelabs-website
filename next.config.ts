@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/study': ['./study/**/*'],
     '/study/[slug]': ['./study/**/*'],
+    '/study/lab/[chapterId]': ['./study/**/*'],
+    '/api/study/catalog': ['./study/**/*'],
     '/api/study/doc/[slug]': ['./study/**/*'],
   },
   typescript: {

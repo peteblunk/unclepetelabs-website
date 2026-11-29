@@ -6,7 +6,10 @@ import {
   getConfiguredPinLength,
   isStudySessionAuthenticated,
 } from '@/lib/study-vault/study-auth';
-import { listStudyDocuments } from '@/lib/study-vault/study-catalog';
+import {
+  listAllChapterLabEntries,
+  listStudyDocuments,
+} from '@/lib/study-vault/study-catalog';
 
 export const metadata: Metadata = {
   title: 'Per-Ankh Study Vault | Uncle Pete Labs',
@@ -20,6 +23,7 @@ export default async function StudyVaultPage() {
   const authenticated = await isStudySessionAuthenticated();
   const pinLength = getConfiguredPinLength();
   const documents = authenticated ? await listStudyDocuments() : [];
+  const chapterLabs = authenticated ? await listAllChapterLabEntries() : [];
 
   return (
     <div className="min-h-screen bg-[#04070d] text-white flex flex-col relative overflow-x-hidden">
@@ -32,6 +36,7 @@ export default async function StudyVaultPage() {
           authenticated={authenticated}
           initialPinLength={pinLength}
           documents={documents}
+          chapterLabs={chapterLabs}
         />
       </main>
 

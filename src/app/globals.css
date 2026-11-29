@@ -234,3 +234,29 @@ button [class*="lucide-menu"]:hover {
   box-shadow: 0 0 24px rgba(51, 255, 51, 0.32);
 }
 
+.nsca-progress-bar {
+  appearance: none;
+  width: 100%;
+  height: 0.625rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  background-color: #1e293b;
+}
+
+.nsca-progress-bar::-webkit-progress-bar {
+  background-color: #1e293b;
+  border-radius: 9999px;
+}
+
+.nsca-progress-bar::-webkit-progress-value {
+  background-image: linear-gradient(90deg, #14b8a6, #34d399);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.nsca-progress-bar::-moz-progress-bar {
+  background-image: linear-gradient(90deg, #14b8a6, #34d399);
+  border-radius: 9999px;
+}
+
+

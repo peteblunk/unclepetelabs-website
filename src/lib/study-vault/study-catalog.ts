@@ -1,5 +1,9 @@
 import fs from 'fs/promises';
 import path from 'path';
+import {
+  NSCA_CURRICULUM_LABS,
+  type ChapterLabBlueprint,
+} from './curriculum-blueprint';
 
 export type StudyDocCategory = 'schedule' | 'quiz' | 'resource';
 
@@ -12,9 +16,28 @@ export interface StudyDocumentMeta {
   category: StudyDocCategory;
   chapterId?: string;
   chapterNumber?: number;
+  termCount?: number;
   extension: string;
   sizeKb: number;
   updatedAtIso: string;
+}
+
+export interface ChapterLabCatalogEntry {
+  chapterId: string;
+  order: number;
+  badge: string;
+  numberLabel: string;
+  title: string;
+  domains: string[];
+  priority: boolean;
+  targetDate: string;
+  sections: string[];
+  hasQuestions: boolean;
+  questionCount: number;
+  requiredPct: number;
+  viewerHref: string;
+  standaloneSlug?: string;
+  expectedStandaloneFilename: string;
 }
 
 const ALLOWED_EXTENSIONS = new Set(['.html', '.htm', '.pdf', '.md', '.txt']);
@@ -39,11 +62,21 @@ function classifyStudyDocument(filename: string): {
 } {
   const lower = filename.toLowerCase();
   const chapterMatch = lower.match(/chapter[_-]?(\d+)/i) || lower.match(/\bch[_-]?(\d+)\b/i);
+  const isAppendix = lower.includes('appendix');
 
   if (lower.includes('schedule') || lower.includes('progress_tracker')) {
     return {
       category: 'schedule',
       shortLabel: 'MASTER SCHEDULE',
+    };
+  }
+
+  if (isAppendix && (lower.includes('quiz') || lower.includes('flashcard') || lower.includes('vocab'))) {
+    return {
+      category: 'quiz',
+      chapterNumber: 26,
+      chapterId: 'app',
+      shortLabel: 'APPENDIX QUIZ',
     };
   }
 
@@ -71,6 +104,7 @@ function extractHtmlMetadata(
 ): {
   title: string;
   subtitle: string;
+  termCount?: number;
 } {
   const titleMatch = htmlSource.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const rawTitle = titleMatch?.[1]?.replace(/\s+/g, ' ').trim();
@@ -85,11 +119,14 @@ function extractHtmlMetadata(
 
   if (category === 'quiz') {
     const termsMatch = htmlSource.match(/(\d+)\s+Terms\s+Available/i);
-    const termPart = termsMatch ? `${termsMatch[1]} Vocabulary Terms` : 'Interactive Quiz & 3D Flashcards';
-    const chLabel = chapterNumber ? `Chapter ${chapterNumber}` : 'Chapter';
+    const parsedCount = termsMatch ? parseInt(termsMatch[1], 10) : undefined;
+    const termPart = parsedCount ? `${parsedCount} Vocabulary Terms` : 'Interactive Quiz & 3D Flashcards';
+    const chLabel =
+      chapterNumber === 26 ? 'Appendix' : chapterNumber ? `Chapter ${chapterNumber}` : 'Chapter';
     return {
       title: cleanTitle,
       subtitle: `${termPart} • Unlimited Retakes • 85%+ Required to Pass ${chLabel}`,
+      termCount: parsedCount,
     };
   }
 
@@ -140,6 +177,7 @@ export async function listStudyDocuments(): Promise<StudyDocumentMeta[]> {
     const classification = classifyStudyDocument(entry);
     let title = humanizeFilename(entry);
     let subtitle = `${ext.replace('.', '').toUpperCase()} Study Resource`;
+    let termCount: number | undefined;
 
     if (ext === '.html' || ext === '.htm') {
       const headChunk = await fs
@@ -155,6 +193,7 @@ export async function listStudyDocuments(): Promise<StudyDocumentMeta[]> {
         );
         title = extracted.title;
         subtitle = extracted.subtitle;
+        termCount = extracted.termCount;
       }
     }
 
@@ -167,6 +206,7 @@ export async function listStudyDocuments(): Promise<StudyDocumentMeta[]> {
       category: classification.category,
       chapterId: classification.chapterId,
       chapterNumber: classification.chapterNumber,
+      termCount,
       extension: ext.replace('.', '').toUpperCase(),
       sizeKb: Math.max(1, Math.round(stat.size / 1024)),
       updatedAtIso: stat.mtime.toISOString(),
@@ -174,6 +214,45 @@ export async function listStudyDocuments(): Promise<StudyDocumentMeta[]> {
   }
 
   return docs.sort(sortStudyDocuments);
+}
+
+export async function listAllChapterLabEntries(): Promise<ChapterLabCatalogEntry[]> {
+  const docs = await listStudyDocuments();
+  const docsByChapterId = new Map<string, StudyDocumentMeta>();
+
+  for (const doc of docs) {
+    if (doc.category === 'quiz' && doc.chapterId) {
+      docsByChapterId.set(doc.chapterId, doc);
+    }
+  }
+
+  return NSCA_CURRICULUM_LABS.map((lab: ChapterLabBlueprint) => {
+    const standaloneDoc = docsByChapterId.get(lab.chapterId);
+    const hasStandalone = Boolean(standaloneDoc);
+    const inlineCount = lab.questions.length;
+    const questionCount = hasStandalone ? standaloneDoc?.termCount ?? 1 : inlineCount;
+    const hasQuestions = hasStandalone || inlineCount > 0;
+
+    return {
+      chapterId: lab.chapterId,
+      order: lab.order,
+      badge: lab.badge,
+      numberLabel: lab.numberLabel,
+      title: lab.title,
+      domains: lab.domains,
+      priority: lab.priority,
+      targetDate: lab.targetDate,
+      sections: lab.sections,
+      hasQuestions,
+      questionCount,
+      requiredPct: lab.passThresholdPct,
+      viewerHref: standaloneDoc
+        ? `/study/${encodeURIComponent(standaloneDoc.slug)}`
+        : `/study/lab/${encodeURIComponent(lab.chapterId)}`,
+      standaloneSlug: standaloneDoc?.slug,
+      expectedStandaloneFilename: lab.expectedStandaloneFilename,
+    };
+  });
 }
 
 export async function resolveStudyDocumentFile(slug: string): Promise<{
