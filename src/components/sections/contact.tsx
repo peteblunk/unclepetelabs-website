@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Phone, MapPin } from 'lucide-react';
-import Image from 'next/image';
 import EyeOfHorusIcon from '../icons/eye-of-horus-icon';
+import ContactLabEasterEgg from '../study/ContactLabEasterEgg';
 
 export default function Contact() {
   return (
@@ -50,16 +50,7 @@ export default function Contact() {
                     </CardContent>
                 </Card>
             </div>
-             <div className="rounded-lg overflow-hidden shadow-lg h-full border border-primary/20">
-                 <img
-                    src="/images/thoth-drawing-scarab-circuit.png"
-                    alt="A high-tech lab with glowing data screens and metallic surfaces"
-                    width={600}
-                    height={700}
-                    className="w-full h-full object-cover"
-                    data-ai-hint="futuristic laboratory"
-                    />
-            </div>
+            <ContactLabEasterEgg />
         </div>
       </div>
     </section>

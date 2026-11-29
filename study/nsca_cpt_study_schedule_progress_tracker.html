@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSCA-CPT Study Schedule & Progress Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            nsca: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle scrollbar and smooth transitions */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-nsca-200 selection:text-nsca-900">
+
+  <!-- Top Navigation / Header Banner -->
+  <header class="bg-gradient-to-r from-slate-900 via-nsca-900 to-slate-900 text-white shadow-lg border-b border-nsca-700/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nsca-500/20 border border-nsca-400/30 text-nsca-200 text-xs font-semibold uppercase tracking-wider mb-3">
+            <span>NSCA's Essentials of Personal Training (3rd Ed.)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+            NSCA-CPT Study Schedule &amp; Progress Tracker
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+            18-Week Reading &amp; Mastery Plan (<span class="text-white font-medium">Nov 25, 2026 – Mar 31, 2027</span>) &bull; April 1–14 Practice Exam Buffer &bull; Target Exam: <span class="text-nsca-200 font-semibold">Mid-April 2027</span>
+          </p>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btnExportModal" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-nsca-600 hover:bg-nsca-500 active:bg-nsca-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Export Progress
+          </button>
+          <button id="btnResetModal" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-medium text-sm border border-white/15 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Analytics Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-7">
+        <!-- Card 1: Chapters Completed -->
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Chapters Completed</span>
+            <span id="chapterPercentBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-nsca-500/30 text-nsca-200">0%</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="chapterCountText" class="text-2xl sm:text-3xl font-extrabold text-white">1 / 26</span>
+            <span class="text-xs text-slate-300">units (25 Ch + App.)</span>
+          </div>
+          <div class="mt-3 w-full bg-slate-800/80 rounded-full h-2 overflow-hidden">
+            <div id="chapterProgressBar" class="bg-nsca-400 h-2 rounded-full transition-all duration-300" style="width: 4%"></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Sub-Topics Mastered -->
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Sub-Topics Checked</span>
+            <span id="subtopicPercentBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200">0%</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="subtopicCountText" class="text-2xl sm:text-3xl font-extrabold text-white">0 / 0</span>
+            <span class="text-xs text-slate-300">TOC sections</span>
+          </div>
+          <div class="mt-3 w-full bg-slate-800/80 rounded-full h-2 overflow-hidden">
+            <div id="subtopicProgressBar" class="bg-emerald-400 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Card 3: Pacing & Variance Gauge -->
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Schedule Pacing</span>
+            <span id="pacingStatusPill" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200">On Track</span>
+          </div>
+          <div class="mt-2">
+            <div id="pacingHeadline" class="text-lg sm:text-xl font-bold text-white leading-snug">On Schedule</div>
+            <p id="pacingSubtext" class="text-xs text-slate-300 mt-1">Next target: Ch. 2 by Dec 1, 2026</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Exam Countdown & Reference Date -->
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Reference Date</span>
+            <span class="text-xs font-medium text-nsca-200">Exam: Apr 15, 2027</span>
+          </div>
+          <div class="mt-2 flex items-center gap-2">
+            <input type="date" id="referenceDateInput" class="bg-slate-800/90 border border-white/20 text-white text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-nsca-400 w-full" />
+          </div>
+          <p id="countdownText" class="text-xs text-slate-300 mt-2">123 days until textbook deadline</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Filter, Domain & Search Controls -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          <input type="text" id="searchInput" placeholder="Search chapter, author, or sub-topic (e.g. Periodization, Schoenfeld)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nsca-500 transition" />
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="statusFilter" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-nsca-500 cursor-pointer">
+            <option value="all">All Statuses</option>
+            <option value="completed">Completed</option>
+            <option value="pending">In Progress / Upcoming</option>
+            <option value="priority">High Priority Only (Ch. 13 &amp; 15)</option>
+          </select>
+
+          <select id="domainFilter" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-nsca-500 cursor-pointer">
+            <option value="all">All Exam Domains</option>
+            <option value="Foundations">Foundations (Ch. 1–6)</option>
+            <option value="Domain I">Domain I: Consultation &amp; Eval</option>
+            <option value="Domain II">Domain II: Program Planning</option>
+            <option value="Domain III">Domain III: Exercise Technique</option>
+            <option value="Domain IV">Domain IV: Safety, Legal &amp; Business</option>
+          </select>
+
+          <button id="btnToggleAll" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 transition cursor-pointer">
+            Expand All TOC
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter List Container -->
+    <section id="chapterListContainer" class="space-y-4">
+      <!-- Dynamically populated by JS -->
+    </section>
+
+    <!-- April Final Review Milestones -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <div class="bg-slate-900 px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-white">April 2027 Final Review &amp; Exam Buffer</h2>
+          <p class="text-xs text-slate-300">Two-week consolidation window after completing the textbook on March 31, 2027</p>
+        </div>
+        <span id="milestoneCountBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-nsca-500/20 text-nsca-200 border border-nsca-400/30 self-start sm:self-auto">
+          0 / 4 Completed
+        </span>
+      </div>
+      <div id="milestonesContainer" class="divide-y divide-slate-100 p-2 sm:p-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Export Modal -->
+  <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">Export Study Log &amp; Progress</h3>
+        <button id="closeExportModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center gap-2">
+          <button id="tabMarkdown" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-nsca-600 text-white cursor-pointer">Markdown Table (For Notebook)</button>
+          <button id="tabJson" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">JSON Backup</button>
+        </div>
+        <textarea id="exportOutput" rows="12" readonly class="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 focus:outline-none"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span id="copyFeedback" class="text-xs font-semibold text-emerald-600 opacity-0 transition-opacity">Copied to clipboard!</span>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="btnDownloadFile" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm cursor-pointer">Download File</button>
+            <button id="btnCopyExport" class="px-4 py-2 rounded-xl bg-nsca-600 hover:bg-nsca-500 text-white font-semibold text-sm cursor-pointer">Copy to Clipboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal (No native confirm()) -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 space-y-4">
+      <div class="flex items-center gap-3 text-amber-600">
+        <div class="p-2.5 rounded-xl bg-amber-50">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Reset Study Progress?</h3>
+      </div>
+      <p class="text-sm text-slate-600">
+        This will restore the default schedule (with Chapter 1 completed on Nov 26, 2026) and clear custom completion dates, sub-topic checkboxes, and personal notes.
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="cancelReset" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm cursor-pointer">Cancel</button>
+        <button id="confirmReset" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm cursor-pointer">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE CURRICULUM DATA (All 25 Chapters + Appendix + Full TOC)
+    // =========================================================================
+    const DEFAULT_CURRICULUM = [
+      {
+        id: 'ch1',
+        number: 'Ch. 1',
+        title: 'Structure and Function of the Muscular, Nervous, and Skeletal Systems',
+        authors: 'Jared W. Coburn, PhD, and Moh H. Malek, PhD',
+        domains: ['Foundations'],
+        priority: false,
+        targetDate: '2026-11-26',
+        actualDate: '2026-11-26',
+        completed: true,
+        notes: 'On track (2 days) — Completed comprehensive notes & study questions.',
+        subtopics: [
+          'The Muscular System',
+          'The Nervous System',
+          'The Skeletal System',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch2',
+        number: 'Ch. 2',
+        title: 'Structure and Function of the Cardiorespiratory System',
+        authors: 'NSCA Contributors',
+        domains: ['Foundations'],
+        priority: false,
+        targetDate: '2026-12-01',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Cardiovascular Anatomy and Physiology',
+          'Respiratory System',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch3',
+        number: 'Ch. 3',
+        title: 'Bioenergetics',
+        authors: 'Carmine Grieco, PhD, and N. Travis Triplett, PhD',
+        domains: ['Foundations'],
+        priority: false,
+        targetDate: '2026-12-06',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Essential Terminology',
+          'Energy Systems',
+          'Substrate Depletion and Repletion',
+          'Oxygen Uptake and the Aerobic and Anaerobic Contributions to Exercise',
+          'Practical Application of Energy Systems',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch4',
+        number: 'Ch. 4',
+        title: 'Biomechanics',
+        authors: 'Douglas W. Powell, PhD, and Megan A. Bryanton Jones, PhD',
+        domains: ['Foundations'],
+        priority: false,
+        targetDate: '2026-12-11',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Mechanical Foundations',
+          'Biomechanics of Human Movement',
+          'Muscular Control of Movement',
+          'Biomechanics of Resistance Exercise',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch5',
+        number: 'Ch. 5',
+        title: 'Responses and Adaptations to Resistance Training',
+        authors: 'Michael D. Roberts, PhD, and Kevin W. McCurdy, PhD',
+        domains: ['Foundations'],
+        priority: false,
+        targetDate: '2026-12-16',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Acute Responses and Chronic Adaptations to Resistance Training',
+          'Acute Responses to Training',
+          'Chronic Adaptations',
+          'Factors That Influence Adaptations to Resistance Training',
+          'Overtraining',
+          'Detraining',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch6',
+        number: 'Ch. 6',
+        title: 'Responses and Adaptations to Aerobic Endurance Training',
+        authors: 'Don Melrose, PhD, and David J. Heikkinen, PhD',
+        domains: ['Foundations'],
+        priority: false,
+        targetDate: '2026-12-20',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Acute Responses to Aerobic Endurance Exercise',
+          'Chronic Adaptations to Aerobic Exercise',
+          'Factors That Influence Adaptations to Aerobic Endurance Training',
+          'Overtraining',
+          'Detraining',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch7',
+        number: 'Ch. 7',
+        title: 'Nutrition Concepts and Strategies',
+        authors: 'Eric R. Helms, PhD, and Brian St. Pierre, MS, RD',
+        domains: ['Domain I', 'Domain II'],
+        priority: false,
+        targetDate: '2026-12-27',
+        actualDate: '',
+        completed: false,
+        notes: 'Holiday pace',
+        subtopics: [
+          'Role of the Personal Trainer Regarding Nutrition',
+          'Who Can Provide Nutrition Counseling and Education?',
+          'Dietary Assessment',
+          'Energy',
+          'Nutrients',
+          'Weight Gain',
+          'Weight Loss',
+          'Evaluating Weight Loss Diets',
+          'Dietary Supplements',
+          'The Art of Making Dietary Recommendations',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch8',
+        number: 'Ch. 8',
+        title: 'Exercise Psychology, Goal Setting, and Motivation',
+        authors: 'E. Whitney G. Moore, PhD, and Brian T. Gearity, PhD',
+        domains: ['Domain I'],
+        priority: false,
+        targetDate: '2027-01-03',
+        actualDate: '',
+        completed: false,
+        notes: 'Holiday pace',
+        subtopics: [
+          'Mental Health Aspects of Exercise',
+          'Goal Setting',
+          'Motivation',
+          'Methods to Motivate a Client',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch9',
+        number: 'Ch. 9',
+        title: 'Client Consultation and Health Appraisal',
+        authors: 'Robert Linkul, MS, and Chat Williams, MS',
+        domains: ['Domain I'],
+        priority: false,
+        targetDate: '2027-01-08',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Purpose of Consultation and Health Appraisal',
+          'Delivery Process',
+          'Client Consultation',
+          'Preparticipation Health Appraisal Screening',
+          'Evaluation of Coronary Risk Factors, Disease, and Lifestyle',
+          'Interpretation of Results',
+          'Referral Process',
+          'Medical Clearance',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch10',
+        number: 'Ch. 10',
+        title: 'Fitness Evaluation, Selection, and Administration',
+        authors: 'Robert Lockie, PhD, and Laura Kobar, MS, MC',
+        domains: ['Domain I'],
+        priority: false,
+        targetDate: '2027-01-13',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Purposes of Assessment',
+          'Choosing Appropriate Assessments',
+          'Assessment Case Studies',
+          'Administration and Organization of Fitness Assessments',
+          'Interpretation and Review of Results',
+          'Reassessment',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch11',
+        number: 'Ch. 11',
+        title: 'Fitness Evaluation Protocols and Norms',
+        authors: 'David H. Fukuda, PhD, and Kristina L. Kendall, PhD',
+        domains: ['Domain I'],
+        priority: false,
+        targetDate: '2027-01-17',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Vital Signs',
+          'Training Load',
+          'Body Composition',
+          'Cardiovascular Endurance',
+          'Speed and Agility',
+          'Muscular Strength',
+          'Muscular Power',
+          'Muscular Endurance',
+          'Flexibility',
+          'Postural Alignment and Movement Assessments',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch12',
+        number: 'Ch. 12',
+        title: 'Flexibility and Warm-Up Concepts and Bodyweight and Stability Ball Exercise Technique',
+        authors: 'Nick Tumminello, Jonathan Mike, PhD, and Jay Dawes, PhD',
+        domains: ['Domain II', 'Domain III'],
+        priority: false,
+        targetDate: '2027-01-23',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Defining Flexibility',
+          'Flexibility Training as Part of the Total Exercise Program',
+          'Benefits of Flexibility Training',
+          'Factors Affecting Flexibility',
+          'Elasticity and Plasticity',
+          'Types of Flexibility Training',
+          'Recommended Flexibility Routine and Guidelines',
+          'Warm-Up',
+          'Bodyweight and Stability Ball Exercises',
+          'Conclusion',
+          'Exercise Finder'
+        ]
+      },
+      {
+        id: 'ch13',
+        number: 'Ch. 13',
+        title: 'Resistance Exercise Technique',
+        authors: 'Ronald L. Snarr, PhD, and Alexis Batrakoulis, PhD',
+        domains: ['Domain III'],
+        priority: true,
+        targetDate: '2027-01-31',
+        actualDate: '',
+        completed: false,
+        notes: 'High Priority — Extra days allotted for spotting & lifting technique',
+        subtopics: [
+          'Common Types of Resistance Training Equipment',
+          'Fundamental Exercise Technique Guidelines',
+          'Spotting Resistance Training Exercises',
+          'Conclusion',
+          'Exercise Finder'
+        ]
+      },
+      {
+        id: 'ch14',
+        number: 'Ch. 14',
+        title: 'Cardiovascular Exercise Technique',
+        authors: 'Benjamin H. Reuter, PhD, and Margaret T. Jones, PhD',
+        domains: ['Domain III'],
+        priority: false,
+        targetDate: '2027-02-05',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Clothing and Footwear',
+          'Training on Cardiovascular Machines',
+          'Nonmachine Cardiovascular Exercise Techniques',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch15',
+        number: 'Ch. 15',
+        title: 'Resistance Training Program Design',
+        authors: 'Brad J. Schoenfeld, PhD, and Ronald L. Snarr, PhD',
+        domains: ['Domain II'],
+        priority: true,
+        targetDate: '2027-02-14',
+        actualDate: '',
+        completed: false,
+        notes: 'High Priority — Extra days allotted for programming variables & load charts',
+        subtopics: [
+          'General Training Principles',
+          'Initial Fitness Consultation and Evaluation',
+          'Determination of Training Frequency',
+          'Exercise Selection',
+          'Exercise Order',
+          'Training Load: Resistance and Repetitions',
+          'Progression',
+          'Training Volume: Repetitions and Sets',
+          'Rest Intervals',
+          'Variation',
+          'Sequencing Training',
+          'Sample Programs for Targeted Training Outcomes',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch16',
+        number: 'Ch. 16',
+        title: 'Aerobic Training Program Design',
+        authors: 'Mike Martino, PhD, and Nicole C. Dabbs, PhD',
+        domains: ['Domain II'],
+        priority: false,
+        targetDate: '2027-02-21',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Specificity of Aerobic Endurance Training',
+          'Components of an Aerobic Endurance Training Program',
+          'Types of Aerobic Endurance Training Programs',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch17',
+        number: 'Ch. 17',
+        title: 'Plyometric and Speed Training Program Design and Technique',
+        authors: 'Jason C. Casey, PhD, and Chris A. Bailey, PhD',
+        domains: ['Domain II', 'Domain III'],
+        priority: false,
+        targetDate: '2027-02-28',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Plyometric Mechanics and Physiology',
+          'When to Use Plyometric Exercise',
+          'Plyometric Safety Considerations',
+          'Plyometric Program Design',
+          'Speed Training Mechanics and Physiology',
+          'Speed Training Safety Considerations',
+          'Combining Plyometrics and Speed Training With Other Forms of Exercise',
+          'Conclusion',
+          'Exercise Finder'
+        ]
+      },
+      {
+        id: 'ch18',
+        number: 'Ch. 18',
+        title: 'Clients Who Are Preadolescent, Older, or Pregnant',
+        authors: 'Wayne L. Westcott, PhD, and Avery D. Faigenbaum, EdD',
+        domains: ['Domain II'],
+        priority: false,
+        targetDate: '2027-03-05',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Preadolescent Youth',
+          'Older Adults',
+          'Pregnant Women',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch19',
+        number: 'Ch. 19',
+        title: 'Clients With Nutritional or Metabolic Concerns',
+        authors: 'Abbie Smith-Ryan, PhD, and Cassandra Forsythe, PhD, RD',
+        domains: ['Domain I', 'Domain II'],
+        priority: false,
+        targetDate: '2027-03-10',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Scope of Practice',
+          'Overweight and Obesity',
+          'Hyperlipidemia',
+          'Metabolic Syndrome',
+          'Diabetes Mellitus',
+          'Eating Disorders',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch20',
+        number: 'Ch. 20',
+        title: 'Clients With Cardiovascular or Respiratory Conditions',
+        authors: 'Cindy M. Kugler, MS, Steven M. Laslovich, PhD, and Paul Sorace, MS',
+        domains: ['Domain I', 'Domain II'],
+        priority: false,
+        targetDate: '2027-03-14',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Hypertension',
+          'Myocardial Infarction, Stroke, and Peripheral Artery Disease',
+          'Chronic Obstructive Pulmonary Disease',
+          'Asthma and Exercise-Induced Bronchoconstriction',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch21',
+        number: 'Ch. 21',
+        title: 'Clients With Orthopedic, Injury, or Rehabilitation Concerns',
+        authors: 'Morey J. Kolber, PhD, PT, Dean Robert Somerset, BSc, and Michael G. Miller, PhD',
+        domains: ['Domain I', 'Domain II'],
+        priority: false,
+        targetDate: '2027-03-19',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Injury Classification',
+          'Impact of Injury on Function',
+          'Tissue Healing After Injury',
+          'Orthopedic Concerns and the Personal Trainer',
+          'Low Back',
+          'Shoulder',
+          'Ankle',
+          'Knee',
+          'Hip',
+          'Arthritis',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch22',
+        number: 'Ch. 22',
+        title: 'Clients With Spinal Cord Injury, Multiple Sclerosis, Epilepsy, or Cerebral Palsy',
+        authors: 'Gavin Colquitt, EdD, and Kelli M. Clark, DPT',
+        domains: ['Domain I', 'Domain II'],
+        priority: false,
+        targetDate: '2027-03-23',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Spinal Cord Injury',
+          'Multiple Sclerosis',
+          'Epilepsy',
+          'Cerebral Palsy',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch23',
+        number: 'Ch. 23',
+        title: 'Resistance Training for Clients Who Are Athletes',
+        authors: 'Joseph J. Bonyai, MEd, and Tyler D. Williams, PhD',
+        domains: ['Domain II'],
+        priority: false,
+        targetDate: '2027-03-27',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Factors in Program Design',
+          'Training Load: Resistance and Repetitions',
+          'Periodization of Resistance Training',
+          'Traditional and Undulating Models of Periodized Resistance Training',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch24',
+        number: 'Ch. 24',
+        title: 'Facility and Equipment Layout and Maintenance',
+        authors: 'Jamie L. Aslin, MS, and Chat Williams, MS',
+        domains: ['Domain IV'],
+        priority: false,
+        targetDate: '2027-03-29',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'Facility Design and Planning',
+          'Facility Specification Guidelines',
+          'Selecting Exercise Equipment',
+          'Delivery and Arrival of New Exercise Equipment',
+          'Floor Plan and Equipment Organization',
+          'Special Considerations for a Home Facility',
+          'Facility and Equipment Maintenance',
+          'Emergency Response Plan',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'ch25',
+        number: 'Ch. 25',
+        title: 'Professional, Legal, and Ethical Responsibilities of Personal Trainers',
+        authors: 'Anthony A. Abbott, EdD, and Georgia H. Goslee, Esq.',
+        domains: ['Domain IV'],
+        priority: false,
+        targetDate: '2027-03-31',
+        actualDate: '',
+        completed: false,
+        notes: '',
+        subtopics: [
+          'The Perils of Litigation',
+          'The Legal System',
+          'Anatomy of a Lawsuit',
+          'Negligence',
+          'Strategies for Minimizing Legal Liability Associated With Negligence',
+          'Protective Legal Documents',
+          'Conclusion'
+        ]
+      },
+      {
+        id: 'app',
+        number: 'Appendix',
+        title: 'The Business of Personal Training',
+        authors: 'Mark A. Nutting, BS, and Robert Linkul, MS',
+        domains: ['Domain IV'],
+        priority: false,
+        targetDate: '2027-03-31',
+        actualDate: '',
+        completed: false,
+        notes: 'Textbook complete!',
+        subtopics: [
+          'Employment Options for the Personal Trainer',
+          'Determining Personal Training Offerings',
+          'Setting Appropriate Pricing',
+          'Marketing Personal Training Services',
+          'Understanding and Implementing Sales',
+          'Conclusion'
+        ]
+      }
+    ];
+
+    const DEFAULT_MILESTONES = [
+      { id: 'm1', dateRange: 'Apr 1–4, 2027', title: 'Practice Exam #1 (Timed, 155 questions) & Weak Domain Review', completed: false },
+      { id: 'm2', dateRange: 'Apr 5–9, 2027', title: 'Flashcard & Formula Drill (Karvonen HR, %1RM load charts, coronary risk factors)', completed: false },
+      { id: 'm3', dateRange: 'Apr 10–13, 2027', title: 'Practice Exam #2 & Final Light Review', completed: false },
+      { id: 'm4', dateRange: 'Mid-April 2027', title: 'NSCA-CPT Exam Day!', completed: false }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'nsca_cpt_tracker_v2';
+
+    function buildInitialState() {
+      const chapters = DEFAULT_CURRICULUM.map(ch => ({
+        ...ch,
+        subtopicsChecked: ch.subtopics.map(() => ch.completed),
+        expanded: false
+      }));
+      return {
+        referenceDate: '2026-11-28',
+        chapters,
+        milestones: JSON.parse(JSON.stringify(DEFAULT_MILESTONES))
+      };
+    }
+
+    let state = loadState();
+    let activeExportTab = 'markdown';
+    let allExpanded = false;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.chapters) && parsed.chapters.length === DEFAULT_CURRICULUM.length) {
+            parsed.chapters.forEach(ch => {
+              if (!ch.completed && ch.actualDate) {
+                ch.actualDate = '';
+              }
+            });
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      return buildInitialState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. DATE & VARIANCE HELPERS
+    // =========================================================================
+    function parseLocalDate(isoStr) {
+      if (!isoStr) return null;
+      const [y, m, d] = isoStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDisplayDate(isoStr) {
+      const dt = parseLocalDate(isoStr);
+      if (!dt) return '—';
+      return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function diffDays(dateA, dateB) {
+      const msPerDay = 1000 * 60 * 60 * 24;
+      const utcA = Date.UTC(dateA.getFullYear(), dateA.getMonth(), dateA.getDate());
+      const utcB = Date.UTC(dateB.getFullYear(), dateB.getMonth(), dateB.getDate());
+      return Math.round((utcA - utcB) / msPerDay);
+    }
+
+    function getChapterVariance(ch, refDateObj) {
+      const target = parseLocalDate(ch.targetDate);
+      if (ch.completed && ch.actualDate) {
+        const actual = parseLocalDate(ch.actualDate);
+        const delta = diffDays(actual, target); // negative = early, 0 = on time, positive = late
+        if (delta === 0) {
+          return { label: 'On Time', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200', delta };
+        } else if (delta < 0) {
+          const abs = Math.abs(delta);
+          return { label: `${abs} day${abs === 1 ? '' : 's'} early`, badgeClass: 'bg-teal-100 text-teal-800 border-teal-200', delta };
+        } else {
+          return { label: `${delta} day${delta === 1 ? '' : 's'} late`, badgeClass: 'bg-amber-100 text-amber-800 border-amber-200', delta };
+        }
+      } else if (ch.completed && !ch.actualDate) {
+        return { label: 'Completed', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200', delta: 0 };
+      } else {
+        // Not completed yet: compare reference date vs target date
+        const overdueDays = diffDays(refDateObj, target);
+        if (overdueDays > 0) {
+          return { label: `${overdueDays} day${overdueDays === 1 ? '' : 's'} overdue`, badgeClass: 'bg-rose-100 text-rose-800 border-rose-200', delta: overdueDays };
+        } else if (overdueDays === 0) {
+          return { label: 'Due Today', badgeClass: 'bg-amber-100 text-amber-800 border-amber-200', delta: 0 };
+        } else {
+          const daysLeft = Math.abs(overdueDays);
+          return { label: `Due in ${daysLeft}d`, badgeClass: 'bg-slate-100 text-slate-600 border-slate-200', delta: overdueDays };
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. ANALYTICS & HEADER UPDATES
+    // =========================================================================
+    function updateDashboardAnalytics() {
+      const totalChapters = state.chapters.length;
+      const completedChapters = state.chapters.filter(c => c.completed).length;
+      const chapterPct = Math.round((completedChapters / totalChapters) * 100);
+
+      document.getElementById('chapterCountText').textContent = `${completedChapters} / ${totalChapters}`;
+      document.getElementById('chapterPercentBadge').textContent = `${chapterPct}%`;
+      document.getElementById('chapterProgressBar').style.width = `${chapterPct}%`;
+
+      let totalSubtopics = 0;
+      let checkedSubtopics = 0;
+      state.chapters.forEach(c => {
+        totalSubtopics += c.subtopics.length;
+        checkedSubtopics += c.subtopicsChecked.filter(Boolean).length;
+      });
+      const subPct = totalSubtopics > 0 ? Math.round((checkedSubtopics / totalSubtopics) * 100) : 0;
+      document.getElementById('subtopicCountText').textContent = `${checkedSubtopics} / ${totalSubtopics}`;
+      document.getElementById('subtopicPercentBadge').textContent = `${subPct}%`;
+      document.getElementById('subtopicProgressBar').style.width = `${subPct}%`;
+
+      // Reference Date & Countdown
+      const refInput = document.getElementById('referenceDateInput');
+      if (refInput.value !== state.referenceDate) {
+        refInput.value = state.referenceDate;
+      }
+      const refDateObj = parseLocalDate(state.referenceDate) || new Date();
+      const marchDeadline = parseLocalDate('2027-03-31');
+      const daysToDeadline = diffDays(marchDeadline, refDateObj);
+      const countdownEl = document.getElementById('countdownText');
+      if (daysToDeadline > 0) {
+        countdownEl.textContent = `${daysToDeadline} days left until Mar 31 textbook finish`;
+      } else if (daysToDeadline === 0) {
+        countdownEl.textContent = `Today is the Mar 31 textbook target date!`;
+      } else {
+        countdownEl.textContent = `In April Exam Review Window (${Math.abs(daysToDeadline)}d past Mar 31)`;
+      }
+
+      // Pacing Status Calculation
+      const overdueUnfinished = state.chapters.filter(c => !c.completed && diffDays(refDateObj, parseLocalDate(c.targetDate)) > 0);
+      const nextChapter = state.chapters.find(c => !c.completed);
+      const pill = document.getElementById('pacingStatusPill');
+      const headline = document.getElementById('pacingHeadline');
+      const subtext = document.getElementById('pacingSubtext');
+
+      if (completedChapters === totalChapters) {
+        pill.textContent = 'Completed!';
+        pill.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200';
+        headline.textContent = 'All 26 Units Finished!';
+        subtext.textContent = 'Ready for April Practice Exams & Final Review';
+      } else if (overdueUnfinished.length > 0) {
+        const oldestOverdue = overdueUnfinished[0];
+        const daysBehind = diffDays(refDateObj, parseLocalDate(oldestOverdue.targetDate));
+        pill.textContent = 'Speed Up';
+        pill.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-500/30 text-rose-200';
+        headline.textContent = `${daysBehind} Day${daysBehind === 1 ? '' : 's'} Behind`;
+        subtext.textContent = `${overdueUnfinished.length} unit${overdueUnfinished.length === 1 ? '' : 's'} overdue (start with ${oldestOverdue.number})`;
+      } else {
+        // Check if ahead of schedule (e.g., completed chapters whose target date is still in the future)
+        const futureCompleted = state.chapters.filter(c => c.completed && diffDays(parseLocalDate(c.targetDate), refDateObj) > 0);
+        if (futureCompleted.length > 0 && nextChapter) {
+          const daysAhead = diffDays(parseLocalDate(nextChapter.targetDate), refDateObj);
+          pill.textContent = 'Ahead';
+          pill.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-400/30 text-teal-100';
+          headline.textContent = `Ahead of Schedule`;
+          subtext.textContent = `Next: ${nextChapter.number} due ${formatDisplayDate(nextChapter.targetDate)} (${daysAhead}d buffer)`;
+        } else if (nextChapter) {
+          pill.textContent = 'On Track';
+          pill.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200';
+          headline.textContent = 'On Schedule';
+          subtext.textContent = `Next target: ${nextChapter.number} by ${formatDisplayDate(nextChapter.targetDate)}`;
+        }
+      }
+
+      // Milestones count
+      const mDone = state.milestones.filter(m => m.completed).length;
+      document.getElementById('milestoneCountBadge').textContent = `${mDone} / ${state.milestones.length} Completed`;
+    }
+
+    // =========================================================================
+    // 5. RENDER CHAPTER CARDS & SUB-TOPICS
+    // =========================================================================
+    function getDomainBadgeClasses(domain) {
+      switch (domain) {
+        case 'Foundations':
+          return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        case 'Domain I':
+          return 'bg-sky-50 text-sky-700 border-sky-200';
+        case 'Domain II':
+          return 'bg-teal-50 text-teal-700 border-teal-200';
+        case 'Domain III':
+          return 'bg-purple-50 text-purple-700 border-purple-200';
+        case 'Domain IV':
+          return 'bg-amber-50 text-amber-800 border-amber-200';
+        default:
+          return 'bg-slate-100 text-slate-700 border-slate-200';
+      }
+    }
+
+    function renderChapters() {
+      const container = document.getElementById('chapterListContainer');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('statusFilter').value;
+      const domainFilter = document.getElementById('domainFilter').value;
+      const refDateObj = parseLocalDate(state.referenceDate) || new Date();
+
+      const filtered = state.chapters.filter(ch => {
+        if (statusFilter === 'completed' && !ch.completed) return false;
+        if (statusFilter === 'pending' && ch.completed) return false;
+        if (statusFilter === 'priority' && !ch.priority) return false;
+        if (domainFilter !== 'all' && !ch.domains.includes(domainFilter)) return false;
+
+        if (query) {
+          const haystack = [
+            ch.number,
+            ch.title,
+            ch.authors,
+            ch.notes,
+            ...ch.domains,
+            ...ch.subtopics
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-slate-600 font-semibold">No chapters or sub-topics match your current filters.</p>
+            <button onclick="clearFilters()" class="mt-3 px-4 py-2 rounded-xl bg-nsca-600 text-white text-sm font-semibold hover:bg-nsca-500 cursor-pointer">Clear Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ch => {
+        const variance = getChapterVariance(ch, refDateObj);
+        const subDone = ch.subtopicsChecked.filter(Boolean).length;
+        const subTotal = ch.subtopics.length;
+        const subPct = Math.round((subDone / subTotal) * 100);
+
+        const domainBadges = ch.domains.map(d =>
+          `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border ${getDomainBadgeClasses(d)}">${d}</span>`
+        ).join('');
+
+        const priorityBadge = ch.priority
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+               <svg class="w-3.5 h-3.5 text-rose-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+               High Priority
+             </span>`
+          : '';
+
+        const subtopicsHtml = ch.subtopics.map((sub, idx) => {
+          const isChecked = ch.subtopicsChecked[idx];
+          return `
+            <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer select-none border border-transparent hover:border-slate-200/70">
+              <input type="checkbox"
+                ${isChecked ? 'checked' : ''}
+                onchange="toggleSubtopic('${ch.id}', ${idx})"
+                class="mt-0.5 w-4 h-4 rounded border-slate-300 text-nsca-600 focus:ring-nsca-500 cursor-pointer" />
+              <span class="text-sm ${isChecked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">
+                ${sub}
+              </span>
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${ch.completed ? 'border-emerald-200/90 bg-emerald-50/10' : ch.priority ? 'border-nsca-300' : 'border-slate-200/90'} transition-all overflow-hidden">
+            <div class="p-4 sm:p-5">
+              <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+
+                <!-- Left: Checkbox + Chapter Info -->
+                <div class="flex items-start gap-3.5 flex-1">
+                  <button
+                    onclick="toggleChapterComplete('${ch.id}')"
+                    aria-label="Mark ${ch.number} complete"
+                    class="mt-1 w-6 h-6 rounded-lg flex items-center justify-center border-2 transition shrink-0 cursor-pointer ${ch.completed ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 hover:border-nsca-500 bg-white'}">
+                    ${ch.completed ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                  </button>
+
+                  <div class="space-y-1.5 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-900 text-white">${ch.number}</span>
+                      ${domainBadges}
+                      ${priorityBadge}
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold border ${variance.badgeClass}">
+                        ${variance.label}
+                      </span>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-bold ${ch.completed ? 'text-slate-600' : 'text-slate-900'} leading-snug">
+                      ${ch.title}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                      Authors: <span class="text-slate-700">${ch.authors}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Right: Target Date, Actual Date, Sub-topic Toggle -->
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 lg:justify-end pl-9 lg:pl-0">
+                  <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-left">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Target Date</div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">${formatDisplayDate(ch.targetDate)}</div>
+                  </div>
+
+                  <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-1.5 text-left">
+                    <div class="flex items-center justify-between gap-2">
+                      <label for="actual-${ch.id}" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Actual Date</label>
+                      ${ch.actualDate ? `<button type="button" onclick="clearActualDate('${ch.id}')" title="Clear Actual Date" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 leading-none cursor-pointer">✕</button>` : ''}
+                    </div>
+                    <input
+                      id="actual-${ch.id}"
+                      type="date"
+                      value="${ch.actualDate}"
+                      onchange="updateActualDate('${ch.id}', this.value)"
+                      class="text-xs sm:text-sm font-semibold ${ch.actualDate ? 'text-slate-800' : 'text-slate-400'} bg-transparent focus:outline-none focus:text-nsca-700 cursor-pointer" />
+                  </div>
+
+                  <button
+                    onclick="toggleExpand('${ch.id}')"
+                    class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer">
+                    <span>TOC (${subDone}/${subTotal})</span>
+                    <svg class="w-4 h-4 text-slate-500 transition-transform duration-200 ${ch.expanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Notes Row -->
+              <div class="mt-3.5 pl-9 flex items-center gap-2">
+                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                <input
+                  type="text"
+                  value="${escapeHtml(ch.notes)}"
+                  placeholder="Add study notes, quiz score, or pacing reflections..."
+                  onchange="updateChapterNotes('${ch.id}', this.value)"
+                  class="w-full text-xs sm:text-sm text-slate-600 placeholder-slate-400 bg-transparent border-b border-transparent hover:border-slate-200 focus:border-nsca-500 focus:outline-none py-1 transition" />
+              </div>
+            </div>
+
+            <!-- Collapsible Table of Contents Sub-Topics -->
+            ${ch.expanded ? `
+              <div class="border-t border-slate-100 bg-slate-50/60 px-4 sm:px-6 py-4">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Detailed Chapter Sections (${subPct}% Complete)
+                  </span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="setAllSubtopics('${ch.id}', true)" class="text-xs font-semibold text-nsca-700 hover:underline cursor-pointer">Check All</button>
+                    <span class="text-slate-300">|</span>
+                    <button onclick="setAllSubtopics('${ch.id}', false)" class="text-xs font-semibold text-slate-500 hover:underline cursor-pointer">Uncheck All</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+                  ${subtopicsHtml}
+                </div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderMilestones() {
+      const container = document.getElementById('milestonesContainer');
+      container.innerHTML = state.milestones.map(m => `
+        <label class="flex items-center justify-between gap-4 p-3.5 rounded-xl hover:bg-slate-50 transition cursor-pointer select-none">
+          <div class="flex items-center gap-3.5">
+            <input type="checkbox"
+              ${m.completed ? 'checked' : ''}
+              onchange="toggleMilestone('${m.id}')"
+              class="w-5 h-5 rounded-md border-slate-300 text-nsca-600 focus:ring-nsca-500 cursor-pointer" />
+            <div>
+              <span class="inline-block text-xs font-bold text-nsca-700 bg-nsca-50 border border-nsca-200 px-2 py-0.5 rounded-md mb-1 sm:mb-0 sm:mr-2">
+                ${m.dateRange}
+              </span>
+              <span class="text-sm font-semibold ${m.completed ? 'line-through text-slate-400' : 'text-slate-800'}">
+                ${m.title}
+              </span>
+            </div>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full ${m.completed ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+            ${m.completed ? 'Done' : 'Pending'}
+          </span>
+        </label>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE MUTATORS
+    // =========================================================================
+    function toggleChapterComplete(id) {
+      const ch = state.chapters.find(c => c.id === id);
+      if (!ch) return;
+      ch.completed = !ch.completed;
+      if (ch.completed) {
+        ch.subtopicsChecked = ch.subtopics.map(() => true);
+        if (!ch.actualDate) {
+          ch.actualDate = state.referenceDate || new Date().toISOString().slice(0, 10);
+        }
+      } else {
+        ch.subtopicsChecked = ch.subtopics.map(() => false);
+        ch.actualDate = '';
+      }
+      saveState();
+      refreshAll();
+    }
+
+    function toggleSubtopic(id, idx) {
+      const ch = state.chapters.find(c => c.id === id);
+      if (!ch) return;
+      ch.subtopicsChecked[idx] = !ch.subtopicsChecked[idx];
+      const allDone = ch.subtopicsChecked.every(Boolean);
+      if (allDone && !ch.completed) {
+        ch.completed = true;
+        if (!ch.actualDate) {
+          ch.actualDate = state.referenceDate || new Date().toISOString().slice(0, 10);
+        }
+      } else if (!allDone && ch.completed) {
+        ch.completed = false;
+        ch.actualDate = '';
+      }
+      saveState();
+      refreshAll();
+    }
+
+    function setAllSubtopics(id, value) {
+      const ch = state.chapters.find(c => c.id === id);
+      if (!ch) return;
+      ch.subtopicsChecked = ch.subtopics.map(() => value);
+      ch.completed = value;
+      if (value && !ch.actualDate) {
+        ch.actualDate = state.referenceDate || new Date().toISOString().slice(0, 10);
+      } else if (!value) {
+        ch.actualDate = '';
+      }
+      saveState();
+      refreshAll();
+    }
+
+    function updateActualDate(id, newDate) {
+      const ch = state.chapters.find(c => c.id === id);
+      if (!ch) return;
+      ch.actualDate = newDate || '';
+      if (newDate && !ch.completed) {
+        ch.completed = true;
+        ch.subtopicsChecked = ch.subtopics.map(() => true);
+      } else if (!newDate && ch.completed) {
+        ch.completed = false;
+        ch.subtopicsChecked = ch.subtopics.map(() => false);
+      }
+      saveState();
+      refreshAll();
+    }
+
+    function clearActualDate(id) {
+      updateActualDate(id, '');
+    }
+
+    function updateChapterNotes(id, text) {
+      const ch = state.chapters.find(c => c.id === id);
+      if (!ch) return;
+      ch.notes = text;
+      saveState();
+    }
+
+    function toggleExpand(id) {
+      const ch = state.chapters.find(c => c.id === id);
+      if (!ch) return;
+      ch.expanded = !ch.expanded;
+      saveState();
+      renderChapters();
+    }
+
+    function toggleMilestone(id) {
+      const m = state.milestones.find(item => item.id === id);
+      if (!m) return;
+      m.completed = !m.completed;
+      saveState();
+      refreshAll();
+    }
+
+    function clearFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('statusFilter').value = 'all';
+      document.getElementById('domainFilter').value = 'all';
+      renderChapters();
+    }
+
+    function refreshAll() {
+      updateDashboardAnalytics();
+      renderChapters();
+      renderMilestones();
+    }
+
+    // =========================================================================
+    // 7. EXPORT & MODAL HANDLERS
+    // =========================================================================
+    function generateMarkdownExport() {
+      const refDateObj = parseLocalDate(state.referenceDate) || new Date();
+      let md = `# NSCA-CPT Study Schedule & Progress Tracker\n`;
+      md += `**Textbook:** *NSCA's Essentials of Personal Training* (3rd Edition)\n`;
+      md += `**Study Window:** Nov 25, 2026 – Mar 31, 2027 | **Target Exam:** Mid-April 2027\n\n`;
+      md += `| Status | Chapter & Title | Authors | Domain | Target Date | Actual Date | Variance / Notes |\n`;
+      md += `| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n`;
+
+      state.chapters.forEach(ch => {
+        const box = ch.completed ? '[x]' : '[ ]';
+        const variance = getChapterVariance(ch, refDateObj).label;
+        const notePart = ch.notes ? `${variance} — ${ch.notes}` : variance;
+        const actualStr = ch.actualDate ? formatDisplayDate(ch.actualDate) : '—';
+        md += `| ${box} | **${ch.number}:** ${ch.title} | ${ch.authors} | ${ch.domains.join(' / ')} | ${formatDisplayDate(ch.targetDate)} | ${actualStr} | ${notePart} |\n`;
+      });
+
+      md += `\n## April Final Review Milestones\n`;
+      state.milestones.forEach(m => {
+        md += `- [${m.completed ? 'x' : ' '}] **${m.dateRange}:** ${m.title}\n`;
+      });
+      return md;
+    }
+
+    function updateExportText() {
+      const out = document.getElementById('exportOutput');
+      if (activeExportTab === 'markdown') {
+        out.value = generateMarkdownExport();
+      } else {
+        out.value = JSON.stringify(state, null, 2);
+      }
+    }
+
+    // Event Listeners
+    document.getElementById('referenceDateInput').addEventListener('change', (e) => {
+      if (e.target.value) {
+        state.referenceDate = e.target.value;
+        saveState();
+        refreshAll();
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderChapters);
+    document.getElementById('statusFilter').addEventListener('change', renderChapters);
+    document.getElementById('domainFilter').addEventListener('change', renderChapters);
+
+    document.getElementById('btnToggleAll').addEventListener('click', () => {
+      allExpanded = !allExpanded;
+      state.chapters.forEach(ch => ch.expanded = allExpanded);
+      document.getElementById('btnToggleAll').textContent = allExpanded ? 'Collapse All TOC' : 'Expand All TOC';
+      saveState();
+      renderChapters();
+    });
+
+    // Export Modal
+    const exportModal = document.getElementById('exportModal');
+    document.getElementById('btnExportModal').addEventListener('click', () => {
+      updateExportText();
+      exportModal.classList.remove('hidden');
+      exportModal.classList.add('flex');
+    });
+    document.getElementById('closeExportModal').addEventListener('click', () => {
+      exportModal.classList.add('hidden');
+      exportModal.classList.remove('flex');
+    });
+    document.getElementById('tabMarkdown').addEventListener('click', () => {
+      activeExportTab = 'markdown';
+      document.getElementById('tabMarkdown').className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-nsca-600 text-white cursor-pointer';
+      document.getElementById('tabJson').className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      updateExportText();
+    });
+    document.getElementById('tabJson').addEventListener('click', () => {
+      activeExportTab = 'json';
+      document.getElementById('tabJson').className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-nsca-600 text-white cursor-pointer';
+      document.getElementById('tabMarkdown').className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      updateExportText();
+    });
+
+    document.getElementById('btnCopyExport').addEventListener('click', () => {
+      const textarea = document.getElementById('exportOutput');
+      textarea.select();
+      document.execCommand('copy');
+      const fb = document.getElementById('copyFeedback');
+      fb.classList.remove('opacity-0');
+      setTimeout(() => fb.classList.add('opacity-0'), 2200);
+    });
+
+    document.getElementById('btnDownloadFile').addEventListener('click', () => {
+      const content = document.getElementById('exportOutput').value;
+      const ext = activeExportTab === 'markdown' ? 'md' : 'json';
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nsca-cpt-study-progress.${ext}`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Reset Modal
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('btnResetModal').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancelReset').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirmReset').addEventListener('click', () => {
+      state = buildInitialState();
+      saveState();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      refreshAll();
+    });
+
+    // Initial Render
+    refreshAll();
+  </script>
+</body>
+</html>

@@ -133,3 +133,104 @@ button [class*="lucide-menu"]:hover {
 /* Thoth Purple, 280 100% 60%, #B915CC,  Magic & Secret Wisdom */
 /* Neon Lime,    110 100% 50%, #39FF14,  Primordial Vitality */
 /* Ka Green,     120 100% 60%, #33ff33,  Official Cyber Scribe Green */
+
+/* ==========================================================================
+   Per-Ankh Study Vault & Cyber PIN Gate Shared Styles
+   ========================================================================== */
+
+@keyframes cyber-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.cyber-pin-shake {
+  animation: cyber-shake 0.35s ease-in-out;
+}
+
+.cyber-scanlines {
+  background-image:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.28) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 255, 255, 0.04));
+  background-size: 100% 2px, 3px 100%;
+}
+
+.cyber-grid-backdrop {
+  background-image:
+    linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.cyber-terminal-modal {
+  background-color: #05080f;
+  border: 1px solid rgba(0, 255, 255, 0.45);
+  box-shadow:
+    0 0 32px rgba(0, 255, 255, 0.18),
+    inset 0 0 24px rgba(51, 255, 51, 0.06);
+}
+
+.cyber-pin-slot {
+  background-color: rgba(5, 12, 20, 0.9);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  transition: all 0.18s ease;
+}
+
+.cyber-pin-slot-filled {
+  border-color: #33ff33;
+  box-shadow: 0 0 12px rgba(51, 255, 51, 0.45);
+  color: #33ff33;
+}
+
+.cyber-pin-slot-error {
+  border-color: #ff3333;
+  box-shadow: 0 0 14px rgba(255, 51, 51, 0.55);
+  color: #ff3333;
+}
+
+.cyber-keypad-btn {
+  background-color: rgba(10, 18, 30, 0.85);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  color: #00ffff;
+  transition: all 0.15s ease;
+}
+
+.cyber-keypad-btn:hover:not(:disabled) {
+  background-color: rgba(0, 255, 255, 0.14);
+  border-color: #00ffff;
+  box-shadow: 0 0 14px rgba(0, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.cyber-keypad-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.cyber-keypad-btn-enter {
+  background-color: rgba(51, 255, 51, 0.12);
+  border-color: rgba(51, 255, 51, 0.55);
+  color: #33ff33;
+}
+
+.cyber-keypad-btn-enter:hover:not(:disabled) {
+  background-color: rgba(51, 255, 51, 0.25);
+  border-color: #33ff33;
+  box-shadow: 0 0 16px rgba(51, 255, 51, 0.5);
+}
+
+.cyber-easter-egg-frame {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cyber-easter-egg-knock-1 {
+  border-color: rgba(0, 255, 255, 0.45);
+  box-shadow: 0 0 16px rgba(0, 255, 255, 0.18);
+}
+
+.cyber-easter-egg-knock-2 {
+  border-color: rgba(51, 255, 51, 0.65);
+  box-shadow: 0 0 24px rgba(51, 255, 51, 0.32);
+}
+

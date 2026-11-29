@@ -2,6 +2,11 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
+  outputFileTracingIncludes: {
+    '/study': ['./study/**/*'],
+    '/study/[slug]': ['./study/**/*'],
+    '/api/study/doc/[slug]': ['./study/**/*'],
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
