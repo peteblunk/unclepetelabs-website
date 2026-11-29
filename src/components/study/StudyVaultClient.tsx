@@ -11,10 +11,15 @@ import {
   ChevronLeft,
   Sparkles,
   FolderOpen,
+  Trophy,
+  Target,
+  CalendarRange,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 import { useCyberPinGate } from '@/hooks/useCyberPinGate';
+import { useStudyQuizGates } from '@/hooks/useStudyQuizGates';
 import CyberPinPad from './CyberPinPad';
 import type { StudyDocumentMeta } from '@/lib/study-vault/study-catalog';
 
@@ -31,6 +36,7 @@ export default function StudyVaultClient({
 }: StudyVaultClientProps) {
   const router = useRouter();
   const [locking, setLocking] = useState(false);
+  const { gates } = useStudyQuizGates();
 
   const gate = useCyberPinGate({
     active: !authenticated,
@@ -98,8 +104,9 @@ export default function StudyVaultClient({
             PER-ANKH STUDY VAULT
           </h1>
           <p className="font-mono text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl">
-            Any HTML, PDF, or Markdown file placed inside the repository&apos;s{' '}
-            <code className="text-[#33ff33]">study/</code> directory appears here automatically behind the Cyber PIN seal.
+            Master Study Schedule &amp; Chapter Mastery Labs. Quizzes allow{' '}
+            <span className="text-[#33ff33]">unlimited attempts</span> and require{' '}
+            <span className="text-[#ffaa00]">85%+</span> to pass and unlock the next chapter.
           </p>
         </div>
 
@@ -138,57 +145,106 @@ export default function StudyVaultClient({
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {documents.map((doc) => (
-            <Card
-              key={doc.slug}
-              className="bg-black/80 border-[#00ffff]/30 hover:border-[#33ff33]/70 transition-colors flex flex-col justify-between overflow-hidden"
-            >
-              <CardHeader className="space-y-3">
-                <div className="flex items-center justify-between gap-2 font-mono">
-                  <Badge
-                    variant="outline"
-                    className="border-[#33ff33]/50 text-[#33ff33] bg-[#33ff33]/10 text-[10px] tracking-widest"
-                  >
-                    <FileCode2 className="h-3 w-3 mr-1" />
-                    {doc.extension} MODULE
-                  </Badge>
-                  <span className="text-[11px] text-slate-400">{doc.sizeKb} KB</span>
-                </div>
-                <CardTitle className="font-headline text-xl text-white leading-snug">
-                  {doc.title}
-                </CardTitle>
-                <p className="font-mono text-xs text-[#00ffff]/80 leading-relaxed">
-                  {doc.subtitle}
-                </p>
-              </CardHeader>
+          {documents.map((doc) => {
+            const quizGate = doc.chapterId ? gates[doc.chapterId] : undefined;
+            const isSchedule = doc.category === 'schedule';
+            const isQuiz = doc.category === 'quiz';
 
-              <CardContent className="pt-2 space-y-4">
-                <div className="text-[11px] font-mono text-slate-500 truncate">
-                  FILE: study/{doc.filename}
-                </div>
+            return (
+              <Card
+                key={doc.slug}
+                className={cn(
+                  'bg-black/80 transition-colors flex flex-col justify-between overflow-hidden',
+                  isSchedule
+                    ? 'border-[#33ff33]/45 hover:border-[#33ff33] md:col-span-2'
+                    : 'border-[#00ffff]/30 hover:border-[#33ff33]/70'
+                )}
+              >
+                <CardHeader className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge
+                        variant="outline"
+                        className={cn(
+                          'text-[10px] tracking-widest',
+                          isSchedule
+                            ? 'border-[#33ff33]/60 text-[#33ff33] bg-[#33ff33]/10'
+                            : 'border-[#00ffff]/50 text-[#00ffff] bg-[#00ffff]/10'
+                        )}
+                      >
+                        {isSchedule ? (
+                          <CalendarRange className="h-3 w-3 mr-1" />
+                        ) : (
+                          <FileCode2 className="h-3 w-3 mr-1" />
+                        )}
+                        {doc.shortLabel}
+                      </Badge>
 
-                <div className="flex flex-wrap items-center gap-3 font-mono">
-                  <Link
-                    href={`/study/${encodeURIComponent(doc.slug)}`}
-                    className="cyber-keypad-btn cyber-keypad-btn-enter flex-1 py-2.5 px-4 rounded-sm text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2"
-                  >
-                    <BookOpen className="h-4 w-4" />
-                    OPEN IN VAULT VIEWER
-                  </Link>
-                  <a
-                    href={`/api/study/doc/${encodeURIComponent(doc.slug)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cyber-keypad-btn py-2.5 px-3.5 rounded-sm text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-1.5"
-                    title="Open standalone full-screen tab"
-                  >
-                    FULL TAB
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                      {isQuiz && (
+                        quizGate?.passed ? (
+                          <Badge
+                            variant="outline"
+                            className="border-[#33ff33]/60 text-[#33ff33] bg-[#33ff33]/15 text-[10px] tracking-widest"
+                          >
+                            <Trophy className="h-3 w-3 mr-1" />
+                            PASSED • BEST {quizGate.bestScorePct}% ({quizGate.attempts}{' '}
+                            {quizGate.attempts === 1 ? 'TRY' : 'TRIES'})
+                          </Badge>
+                        ) : (
+                          <Badge
+                            variant="outline"
+                            className="border-[#ffaa00]/60 text-[#ffaa00] bg-[#ffaa00]/10 text-[10px] tracking-widest"
+                          >
+                            <Target className="h-3 w-3 mr-1" />
+                            {quizGate && quizGate.attempts > 0
+                              ? `BEST ${quizGate.bestScorePct}% • NEED 85%+ (${quizGate.attempts} ${
+                                  quizGate.attempts === 1 ? 'TRY' : 'TRIES'
+                                })`
+                              : '85% TO PASS • UNLIMITED RETRIES'}
+                          </Badge>
+                        )
+                      )}
+                    </div>
+
+                    <span className="text-[11px] text-slate-400">{doc.sizeKb} KB</span>
+                  </div>
+
+                  <CardTitle className="font-headline text-xl text-white leading-snug">
+                    {doc.title}
+                  </CardTitle>
+                  <p className="font-mono text-xs text-[#00ffff]/80 leading-relaxed">
+                    {doc.subtitle}
+                  </p>
+                </CardHeader>
+
+                <CardContent className="pt-2 space-y-4">
+                  <div className="text-[11px] font-mono text-slate-500 truncate">
+                    FILE: study/{doc.filename}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 font-mono">
+                    <Link
+                      href={`/study/${encodeURIComponent(doc.slug)}`}
+                      className="cyber-keypad-btn cyber-keypad-btn-enter flex-1 py-2.5 px-4 rounded-sm text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2"
+                    >
+                      <BookOpen className="h-4 w-4" />
+                      {isQuiz ? 'LAUNCH QUIZ & FLASHCARDS' : 'OPEN IN VAULT VIEWER'}
+                    </Link>
+                    <a
+                      href={`/api/study/doc/${encodeURIComponent(doc.slug)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cyber-keypad-btn py-2.5 px-3.5 rounded-sm text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-1.5"
+                      title="Open standalone full-screen tab"
+                    >
+                      FULL TAB
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       )}
     </div>

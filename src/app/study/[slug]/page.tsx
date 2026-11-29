@@ -2,8 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect, notFound } from 'next/navigation';
 import { ChevronLeft, ExternalLink } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import { isStudySessionAuthenticated } from '@/lib/study-vault/study-auth';
-import { resolveStudyDocumentFile } from '@/lib/study-vault/study-catalog';
+import {
+  listStudyDocuments,
+  resolveStudyDocumentFile,
+} from '@/lib/study-vault/study-catalog';
 
 export const metadata: Metadata = {
   title: 'Study Scroll Viewer | Uncle Pete Labs',
@@ -31,24 +35,43 @@ export default async function StudyDocumentViewerPage({ params }: StudyViewerPag
     notFound();
   }
 
+  const allDocs = await listStudyDocuments();
   const rawDocHref = `/api/study/doc/${encodeURIComponent(resolved.meta.slug)}`;
 
   return (
     <div className="h-screen w-screen flex flex-col bg-[#04070d] overflow-hidden">
-      {/* Compact Cyber-Egyptian Vault Toolbar */}
-      <header className="h-12 px-4 bg-[#05080f] border-b border-[#00ffff]/30 flex items-center justify-between gap-4 font-mono shrink-0">
-        <div className="flex items-center gap-3 min-w-0">
+      {/* Compact Cyber-Egyptian Vault Toolbar with Quick-Switch Pills */}
+      <header className="h-12 px-4 bg-[#05080f] border-b border-[#00ffff]/30 flex items-center justify-between gap-3 font-mono shrink-0 overflow-x-auto">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <Link
             href="/study"
             className="text-xs text-[#33ff33] hover:text-[#00ffff] transition-colors flex items-center gap-1 uppercase tracking-widest shrink-0"
           >
             <ChevronLeft className="h-4 w-4" />
-            STUDY_VAULT
+            VAULT
           </Link>
-          <span className="text-slate-600 hidden sm:inline">|</span>
-          <span className="text-xs text-white/90 truncate hidden sm:inline">
-            {resolved.meta.title}
-          </span>
+
+          <span className="text-slate-700">|</span>
+
+          <nav className="flex items-center gap-1.5" aria-label="Study documents">
+            {allDocs.map((doc) => {
+              const isActive = doc.slug === resolved.meta.slug;
+              return (
+                <Link
+                  key={doc.slug}
+                  href={`/study/${encodeURIComponent(doc.slug)}`}
+                  className={cn(
+                    'px-2.5 py-1 rounded-sm text-[11px] uppercase tracking-wider border transition-colors shrink-0',
+                    isActive
+                      ? 'border-[#33ff33]/70 bg-[#33ff33]/15 text-[#33ff33] font-bold'
+                      : 'border-[#00ffff]/20 text-slate-300 hover:border-[#00ffff]/60 hover:text-[#00ffff]'
+                  )}
+                >
+                  {doc.shortLabel}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
 
         <a

@@ -235,11 +235,33 @@
         <h3 class="text-lg font-bold text-slate-900">Reset Study Progress?</h3>
       </div>
       <p class="text-sm text-slate-600">
-        This will restore the default schedule (with Chapter 1 completed on Nov 26, 2026) and clear custom completion dates, sub-topic checkboxes, and personal notes.
+        This will clear all chapter completion dates, sub-topic checkboxes, personal notes, and 85% chapter quiz pass gates.
       </p>
       <div class="flex items-center justify-end gap-3 pt-2">
         <button id="cancelReset" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm cursor-pointer">Cancel</button>
         <button id="confirmReset" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm cursor-pointer">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 85% Quiz Gate Modal -->
+  <div id="quizGateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 space-y-4">
+      <div class="flex items-center gap-3 text-nsca-700">
+        <div class="p-2.5 rounded-xl bg-nsca-50 border border-nsca-200">
+          <svg class="w-6 h-6 text-nsca-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-nsca-600">85% Mastery Gate</span>
+          <h3 id="quizGateModalTitle" class="text-lg font-bold text-slate-900">Pass Chapter Quiz to Move On</h3>
+        </div>
+      </div>
+      <p id="quizGateModalBody" class="text-sm text-slate-600 leading-relaxed">
+        You can take the chapter quiz as many times as you want, but you need a score of <strong>85% or higher</strong> to pass and move on to the next chapter.
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="closeQuizGateModal" type="button" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm cursor-pointer">Not Yet</button>
+        <button id="launchQuizFromGateBtn" type="button" class="px-4 py-2 rounded-xl bg-nsca-600 hover:bg-nsca-500 text-white font-bold text-sm shadow-sm cursor-pointer">Open Quiz &amp; Flashcards &rarr;</button>
       </div>
     </div>
   </div>
@@ -257,9 +279,9 @@
         domains: ['Foundations'],
         priority: false,
         targetDate: '2026-11-26',
-        actualDate: '2026-11-26',
-        completed: true,
-        notes: 'On track (2 days) — Completed comprehensive notes & study questions.',
+        actualDate: '',
+        completed: false,
+        notes: 'Completed comprehensive notes & study questions — pass Ch. 1 Vocab Quiz (85%+) to finalize!',
         subtopics: [
           'The Muscular System',
           'The Nervous System',
@@ -805,6 +827,93 @@
     // 2. APPLICATION STATE & STORAGE
     // =========================================================================
     const STORAGE_KEY = 'nsca_cpt_tracker_v2';
+    const QUIZ_GATES_KEY = 'nsca_cpt_quiz_gates_v1';
+
+    const CHAPTER_QUIZZES = {
+      ch1: {
+        slug: 'nsca_cpt_chapter_1_vocabulary_quiz_flashcards.html',
+        label: 'Ch. 1 Quiz & Flashcards',
+        chapterLabel: 'Ch. 1',
+        requiredPct: 85
+      }
+    };
+
+    let pendingGateQuizChapterId = 'ch1';
+
+    function getChapterQuizStatus(chId) {
+      const cfg = CHAPTER_QUIZZES[chId];
+      if (!cfg) return null;
+      const fallback = { passed: false, bestScorePct: 0, lastScorePct: null, attempts: 0 };
+      try {
+        const raw = localStorage.getItem(QUIZ_GATES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed[chId]) {
+            return { ...cfg, ...fallback, ...parsed[chId] };
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read quiz gates:', e);
+      }
+      return { ...cfg, ...fallback };
+    }
+
+    function getBlockingQuizForChapter(targetChapterId) {
+      const targetIdx = DEFAULT_CURRICULUM.findIndex(c => c.id === targetChapterId);
+      if (targetIdx === -1) return null;
+
+      // Check all chapters up to and including targetChapterId for unpassed required quizzes
+      for (let i = 0; i <= targetIdx; i++) {
+        const checkId = DEFAULT_CURRICULUM[i].id;
+        const qStatus = getChapterQuizStatus(checkId);
+        if (qStatus && !qStatus.passed) {
+          return {
+            blockingChapterId: checkId,
+            isSelf: checkId === targetChapterId,
+            ...qStatus
+          };
+        }
+      }
+      return null;
+    }
+
+    function openChapterQuiz(chId) {
+      const cfg = CHAPTER_QUIZZES[chId];
+      if (!cfg) return;
+      try {
+        if (window.top && window.top !== window && window.top.location.pathname.startsWith('/study/')) {
+          window.top.location.href = `/study/${cfg.slug}`;
+          return;
+        }
+      } catch (e) {
+        // Fallback to relative path
+      }
+      window.location.href = cfg.slug;
+    }
+
+    function showQuizGateModal(blocker, attemptedChapterNumber) {
+      pendingGateQuizChapterId = blocker.blockingChapterId;
+      const modal = document.getElementById('quizGateModal');
+      const titleEl = document.getElementById('quizGateModalTitle');
+      const bodyEl = document.getElementById('quizGateModalBody');
+      const launchBtn = document.getElementById('launchQuizFromGateBtn');
+
+      const bestNote = blocker.attempts > 0
+        ? ` Your current best is <strong>${blocker.bestScorePct}%</strong> across ${blocker.attempts} attempt${blocker.attempts === 1 ? '' : 's'}.`
+        : '';
+
+      if (blocker.isSelf) {
+        titleEl.textContent = `Pass ${blocker.chapterLabel} Quiz (${blocker.requiredPct}%+) to Complete`;
+        bodyEl.innerHTML = `You can take the <strong>${blocker.label}</strong> as many times as you want, but you need at least <strong>${blocker.requiredPct}%</strong> to mark ${blocker.chapterLabel} complete and move on.${bestNote}`;
+      } else {
+        titleEl.textContent = `Pass ${blocker.chapterLabel} Quiz Before ${attemptedChapterNumber}`;
+        bodyEl.innerHTML = `Before moving on to complete <strong>${attemptedChapterNumber}</strong>, score <strong>${blocker.requiredPct}% or higher</strong> on the <strong>${blocker.label}</strong> (unlimited retakes allowed!).${bestNote}`;
+      }
+
+      launchBtn.innerHTML = `Open ${blocker.label} &rarr;`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
     function buildInitialState() {
       const chapters = DEFAULT_CURRICULUM.map(ch => ({
@@ -830,6 +939,11 @@
           const parsed = JSON.parse(saved);
           if (parsed && Array.isArray(parsed.chapters) && parsed.chapters.length === DEFAULT_CURRICULUM.length) {
             parsed.chapters.forEach(ch => {
+              const qStatus = getChapterQuizStatus(ch.id);
+              if (qStatus && !qStatus.passed && ch.completed) {
+                ch.completed = false;
+                ch.actualDate = '';
+              }
               if (!ch.completed && ch.actualDate) {
                 ch.actualDate = '';
               }
@@ -1045,10 +1159,25 @@
         const subDone = ch.subtopicsChecked.filter(Boolean).length;
         const subTotal = ch.subtopics.length;
         const subPct = Math.round((subDone / subTotal) * 100);
+        const quizStatus = getChapterQuizStatus(ch.id);
+        const blocker = getBlockingQuizForChapter(ch.id);
 
         const domainBadges = ch.domains.map(d =>
           `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border ${getDomainBadgeClasses(d)}">${d}</span>`
         ).join('');
+
+        let quizBadgeHtml = '';
+        if (quizStatus) {
+          if (quizStatus.passed) {
+            quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">&#10003; Quiz Passed (${quizStatus.bestScorePct}% &bull; ${quizStatus.attempts} tr${quizStatus.attempts === 1 ? 'y' : 'ies'})</span>`;
+          } else if (quizStatus.attempts > 0) {
+            quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Quiz Best: ${quizStatus.bestScorePct}% (Need ${quizStatus.requiredPct}%+ &bull; ${quizStatus.attempts} tr${quizStatus.attempts === 1 ? 'y' : 'ies'})</span>`;
+          } else {
+            quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-nsca-50 text-nsca-800 border border-nsca-200">Quiz Gate: ${quizStatus.requiredPct}%+ Required</span>`;
+          }
+        } else if (blocker && !blocker.isSelf && ch.id === 'ch2') {
+          quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">&#128274; Pass ${blocker.chapterLabel} Quiz (${blocker.requiredPct}%+) First</span>`;
+        }
 
         const priorityBadge = ch.priority
           ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
@@ -1094,6 +1223,7 @@
                       <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold border ${variance.badgeClass}">
                         ${variance.label}
                       </span>
+                      ${quizBadgeHtml}
                     </div>
 
                     <h3 class="text-base sm:text-lg font-bold ${ch.completed ? 'text-slate-600' : 'text-slate-900'} leading-snug">
@@ -1105,8 +1235,17 @@
                   </div>
                 </div>
 
-                <!-- Right: Target Date, Actual Date, Sub-topic Toggle -->
+                <!-- Right: Target Date, Actual Date, Quiz Launch, Sub-topic Toggle -->
                 <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 lg:justify-end pl-9 lg:pl-0">
+                  ${quizStatus ? `
+                    <button
+                      type="button"
+                      onclick="openChapterQuiz('${ch.id}')"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer ${quizStatus.passed ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-nsca-600 hover:bg-nsca-500 text-white'}">
+                      <span>${quizStatus.passed ? 'Quiz &amp; Cards &#10003;' : 'Quiz &amp; Flashcards &rarr;'}</span>
+                    </button>
+                  ` : ''}
+
                   <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-left">
                     <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Target Date</div>
                     <div class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">${formatDisplayDate(ch.targetDate)}</div>
@@ -1209,6 +1348,15 @@
     function toggleChapterComplete(id) {
       const ch = state.chapters.find(c => c.id === id);
       if (!ch) return;
+
+      if (!ch.completed) {
+        const blocker = getBlockingQuizForChapter(id);
+        if (blocker) {
+          showQuizGateModal(blocker, ch.number);
+          return;
+        }
+      }
+
       ch.completed = !ch.completed;
       if (ch.completed) {
         ch.subtopicsChecked = ch.subtopics.map(() => true);
@@ -1229,6 +1377,15 @@
       ch.subtopicsChecked[idx] = !ch.subtopicsChecked[idx];
       const allDone = ch.subtopicsChecked.every(Boolean);
       if (allDone && !ch.completed) {
+        const blocker = getBlockingQuizForChapter(id);
+        if (blocker) {
+          saveState();
+          refreshAll();
+          if (blocker.isSelf) {
+            showQuizGateModal(blocker, ch.number);
+          }
+          return;
+        }
         ch.completed = true;
         if (!ch.actualDate) {
           ch.actualDate = state.referenceDate || new Date().toISOString().slice(0, 10);
@@ -1245,10 +1402,22 @@
       const ch = state.chapters.find(c => c.id === id);
       if (!ch) return;
       ch.subtopicsChecked = ch.subtopics.map(() => value);
-      ch.completed = value;
-      if (value && !ch.actualDate) {
-        ch.actualDate = state.referenceDate || new Date().toISOString().slice(0, 10);
-      } else if (!value) {
+      if (value) {
+        const blocker = getBlockingQuizForChapter(id);
+        if (blocker) {
+          ch.completed = false;
+          ch.actualDate = '';
+          saveState();
+          refreshAll();
+          showQuizGateModal(blocker, ch.number);
+          return;
+        }
+        ch.completed = true;
+        if (!ch.actualDate) {
+          ch.actualDate = state.referenceDate || new Date().toISOString().slice(0, 10);
+        }
+      } else {
+        ch.completed = false;
         ch.actualDate = '';
       }
       saveState();
@@ -1258,6 +1427,16 @@
     function updateActualDate(id, newDate) {
       const ch = state.chapters.find(c => c.id === id);
       if (!ch) return;
+      if (newDate) {
+        const blocker = getBlockingQuizForChapter(id);
+        if (blocker) {
+          ch.actualDate = '';
+          saveState();
+          refreshAll();
+          showQuizGateModal(blocker, ch.number);
+          return;
+        }
+      }
       ch.actualDate = newDate || '';
       if (newDate && !ch.completed) {
         ch.completed = true;
@@ -1422,10 +1601,37 @@
       resetModal.classList.remove('flex');
     });
     document.getElementById('confirmReset').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(QUIZ_GATES_KEY);
+      } catch (e) {}
       state = buildInitialState();
       saveState();
       resetModal.classList.add('hidden');
       resetModal.classList.remove('flex');
+      refreshAll();
+    });
+
+    // Quiz Gate Modal Handlers
+    const quizGateModal = document.getElementById('quizGateModal');
+    document.getElementById('closeQuizGateModal').addEventListener('click', () => {
+      quizGateModal.classList.add('hidden');
+      quizGateModal.classList.remove('flex');
+    });
+    document.getElementById('launchQuizFromGateBtn').addEventListener('click', () => {
+      quizGateModal.classList.add('hidden');
+      quizGateModal.classList.remove('flex');
+      openChapterQuiz(pendingGateQuizChapterId);
+    });
+
+    // Live sync when returning from Quiz tab
+    window.addEventListener('storage', (e) => {
+      if (e.key === QUIZ_GATES_KEY || e.key === STORAGE_KEY) {
+        state = loadState();
+        refreshAll();
+      }
+    });
+    window.addEventListener('focus', () => {
+      state = loadState();
       refreshAll();
     });
 

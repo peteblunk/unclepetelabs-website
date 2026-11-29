@@ -1,11 +1,17 @@
 import fs from 'fs/promises';
 import path from 'path';
 
+export type StudyDocCategory = 'schedule' | 'quiz' | 'resource';
+
 export interface StudyDocumentMeta {
   slug: string;
   filename: string;
   title: string;
+  shortLabel: string;
   subtitle: string;
+  category: StudyDocCategory;
+  chapterId?: string;
+  chapterNumber?: number;
   extension: string;
   sizeKb: number;
   updatedAtIso: string;
@@ -25,7 +31,44 @@ function humanizeFilename(filename: string): string {
     .replace(/\b\w/g, (ch) => ch.toUpperCase());
 }
 
-function extractHtmlMetadata(htmlSource: string, fallbackFilename: string): {
+function classifyStudyDocument(filename: string): {
+  category: StudyDocCategory;
+  chapterId?: string;
+  chapterNumber?: number;
+  shortLabel: string;
+} {
+  const lower = filename.toLowerCase();
+  const chapterMatch = lower.match(/chapter[_-]?(\d+)/i) || lower.match(/\bch[_-]?(\d+)\b/i);
+
+  if (lower.includes('schedule') || lower.includes('progress_tracker')) {
+    return {
+      category: 'schedule',
+      shortLabel: 'MASTER SCHEDULE',
+    };
+  }
+
+  if (chapterMatch || lower.includes('quiz') || lower.includes('flashcard')) {
+    const num = chapterMatch ? parseInt(chapterMatch[1], 10) : undefined;
+    return {
+      category: 'quiz',
+      chapterNumber: num,
+      chapterId: num ? `ch${num}` : undefined,
+      shortLabel: num ? `CH. ${num} QUIZ & CARDS` : 'QUIZ & FLASHCARDS',
+    };
+  }
+
+  return {
+    category: 'resource',
+    shortLabel: humanizeFilename(filename).slice(0, 20).toUpperCase(),
+  };
+}
+
+function extractHtmlMetadata(
+  htmlSource: string,
+  fallbackFilename: string,
+  category: StudyDocCategory,
+  chapterNumber?: number
+): {
   title: string;
   subtitle: string;
 } {
@@ -40,6 +83,16 @@ function extractHtmlMetadata(htmlSource: string, fallbackFilename: string): {
         .replace(/&quot;/g, '"')
     : humanizeFilename(fallbackFilename);
 
+  if (category === 'quiz') {
+    const termsMatch = htmlSource.match(/(\d+)\s+Terms\s+Available/i);
+    const termPart = termsMatch ? `${termsMatch[1]} Vocabulary Terms` : 'Interactive Quiz & 3D Flashcards';
+    const chLabel = chapterNumber ? `Chapter ${chapterNumber}` : 'Chapter';
+    return {
+      title: cleanTitle,
+      subtitle: `${termPart} • Unlimited Retakes • 85%+ Required to Pass ${chLabel}`,
+    };
+  }
+
   const badgeMatch = htmlSource.match(/NSCA[^<]{3,80}/i);
   const planMatch = htmlSource.match(/\d+-Week[^<]{3,90}/i);
   const subtitleParts = [badgeMatch?.[0]?.trim(), planMatch?.[0]?.trim()].filter(Boolean);
@@ -50,6 +103,17 @@ function extractHtmlMetadata(htmlSource: string, fallbackFilename: string): {
       : 'Interactive HTML Study Module';
 
   return { title: cleanTitle, subtitle };
+}
+
+function sortStudyDocuments(a: StudyDocumentMeta, b: StudyDocumentMeta): number {
+  const rank = (cat: StudyDocCategory) => (cat === 'schedule' ? 0 : cat === 'quiz' ? 1 : 2);
+  if (rank(a.category) !== rank(b.category)) {
+    return rank(a.category) - rank(b.category);
+  }
+  if (a.chapterNumber !== undefined && b.chapterNumber !== undefined && a.chapterNumber !== b.chapterNumber) {
+    return a.chapterNumber - b.chapterNumber;
+  }
+  return a.title.localeCompare(b.title);
 }
 
 export async function listStudyDocuments(): Promise<StudyDocumentMeta[]> {
@@ -73,16 +137,22 @@ export async function listStudyDocuments(): Promise<StudyDocumentMeta[]> {
     const stat = await fs.stat(fullPath).catch(() => null);
     if (!stat || !stat.isFile()) continue;
 
+    const classification = classifyStudyDocument(entry);
     let title = humanizeFilename(entry);
     let subtitle = `${ext.replace('.', '').toUpperCase()} Study Resource`;
 
     if (ext === '.html' || ext === '.htm') {
       const headChunk = await fs
         .readFile(fullPath, 'utf8')
-        .then((content) => content.slice(0, 8192))
+        .then((content) => content.slice(0, 12000))
         .catch(() => '');
       if (headChunk) {
-        const extracted = extractHtmlMetadata(headChunk, entry);
+        const extracted = extractHtmlMetadata(
+          headChunk,
+          entry,
+          classification.category,
+          classification.chapterNumber
+        );
         title = extracted.title;
         subtitle = extracted.subtitle;
       }
@@ -92,14 +162,18 @@ export async function listStudyDocuments(): Promise<StudyDocumentMeta[]> {
       slug: entry,
       filename: entry,
       title,
+      shortLabel: classification.shortLabel,
       subtitle,
+      category: classification.category,
+      chapterId: classification.chapterId,
+      chapterNumber: classification.chapterNumber,
       extension: ext.replace('.', '').toUpperCase(),
       sizeKb: Math.max(1, Math.round(stat.size / 1024)),
       updatedAtIso: stat.mtime.toISOString(),
     });
   }
 
-  return docs.sort((a, b) => a.title.localeCompare(b.title));
+  return docs.sort(sortStudyDocuments);
 }
 
 export async function resolveStudyDocumentFile(slug: string): Promise<{

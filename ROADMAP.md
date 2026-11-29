@@ -17,7 +17,8 @@
 - [x] Add 3-click Easter Egg trigger + Cyber-Egyptian PIN keypad modal on the Contact section Thoth Scarab Circuit image.
 - [x] Confirm `STUDY_VAULT_PIN` (`0510` configured in `.env.local` and server fallback).
 - [x] Add Actual Date reset/clear support when unchecking chapters in `nsca_cpt_study_schedule_progress_tracker.html`.
-- [x] Commit & push Study Vault Easter Egg to `master` for automatic Vercel production deployment.
+- [x] Wire Chapter 1 Vocabulary Quiz & Flashcards (`nsca_cpt_chapter_1_vocabulary_quiz_flashcards.html`) into Study Vault & Schedule Tracker with unlimited retakes and an 85% mastery pass gate to unlock moving on.
+- [x] Commit & push Study Vault Easter Egg and Chapter 1 Quiz gate to `master` for automatic Vercel production deployment.
 - [ ] Optional: Incorporate `portfolio-export/` Cyber-Egyptian vector & animation showcase onto Uncle Pete Labs if desired alongside Ibis Labs.
 - [ ] Audit unmerged feature branches (`feature/issue-3-bond-education`, `fix/issue-5-international-bonds`, `fix/issue-10-logic-separation-audit`) for consolidation into `master`.
 
