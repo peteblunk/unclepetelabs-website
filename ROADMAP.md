@@ -18,8 +18,10 @@
 - [x] Confirm `STUDY_VAULT_PIN` (`0510` configured in `.env.local` and server fallback).
 - [x] Add Actual Date reset/clear support when unchecking chapters in `nsca_cpt_study_schedule_progress_tracker.html`.
 - [x] Wire Chapter 1 Vocabulary Quiz & Flashcards (`nsca_cpt_chapter_1_vocabulary_quiz_flashcards.html`) into Study Vault & Schedule Tracker with unlimited retakes and an 85% mastery pass gate to unlock moving on.
-- [x] Pre-wire all remaining 25 curriculum units (`Ch. 2`–`Ch. 25` + `Appendix`) with their exact textbook sections, dynamic `/study/lab/[chapterId]` Mastery Lab shells, and auto-activating 85% pass gates via `/api/study/catalog`.
-- [x] Commit & push Study Vault Easter Egg and 26-unit Chapter Lab wiring to `master` for automatic Vercel production deployment.
+- [x] Pre-wire all remaining curriculum units (`Ch. 2`–`Ch. 25` + `Appendix`) with their exact textbook sections, dynamic `/study/lab/[chapterId]` Mastery Lab shells, and auto-activating 85% pass gates via `/api/study/catalog`.
+- [x] Hook up Chapter 2 Cardiorespiratory Vocabulary Lab (`58` terms), lock Primary Chapter Checkmarks strictly behind 85%+ quiz attainment (decoupled from TOC reading checkoffs), and default completed `Actual Date` to today's local date (editable).
+- [x] Add `★ Extra Review` card flagging and build the Multi-Chapter Flashcard Mixer (`/study/flashcards`) supporting single-chapter or mixed-chapter study across `All`, `Needs Work`, `★ Extra Review`, `Unmastered`, and `Mastered` filters.
+- [x] Commit & push Study Vault updates to `master` for automatic Vercel production deployment.
 - [ ] Optional: Incorporate `portfolio-export/` Cyber-Egyptian vector & animation showcase onto Uncle Pete Labs if desired alongside Ibis Labs.
 - [ ] Audit unmerged feature branches (`feature/issue-3-bond-education`, `fix/issue-5-international-bonds`, `fix/issue-10-logic-separation-audit`) for consolidation into `master`.
 

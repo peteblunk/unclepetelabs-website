@@ -62,6 +62,12 @@ export default async function ChapterLabPage({ params }: ChapterLabPageProps) {
           </Link>
           <span className="text-slate-700">|</span>
           <Link
+            href="/study/flashcards"
+            className="px-2.5 py-1 rounded-sm text-[11px] uppercase tracking-wider border border-[#ffaa00]/45 text-[#ffaa00] hover:border-[#ffaa00] transition-colors shrink-0"
+          >
+            ⇄ FLASHCARD MIXER
+          </Link>
+          <Link
             href="/study/nsca_cpt_study_schedule_progress_tracker.html"
             className="px-2.5 py-1 rounded-sm text-[11px] uppercase tracking-wider border border-[#00ffff]/20 text-slate-300 hover:border-[#00ffff]/60 hover:text-[#00ffff] transition-colors shrink-0"
           >

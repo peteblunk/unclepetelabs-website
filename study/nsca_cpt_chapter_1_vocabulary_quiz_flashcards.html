@@ -80,6 +80,10 @@
           &larr; Study Schedule
         </button>
 
+        <button type="button" onclick="goToFlashcardMixer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer">
+          &#8644; Mix Chapters
+        </button>
+
         <nav class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="tablist">
           <button id="tab-quiz" onclick="switchMode('quiz')" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-nsca-600 text-white shadow-sm">
             Quiz
@@ -112,11 +116,11 @@
     <!-- Mastery Overview Pill Bar -->
     <div class="mb-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter Mastery</div>
-          <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 1 Mastery</div>
+          <div class="flex flex-wrap items-center gap-2">
             <span id="mastered-count-badge" class="text-sm font-bold text-nsca-600 dark:text-nsca-400">0 / 71 Mastered</span>
-            <span class="text-xs text-slate-400">(Saved locally)</span>
+            <span id="review-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">&#9733; 0 Extra Review</span>
           </div>
         </div>
         <div class="flex-1 min-w-[160px] max-w-xs bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
@@ -199,12 +203,15 @@
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
               3. Question Pool
             </label>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" onclick="setQuizPool('all')" data-pool="all" class="pool-btn p-3 rounded-xl border border-nsca-500 bg-nsca-500/10 text-nsca-600 dark:text-nsca-400 font-semibold text-sm text-center transition-all">
-                All Selected
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setQuizPool('all')" data-pool="all" class="pool-btn p-3 rounded-xl border border-nsca-500 bg-nsca-500/10 text-nsca-600 dark:text-nsca-400 font-semibold text-xs sm:text-sm text-center transition-all">
+                All
               </button>
-              <button type="button" onclick="setQuizPool('unmastered')" data-pool="unmastered" class="pool-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-sm text-center transition-all">
-                Needs Review
+              <button type="button" onclick="setQuizPool('unmastered')" data-pool="unmastered" class="pool-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-xs sm:text-sm text-center transition-all">
+                Needs Work
+              </button>
+              <button type="button" onclick="setQuizPool('extra_review')" data-pool="extra_review" class="pool-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-xs sm:text-sm text-center transition-all">
+                &#9733; Extra
               </button>
             </div>
           </div>
@@ -257,11 +264,16 @@
 
           <!-- Instant Explanation Banner -->
           <div id="q-feedback" class="hidden mt-6 p-4 rounded-xl border text-sm leading-relaxed">
-            <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
               <span id="q-feedback-title" class="font-bold text-base">Correct!</span>
-              <button id="q-master-toggle" onclick="toggleCurrentQuizTermMastered()" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">
-                Mark Mastered
-              </button>
+              <div class="flex items-center gap-2">
+                <button id="q-review-toggle" type="button" onclick="toggleCurrentQuizTermExtraReview()" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">
+                  &#9733; Extra Review
+                </button>
+                <button id="q-master-toggle" type="button" onclick="toggleCurrentQuizTermMastered()" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">
+                  Mark Mastered
+                </button>
+              </div>
             </div>
             <p id="q-feedback-text" class="text-slate-700 dark:text-slate-300"></p>
           </div>
@@ -330,12 +342,17 @@
 
           <select id="fc-status-filter" onchange="filterFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
             <option value="all">All Cards</option>
-            <option value="review">Needs Review Only</option>
-            <option value="mastered">Mastered Only</option>
+            <option value="needs_work">Needs Work (Unmastered + Extra Review)</option>
+            <option value="extra_review">&#9733; Marked for Extra Review Only</option>
+            <option value="unmastered">Unmastered Only</option>
+            <option value="mastered">&#10003; Mastered Only</option>
           </select>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="goToFlashcardMixer()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer">
+            &#8644; Mix All Chapters
+          </button>
           <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
             &#128256; Shuffle
           </button>
@@ -404,16 +421,20 @@
       </div>
 
       <!-- Flashcard Navigation & Mastery Controls -->
-      <div id="fc-controls" class="grid grid-cols-3 gap-3">
-        <button onclick="prevCard()" class="py-3.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500 font-bold text-sm transition-all">
+      <div id="fc-controls" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button onclick="prevCard()" class="py-3.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500 font-bold text-sm transition-all cursor-pointer">
           &larr; Prev
         </button>
 
-        <button id="fc-master-btn" onclick="toggleFlashcardMastered()" class="py-3.5 px-4 rounded-xl bg-emerald-600/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white font-bold text-sm transition-all">
+        <button id="fc-review-btn" onclick="toggleFlashcardExtraReview()" class="py-3.5 px-4 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+          &#9733; Extra Review
+        </button>
+
+        <button id="fc-master-btn" onclick="toggleFlashcardMastered()" class="py-3.5 px-4 rounded-xl bg-emerald-600/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
           &#10003; Mark Mastered
         </button>
 
-        <button onclick="nextCard()" class="py-3.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500 font-bold text-sm transition-all">
+        <button onclick="nextCard()" class="py-3.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500 font-bold text-sm transition-all cursor-pointer">
           Next &rarr;
         </button>
       </div>
@@ -961,6 +982,7 @@
     // STATE MANAGEMENT & PERSISTENCE
     // =========================================================================
     const STORAGE_KEY = 'nsca_ch1_vocab_mastery_v1';
+    const REVIEW_STORAGE_KEY = 'nsca_ch1_vocab_review_v1';
     const THEME_KEY = 'nsca_ch1_theme_v1';
     const QUIZ_GATES_KEY = 'nsca_cpt_quiz_gates_v1';
     const SCHEDULE_TRACKER_KEY = 'nsca_cpt_tracker_v2';
@@ -968,13 +990,22 @@
     const PASS_THRESHOLD_PCT = 85;
 
     let masteredIds = new Set();
+    let extraReviewIds = new Set();
     let currentMode = 'quiz';
     let isDrillRetry = false;
+
+    function getTodayLocalIso() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
 
     function goToStudySchedule() {
       const targetDoc = 'nsca_cpt_study_schedule_progress_tracker.html';
       try {
-        if (window.top && window.top !== window && window.top.location.pathname.startsWith('/study/')) {
+        if (window.top && window.top !== window && window.top.location.pathname.startsWith('/study')) {
           window.top.location.href = `/study/${targetDoc}`;
           return;
         }
@@ -982,6 +1013,16 @@
         // Cross-origin fallback
       }
       window.location.href = targetDoc;
+    }
+
+    function goToFlashcardMixer() {
+      try {
+        if (window.top && window.top !== window) {
+          window.top.location.href = '/study/flashcards';
+          return;
+        }
+      } catch (e) {}
+      window.location.href = '/study/flashcards';
     }
 
     function loadQuizGate() {
@@ -1010,7 +1051,7 @@
       if (scorePct >= PASS_THRESHOLD_PCT) {
         gate.passed = true;
         if (!gate.passedAt) {
-          gate.passedAt = new Date().toISOString().slice(0, 10);
+          gate.passedAt = getTodayLocalIso();
         }
         syncChapterCompletionToSchedule(scorePct, gate.attempts);
       }
@@ -1036,13 +1077,6 @@
         const ch = scheduleState.chapters.find(c => c.id === CHAPTER_ID);
         if (!ch) return;
 
-        ch.completed = true;
-        if (Array.isArray(ch.subtopics)) {
-          ch.subtopicsChecked = ch.subtopics.map(() => true);
-        }
-        if (!ch.actualDate) {
-          ch.actualDate = scheduleState.referenceDate || new Date().toISOString().slice(0, 10);
-        }
         const stamp = `Passed Ch. 1 Quiz (${scorePct}% on attempt #${attempts})`;
         if (!ch.notes) {
           ch.notes = stamp;
@@ -1094,7 +1128,17 @@
     document.addEventListener('DOMContentLoaded', () => {
       loadTheme();
       loadMastery();
+      loadExtraReview();
       updateSystemCounts();
+      updateMasteryUI();
+      updateGateStatusUI();
+      filterFlashcards();
+      renderGlossary();
+    });
+
+    window.addEventListener('storage', () => {
+      loadMastery();
+      loadExtraReview();
       updateMasteryUI();
       updateGateStatusUI();
       filterFlashcards();
@@ -1137,6 +1181,31 @@
         console.warn('Could not save mastery to localStorage:', e);
       }
       updateMasteryUI();
+      updateAvailablePill();
+    }
+
+    function loadExtraReview() {
+      try {
+        const raw = localStorage.getItem(REVIEW_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            extraReviewIds = new Set(parsed);
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load extra review:', e);
+      }
+    }
+
+    function saveExtraReview() {
+      try {
+        localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify([...extraReviewIds]));
+      } catch (e) {
+        console.warn('Could not save extra review:', e);
+      }
+      updateMasteryUI();
+      updateAvailablePill();
     }
 
     function updateMasteryUI() {
@@ -1145,6 +1214,10 @@
       const pct = Math.round((count / total) * 100);
       document.getElementById('mastered-count-badge').textContent = `${count} / ${total} Mastered (${pct}%)`;
       document.getElementById('mastery-progress-bar').style.width = `${pct}%`;
+      const revBadge = document.getElementById('review-count-badge');
+      if (revBadge) {
+        revBadge.textContent = `\u2605 ${extraReviewIds.size} Extra Review`;
+      }
     }
 
     function updateSystemCounts() {
@@ -1235,7 +1308,12 @@
     function getFilteredQuizPool() {
       return VOCAB_DATA.filter(item => {
         const sysMatch = quizConfig.system === 'All' || item.system === quizConfig.system;
-        const poolMatch = quizConfig.pool === 'all' || !masteredIds.has(item.id);
+        let poolMatch = true;
+        if (quizConfig.pool === 'unmastered') {
+          poolMatch = !masteredIds.has(item.id) || extraReviewIds.has(item.id);
+        } else if (quizConfig.pool === 'extra_review') {
+          poolMatch = extraReviewIds.has(item.id);
+        }
         return sysMatch && poolMatch;
       });
     }
@@ -1399,13 +1477,24 @@
     function updateQuizMasterToggleBtn() {
       const q = quizQuestions[currentQIndex];
       const btn = document.getElementById('q-master-toggle');
+      const revBtn = document.getElementById('q-review-toggle');
       const isMastered = masteredIds.has(q.target.id);
+      const isReview = extraReviewIds.has(q.target.id);
       if (isMastered) {
         btn.textContent = '\u2713 Mastered';
-        btn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-emerald-500/40 bg-emerald-500/20 text-emerald-600 dark:text-emerald-300';
+        btn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-emerald-500/40 bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 cursor-pointer';
       } else {
         btn.textContent = '+ Mark Mastered';
-        btn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-nsca-500 text-slate-600 dark:text-slate-300';
+        btn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-nsca-500 text-slate-600 dark:text-slate-300 cursor-pointer';
+      }
+      if (revBtn) {
+        if (isReview) {
+          revBtn.textContent = '\u2605 Extra Review';
+          revBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-amber-500/50 bg-amber-500/20 text-amber-600 dark:text-amber-300 cursor-pointer';
+        } else {
+          revBtn.textContent = '+ Extra Review';
+          revBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-slate-600 dark:text-slate-300 cursor-pointer';
+        }
       }
     }
 
@@ -1415,8 +1504,23 @@
         masteredIds.delete(q.target.id);
       } else {
         masteredIds.add(q.target.id);
+        extraReviewIds.delete(q.target.id);
+        saveExtraReview();
       }
       saveMastery();
+      updateQuizMasterToggleBtn();
+    }
+
+    function toggleCurrentQuizTermExtraReview() {
+      const q = quizQuestions[currentQIndex];
+      if (extraReviewIds.has(q.target.id)) {
+        extraReviewIds.delete(q.target.id);
+      } else {
+        extraReviewIds.add(q.target.id);
+        masteredIds.delete(q.target.id);
+        saveMastery();
+      }
+      saveExtraReview();
       updateQuizMasterToggleBtn();
     }
 
@@ -1464,7 +1568,7 @@
           badgeEl.className = 'inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-3xl font-extrabold mb-3 border border-emerald-500/40';
           titleEl.textContent = 'Chapter 1 Passed!';
           bannerEl.className = 'p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 text-sm leading-relaxed text-center font-medium';
-          bannerEl.textContent = `\u2713 ${PASS_THRESHOLD_PCT}%+ Mastery Gate Cleared (Attempt #${gate.attempts} \u2022 Best: ${gate.bestScorePct}%)! Chapter 1 is marked complete on your Study Schedule and you're cleared to move on to Chapter 2. Retake anytime for extra reps!`;
+          bannerEl.textContent = `\u2713 ${PASS_THRESHOLD_PCT}%+ Mastery Gate Cleared (Attempt #${gate.attempts} \u2022 Best: ${gate.bestScorePct}%)! Your Chapter 1 primary checkmark is unlocked on the Study Schedule (defaults to today's date when checked). Retake anytime for extra reps!`;
           continueBtn.classList.remove('hidden');
         } else {
           badgeEl.className = 'inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 text-3xl font-extrabold mb-3 border border-amber-500/40';
@@ -1546,7 +1650,12 @@
       filteredCards = VOCAB_DATA.filter(item => {
         const sysMatch = sys === 'All' || item.system === sys;
         const isMast = masteredIds.has(item.id);
-        const statusMatch = status === 'all' || (status === 'mastered' && isMast) || (status === 'review' && !isMast);
+        const isRev = extraReviewIds.has(item.id);
+        let statusMatch = true;
+        if (status === 'mastered') statusMatch = isMast;
+        else if (status === 'extra_review') statusMatch = isRev;
+        else if (status === 'unmastered') statusMatch = !isMast;
+        else if (status === 'needs_work' || status === 'review') statusMatch = !isMast || isRev;
         return sysMatch && statusMatch;
       });
 
@@ -1598,19 +1707,38 @@
       document.getElementById('fc-context').textContent = card.context;
 
       const isMastered = masteredIds.has(card.id);
+      const isExtraReview = extraReviewIds.has(card.id);
       const statusBadge = document.getElementById('fc-front-status');
       const masterBtn = document.getElementById('fc-master-btn');
+      const reviewBtn = document.getElementById('fc-review-btn');
 
-      if (isMastered) {
+      if (isExtraReview) {
+        statusBadge.textContent = '\u2605 Extra Review';
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/40';
+      } else if (isMastered) {
         statusBadge.textContent = '\u2713 Mastered';
         statusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
-        masterBtn.textContent = '\u2713 Mastered (Click to Undo)';
-        masterBtn.className = 'py-3.5 px-4 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm transition-all';
       } else {
-        statusBadge.textContent = 'Needs Review';
+        statusBadge.textContent = 'Needs Work';
         statusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500';
+      }
+
+      if (reviewBtn) {
+        if (isExtraReview) {
+          reviewBtn.textContent = '\u2605 Extra Review (On)';
+          reviewBtn.className = 'py-3.5 px-4 rounded-xl bg-amber-500 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+        } else {
+          reviewBtn.textContent = '\u2605 Extra Review';
+          reviewBtn.className = 'py-3.5 px-4 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+        }
+      }
+
+      if (isMastered) {
+        masterBtn.textContent = '\u2713 Mastered (Undo)';
+        masterBtn.className = 'py-3.5 px-4 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+      } else {
         masterBtn.textContent = '\u2713 Mark Mastered';
-        masterBtn.className = 'py-3.5 px-4 rounded-xl bg-emerald-600/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white font-bold text-xs sm:text-sm transition-all';
+        masterBtn.className = 'py-3.5 px-4 rounded-xl bg-emerald-600/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
       }
     }
 
@@ -1633,6 +1761,20 @@
       renderFlashcard();
     }
 
+    function toggleFlashcardExtraReview() {
+      if (filteredCards.length === 0) return;
+      const card = filteredCards[fcIndex];
+      if (extraReviewIds.has(card.id)) {
+        extraReviewIds.delete(card.id);
+      } else {
+        extraReviewIds.add(card.id);
+        masteredIds.delete(card.id);
+        saveMastery();
+      }
+      saveExtraReview();
+      renderFlashcard();
+    }
+
     function toggleFlashcardMastered() {
       if (filteredCards.length === 0) return;
       const card = filteredCards[fcIndex];
@@ -1640,6 +1782,8 @@
         masteredIds.delete(card.id);
       } else {
         masteredIds.add(card.id);
+        extraReviewIds.delete(card.id);
+        saveExtraReview();
       }
       saveMastery();
       renderFlashcard();
@@ -1659,6 +1803,12 @@
       } else if (e.code === 'ArrowLeft') {
         e.preventDefault();
         prevCard();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        toggleFlashcardExtraReview();
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        toggleFlashcardMastered();
       }
     });
 
@@ -1688,6 +1838,7 @@
 
       matches.forEach(item => {
         const isMast = masteredIds.has(item.id);
+        const isRev = extraReviewIds.has(item.id);
         const card = document.createElement('div');
         card.className = 'p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500/40 transition-colors';
         card.innerHTML = `
@@ -1696,9 +1847,14 @@
               <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${item.term}</h3>
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-nsca-500/15 text-nsca-600 dark:text-nsca-400">${item.system}</span>
             </div>
-            <button onclick="toggleGlossaryMaster('${item.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors ${isMast ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:border-nsca-500'}">
-              ${isMast ? '\u2713 Mastered' : 'Mark Mastered'}
-            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleGlossaryReview('${item.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${isRev ? 'border-amber-500/50 bg-amber-500/20 text-amber-600 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:border-amber-500'}">
+                ${isRev ? '\u2605 Extra Review' : '+ Extra Review'}
+              </button>
+              <button onclick="toggleGlossaryMaster('${item.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${isMast ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:border-nsca-500'}">
+                ${isMast ? '\u2713 Mastered' : 'Mark Mastered'}
+              </button>
+            </div>
           </div>
           <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-2">${item.definition}</p>
           <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"><span class="font-semibold text-nsca-600 dark:text-nsca-400">Training Application:</span> ${item.context}</p>
@@ -1707,11 +1863,25 @@
       });
     }
 
+    function toggleGlossaryReview(id) {
+      if (extraReviewIds.has(id)) {
+        extraReviewIds.delete(id);
+      } else {
+        extraReviewIds.add(id);
+        masteredIds.delete(id);
+        saveMastery();
+      }
+      saveExtraReview();
+      renderGlossary();
+    }
+
     function toggleGlossaryMaster(id) {
       if (masteredIds.has(id)) {
         masteredIds.delete(id);
       } else {
         masteredIds.add(id);
+        extraReviewIds.delete(id);
+        saveExtraReview();
       }
       saveMastery();
       renderGlossary();

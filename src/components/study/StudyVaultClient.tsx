@@ -16,6 +16,7 @@ import {
   CalendarRange,
   Layers,
   ArrowRight,
+  Shuffle,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -158,6 +159,41 @@ export default function StudyVaultClient({
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Multi-Chapter Flashcard Mixer Feature Card */}
+          <Card className="bg-black/80 border-[#ffaa00]/45 hover:border-[#ffaa00] transition-colors flex flex-col justify-between overflow-hidden md:col-span-2">
+            <CardHeader className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono">
+                <Badge
+                  variant="outline"
+                  className="border-[#ffaa00]/60 text-[#ffaa00] bg-[#ffaa00]/10 text-[10px] tracking-widest"
+                >
+                  <Shuffle className="h-3 w-3 mr-1" />
+                  MULTI-CHAPTER DECK MIXER
+                </Badge>
+                <span className="text-[11px] text-[#33ff33]">
+                  {liveCount} ACTIVE CHAPTER DECKS
+                </span>
+              </div>
+              <CardTitle className="font-headline text-xl text-white leading-snug">
+                Cross-Chapter Flashcard Mixer &amp; ★ Extra Review Lab
+              </CardTitle>
+              <p className="font-mono text-xs text-slate-300 leading-relaxed">
+                Study flashcards chapter-by-chapter or mix any combination of chapters together. Filter by{' '}
+                <span className="text-[#ffaa00]">★ Extra Review</span>,{' '}
+                <span className="text-[#00ffff]">Needs Work</span>, Unmastered, Mastered, or All Cards.
+              </p>
+            </CardHeader>
+            <CardContent className="pt-2 font-mono">
+              <Link
+                href="/study/flashcards"
+                className="cyber-keypad-btn cyber-keypad-btn-enter w-full sm:w-auto inline-flex py-2.5 px-5 rounded-sm text-xs font-bold uppercase tracking-widest items-center justify-center gap-2"
+              >
+                <Shuffle className="h-4 w-4" />
+                OPEN MULTI-CHAPTER FLASHCARD MIXER
+              </Link>
+            </CardContent>
+          </Card>
+
           {documents.map((doc) => {
             const quizGate = doc.chapterId ? gates[doc.chapterId] : undefined;
             const isSchedule = doc.category === 'schedule';

@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSCA-CPT Ch. 2 Vocabulary Lab | Cardiorespiratory System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            nsca: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.97); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navigation & Status Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-nsca-500 to-nsca-700 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-nsca-700/20">
+          CH 2
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">NSCA-CPT Vocabulary Lab</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-nsca-500/15 text-nsca-600 dark:text-nsca-400 border border-nsca-500/30">
+              3rd Ed.
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Cardiovascular &amp; Respiratory Systems</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Theme Toggle -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="goToStudySchedule()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+          &larr; Study Schedule
+        </button>
+
+        <button type="button" onclick="goToFlashcardMixer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer">
+          &#8644; Mix Chapters
+        </button>
+
+        <nav class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="tablist">
+          <button id="tab-quiz" onclick="switchMode('quiz')" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-nsca-600 text-white shadow-sm">
+            Quiz
+          </button>
+          <button id="tab-flashcards" onclick="switchMode('flashcards')" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            Flashcards
+          </button>
+          <button id="tab-glossary" onclick="switchMode('glossary')" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            Glossary
+          </button>
+        </nav>
+
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-nsca-500 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Mastery Overview Pill Bar -->
+    <div class="mb-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Chapter 2 Mastery</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="mastered-count-badge" class="text-sm font-bold text-nsca-600 dark:text-nsca-400">0 / 58 Mastered</span>
+            <span id="review-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">&#9733; 0 Extra Review</span>
+          </div>
+        </div>
+        <div class="flex-1 min-w-[160px] max-w-xs bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+          <div id="mastery-progress-bar" class="bg-gradient-to-r from-nsca-500 to-emerald-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 85% Pass Gate Status Strip -->
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300 font-medium">
+          <span class="inline-block w-2 h-2 rounded-full bg-nsca-500"></span>
+          <span><strong>Progression Gate:</strong> Score <strong>85%+</strong> on a quiz to unlock checking off Ch. 2 &amp; moving on (unlimited attempts).</span>
+        </div>
+        <span id="gate-status-pill" class="px-2.5 py-1 rounded-full font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+          85% Required &bull; Unlimited Attempts
+        </span>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 1: MULTIPLE-CHOICE QUIZ ==================== -->
+    <section id="view-quiz" class="space-y-6">
+
+      <!-- Quiz Setup Card -->
+      <div id="quiz-setup" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm animate-pop">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h2 class="text-xl font-bold">Configure Chapter 2 Practice Quiz</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Drill cardiac conduction, ECG waves, hemodynamic equations, spirometry, and VO&#8322;max.</p>
+          </div>
+          <span id="available-terms-pill" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            58 Terms Available
+          </span>
+        </div>
+
+        <!-- System Filter -->
+        <div class="mb-6">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+            1. Select Physiological System
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="setQuizSystem('All')" data-sys="All" class="sys-btn p-3.5 rounded-xl border text-left transition-all border-nsca-500 bg-nsca-500/10 text-nsca-600 dark:text-nsca-400 font-semibold text-sm">
+              <div>All Cardiorespiratory</div>
+              <div class="text-xs opacity-75 font-normal mt-0.5" id="count-All">58 terms</div>
+            </button>
+            <button type="button" onclick="setQuizSystem('Cardiovascular')" data-sys="Cardiovascular" class="sys-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+              <div class="font-semibold">Cardiovascular</div>
+              <div class="text-xs text-slate-500 mt-0.5" id="count-Cardiovascular">38 terms</div>
+            </button>
+            <button type="button" onclick="setQuizSystem('Respiratory')" data-sys="Respiratory" class="sys-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+              <div class="font-semibold">Respiratory &amp; VO&#8322;</div>
+              <div class="text-xs text-slate-500 mt-0.5" id="count-Respiratory">20 terms</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Count & Focus Filter -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+              2. Quiz Length
+            </label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" onclick="setQuizLength(10)" data-len="10" class="len-btn p-3 rounded-xl border border-nsca-500 bg-nsca-500/10 text-nsca-600 dark:text-nsca-400 font-semibold text-sm text-center transition-all">
+                10 Qs
+              </button>
+              <button type="button" onclick="setQuizLength(20)" data-len="20" class="len-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-sm text-center transition-all">
+                20 Qs
+              </button>
+              <button type="button" onclick="setQuizLength('ALL')" data-len="ALL" class="len-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-sm text-center transition-all">
+                All Terms
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+              3. Question Pool
+            </label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setQuizPool('all')" data-pool="all" class="pool-btn p-3 rounded-xl border border-nsca-500 bg-nsca-500/10 text-nsca-600 dark:text-nsca-400 font-semibold text-xs sm:text-sm text-center transition-all">
+                All
+              </button>
+              <button type="button" onclick="setQuizPool('unmastered')" data-pool="unmastered" class="pool-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-xs sm:text-sm text-center transition-all">
+                Needs Work
+              </button>
+              <button type="button" onclick="setQuizPool('extra_review')" data-pool="extra_review" class="pool-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-xs sm:text-sm text-center transition-all">
+                &#9733; Extra
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="startQuiz()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-nsca-600 to-nsca-700 hover:from-nsca-500 hover:to-nsca-600 text-white font-bold text-base shadow-lg shadow-nsca-700/25 transition-all active:scale-[0.99]">
+          Start Chapter 2 Quiz &rarr;
+        </button>
+      </div>
+
+      <!-- Active Quiz Card -->
+      <div id="quiz-active" class="hidden space-y-5">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="quitQuiz()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 transition-colors">
+              &larr; Exit
+            </button>
+            <span id="q-counter" class="text-sm font-bold">Question 1 of 10</span>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs sm:text-sm font-semibold">
+            <span class="text-emerald-600 dark:text-emerald-400">Score: <span id="q-score">0</span></span>
+            <span class="text-amber-600 dark:text-amber-400">Streak: <span id="q-streak">0</span>&#128293;</span>
+          </div>
+        </div>
+
+        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+          <div id="q-progress-bar" class="bg-nsca-500 h-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <div id="question-card" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm animate-pop">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span id="q-system-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-nsca-500/15 text-nsca-600 dark:text-nsca-400">
+              Cardiovascular System
+            </span>
+            <span id="q-type-label" class="text-xs text-slate-400 font-medium">Identify the Concept</span>
+          </div>
+
+          <p id="q-prompt" class="text-lg sm:text-xl font-semibold leading-relaxed text-slate-900 dark:text-white mb-6">
+            Loading question...
+          </p>
+
+          <div id="q-options" class="space-y-3"></div>
+
+          <div id="q-feedback" class="hidden mt-6 p-4 rounded-xl border text-sm leading-relaxed">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span id="q-feedback-title" class="font-bold text-base">Correct!</span>
+              <div class="flex items-center gap-2">
+                <button id="q-review-toggle" type="button" onclick="toggleCurrentQuizTermExtraReview()" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">
+                  &#9733; Extra Review
+                </button>
+                <button id="q-master-toggle" type="button" onclick="toggleCurrentQuizTermMastered()" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors">
+                  Mark Mastered
+                </button>
+              </div>
+            </div>
+            <p id="q-feedback-text" class="text-slate-700 dark:text-slate-300"></p>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button id="q-next-btn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-6 py-3 rounded-xl bg-nsca-600 hover:bg-nsca-500 text-white font-bold text-sm shadow-md transition-all">
+              Next Question &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Results Summary Card -->
+      <div id="quiz-summary" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm animate-pop space-y-6">
+        <div class="text-center max-w-md mx-auto">
+          <div id="summary-badge" class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-nsca-500/15 text-nsca-600 dark:text-nsca-400 text-3xl font-extrabold mb-3 border border-nsca-500/30">
+            90%
+          </div>
+          <h2 id="summary-title" class="text-2xl font-extrabold">Quiz Complete!</h2>
+          <p id="summary-subtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1">You answered 9 out of 10 correctly.</p>
+        </div>
+
+        <div id="summary-gate-banner" class="p-4 rounded-xl border text-sm leading-relaxed text-center font-medium"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="summary-breakdown"></div>
+
+        <div id="missed-section" class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-rose-500">Terms to Review</h3>
+          <div id="missed-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
+          <button id="continue-schedule-btn" onclick="goToStudySchedule()" class="hidden flex-1 py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+            &#10003; Passed! Go Check Off Ch. 2 on Schedule &rarr;
+          </button>
+          <button id="retry-missed-btn" onclick="retryMissedTerms()" class="hidden flex-1 py-3 px-5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition-all cursor-pointer">
+            Drill Missed Terms Only (<span id="missed-count-btn">0</span>)
+          </button>
+          <button id="new-quiz-btn" onclick="resetQuizToSetup()" class="flex-1 py-3 px-5 rounded-xl bg-nsca-600 hover:bg-nsca-500 text-white font-bold text-sm transition-all cursor-pointer">
+            Retake / New Quiz (Unlimited)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE RECALL FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden space-y-6">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="fc-system-filter" onchange="filterFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
+            <option value="All">All Cardiorespiratory (58)</option>
+            <option value="Cardiovascular">Cardiovascular (38)</option>
+            <option value="Respiratory">Respiratory &amp; VO&#8322; (20)</option>
+          </select>
+
+          <select id="fc-status-filter" onchange="filterFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
+            <option value="all">All Cards</option>
+            <option value="needs_work">Needs Work (Unmastered + Extra Review)</option>
+            <option value="extra_review">&#9733; Marked for Extra Review Only</option>
+            <option value="unmastered">Unmastered Only</option>
+            <option value="mastered">&#10003; Mastered Only</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="goToFlashcardMixer()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer">
+            &#8644; Mix All Chapters
+          </button>
+          <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
+            &#128256; Shuffle
+          </button>
+          <span id="fc-counter" class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 px-2">1 / 58</span>
+        </div>
+      </div>
+
+      <div id="fc-empty-state" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center">
+        <p class="text-lg font-bold mb-2">No cards match this filter!</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Switch your filter back to "All Cards" to keep reviewing.</p>
+        <button onclick="document.getElementById('fc-status-filter').value='all'; filterFlashcards();" class="px-4 py-2 rounded-xl bg-nsca-600 text-white text-sm font-semibold">
+          Show All Cards
+        </button>
+      </div>
+
+      <div id="fc-stage" class="perspective-1000">
+        <div id="fc-card" onclick="flipCard()" class="relative w-full min-h-[330px] sm:min-h-[370px] cursor-pointer transition-transform duration-500 transform-style-3d">
+          
+          <!-- Front of Card -->
+          <div class="absolute inset-0 backface-hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-nsca-500/60 p-6 sm:p-10 flex flex-col justify-between shadow-lg transition-colors">
+            <div class="flex items-center justify-between">
+              <span id="fc-front-system" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-nsca-500/15 text-nsca-600 dark:text-nsca-400">
+                Cardiovascular System
+              </span>
+              <span id="fc-front-status" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
+                Needs Review
+              </span>
+            </div>
+
+            <div class="text-center my-auto py-6">
+              <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-3">Vocabulary Term / Formula</div>
+              <h3 id="fc-term" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Frank-Starling Principle
+              </h3>
+            </div>
+
+            <div class="text-center text-xs text-slate-400 font-medium">
+              Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">Space</kbd> to reveal definition
+            </div>
+          </div>
+
+          <!-- Back of Card -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-slate-900 dark:bg-slate-900 text-white border-2 border-nsca-500 p-6 sm:p-10 flex flex-col justify-between shadow-xl">
+            <div class="flex items-center justify-between">
+              <span id="fc-back-term" class="text-sm font-bold text-nsca-400">Frank-Starling Principle</span>
+              <span id="fc-back-system" class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Cardiovascular System</span>
+            </div>
+
+            <div class="my-auto py-4 space-y-4">
+              <p id="fc-definition" class="text-base sm:text-xl font-medium leading-relaxed text-slate-100">
+                Definition text...
+              </p>
+              <div id="fc-context-box" class="p-3.5 rounded-xl bg-nsca-950/60 border border-nsca-700/40 text-xs sm:text-sm text-nsca-200 leading-relaxed">
+                <span class="font-bold text-nsca-400">Exam &amp; Training Application:</span>
+                <span id="fc-context"></span>
+              </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-400">
+              Press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono">Space</kbd> to flip back
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="fc-controls" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button onclick="prevCard()" class="py-3.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500 font-bold text-sm transition-all cursor-pointer">
+          &larr; Prev
+        </button>
+
+        <button id="fc-review-btn" onclick="toggleFlashcardExtraReview()" class="py-3.5 px-4 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+          &#9733; Extra Review
+        </button>
+
+        <button id="fc-master-btn" onclick="toggleFlashcardMastered()" class="py-3.5 px-4 rounded-xl bg-emerald-600/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+          &#10003; Mark Mastered
+        </button>
+
+        <button onclick="nextCard()" class="py-3.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500 font-bold text-sm transition-all cursor-pointer">
+          Next &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SEARCHABLE GLOSSARY ==================== -->
+    <section id="view-glossary" class="hidden space-y-5">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <input id="glossary-search" type="text" oninput="renderGlossary()" placeholder="Search terms, formulas, or cues (e.g., Fick, preload, QRS, tidal volume, 7.4)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+
+        <select id="glossary-system-filter" onchange="renderGlossary()" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
+          <option value="All">All Systems</option>
+          <option value="Cardiovascular">Cardiovascular System</option>
+          <option value="Respiratory">Respiratory &amp; VO&#8322;</option>
+        </select>
+      </div>
+
+      <div id="glossary-list" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+    NSCA's Essentials of Personal Training (3rd Ed.) &bull; Chapter 2 Study Companion &bull; Progress auto-saved to browser
+  </footer>
+
+  <script>
+    // =========================================================================
+    // COMPREHENSIVE CHAPTER 2 VOCABULARY & FORMULAS DATASET (58 TERMS)
+    // =========================================================================
+    const VOCAB_DATA = [
+      // --- CARDIOVASCULAR SYSTEM (38 Terms) ---
+      {
+        id: "whole-blood-composition",
+        term: "Whole Blood Composition (Plasma, Erythrocytes, Leukocytes)",
+        system: "Cardiovascular",
+        definition: "Whole blood consists of ~55% liquid plasma, ~45% erythrocytes (red blood cells carrying hemoglobin), and <1% leukocytes (white blood cells) and platelets.",
+        context: "An average healthy non-anemic adult has ~5.0 L of blood (~7% of body weight), with a resting pH of approximately 7.4."
+      },
+      {
+        id: "blood-oxygen-capacity",
+        term: "Blood Oxygen-Carrying Capacity (20.8 mL O₂ / 100 mL)",
+        system: "Cardiovascular",
+        definition: "Healthy arterial blood carries approximately 20.8 mL of oxygen per 100 mL of blood (~20.4 mL bound to hemoglobin + ~0.3 mL dissolved in plasma).",
+        context: "Mirrors the ~20.95% atmospheric O₂ concentration due to ~15 g/dL hemoglobin concentration; drops in anemic clients."
+      },
+      {
+        id: "resting-blood-ph",
+        term: "Resting Arterial Blood pH (~7.4)",
+        system: "Cardiovascular",
+        definition: "The slightly alkaline acid-base balance of human blood at rest, tightly regulated around 7.4.",
+        context: "High-intensity exercise produces H⁺ ions that lower blood pH (more acidic), shifting the oxyhemoglobin curve right to unload more O₂."
+      },
+      {
+        id: "partial-pressure",
+        term: "Partial Pressure (PO₂ and PCO₂)",
+        system: "Cardiovascular",
+        definition: "The individual pressure exerted by one specific gas within a mixture of gases, proportional to its concentration (mole fraction) and total barometric pressure.",
+        context: "Independent of gas molecular weight; pressure gradients drive O₂ from alveoli (100 mmHg) into venous blood (40 mmHg)."
+      },
+      {
+        id: "oxyhemoglobin-curve",
+        term: "Oxygen–Hemoglobin Dissociation Curve",
+        system: "Cardiovascular",
+        definition: "An S-shaped (sigmoidal) graph showing the percentage of hemoglobin saturated with oxygen across varying partial pressures of oxygen (PO₂).",
+        context: "Upper plateau (60–100 mmHg = 90%–98% saturation) protects O₂ loading in lungs; steep lower slope (20–40 mmHg) enables rapid O₂ unloading in tissues."
+      },
+      {
+        id: "cooperative-binding",
+        term: "Cooperative Binding",
+        system: "Cardiovascular",
+        definition: "The property of hemoglobin in which binding of the first O₂ molecule increases hemoglobin's affinity for subsequent O₂ molecules, making the fourth bind much easier.",
+        context: "Creates the signature S-shape of the oxygen–hemoglobin dissociation curve."
+      },
+      {
+        id: "rightward-shift",
+        term: "Rightward Shift of the Oxyhemoglobin Curve (Bohr Effect)",
+        system: "Cardiovascular",
+        definition: "A shift caused by increased temperature or decreased blood pH (acidity) that lowers hemoglobin's affinity for oxygen, releasing O₂ more easily to tissues.",
+        context: "Occurs inside warm, metabolically active muscles during exercise to enhance local oxygen delivery."
+      },
+      {
+        id: "leftward-shift",
+        term: "Leftward Shift of the Oxyhemoglobin Curve",
+        system: "Cardiovascular",
+        definition: "A shift caused by decreased core temperature or increased blood pH (alkalosis) that increases hemoglobin's affinity for oxygen, holding onto O₂ more tightly.",
+        context: "Favors oxygen loading in cooler, less acidic environments such as the pulmonary capillaries."
+      },
+      {
+        id: "myocardium",
+        term: "Myocardium",
+        system: "Cardiovascular",
+        definition: "The muscular middle layer of the heart wall composed of involuntary, striated, single-nucleus cardiac muscle cells that contract spontaneously.",
+        context: "Unlike skeletal muscle, cardiac muscle cells are mononucleated and depolarize automatically without central nervous system input."
+      },
+      {
+        id: "heart-chambers",
+        term: "Four Chambers of the Heart (Atria & Ventricles)",
+        system: "Cardiovascular",
+        definition: "The two upper receiving chambers (right and left atria) and two lower pumping chambers (right and left ventricles) of the heart.",
+        context: "Right side pumps deoxygenated blood to the lungs (pulmonary circuit); left side pumps oxygenated blood to the entire body (systemic circuit)."
+      },
+      {
+        id: "sa-node",
+        term: "Sinoatrial (SA) Node",
+        system: "Cardiovascular",
+        definition: "The primary intrinsic pacemaker of the heart, located in the right atrium, that initiates each heartbeat by generating an electrical impulse.",
+        context: "Impulse spreads quickly (~0.08 m/s) across both atria, causing atrial contraction."
+      },
+      {
+        id: "av-node",
+        term: "Atrioventricular (AV) Node",
+        system: "Cardiovascular",
+        definition: "The electrical relay station between the atria and ventricles where the cardiac impulse slows slightly before entering the bundle branches.",
+        context: "This brief delay ensures the atria finish emptying blood into the ventricles before ventricular contraction begins."
+      },
+      {
+        id: "purkinje-system",
+        term: "Purkinje System (Purkinje Fibers)",
+        system: "Cardiovascular",
+        definition: "Specialized conductive fibers branching off the left and right bundle branches that surround the ventricles and trigger rapid, coordinated ventricular contraction.",
+        context: "Total conduction time from SA node → AV node → Purkinje fibers → ventricular contraction is approximately 0.2 seconds."
+      },
+      {
+        id: "vena-cava",
+        term: "Superior and Inferior Vena Cava",
+        system: "Cardiovascular",
+        definition: "The two largest systemic veins returning deoxygenated blood (~70% O₂ saturated at rest) into the right atrium from the upper and lower body, respectively.",
+        context: "Venous blood returns to the right atrium → right ventricle → pulmonary artery → lungs."
+      },
+      {
+        id: "pulmonary-artery-vein",
+        term: "Pulmonary Artery vs. Pulmonary Veins",
+        system: "Cardiovascular",
+        definition: "The pulmonary artery carries deoxygenated blood from the right ventricle to the lungs, whereas pulmonary veins carry oxygenated blood from the lungs to the left atrium.",
+        context: "The only exception in the body where an artery carries deoxygenated blood and veins carry oxygenated blood."
+      },
+      {
+        id: "aorta",
+        term: "Aorta",
+        system: "Cardiovascular",
+        definition: "The body's largest artery, receiving oxygen-rich blood ejected from the left ventricle to distribute throughout systemic circulation.",
+        context: "Maintains high arterial pressure (~100 mmHg) to drive blood flow out to organs and working skeletal muscles."
+      },
+      {
+        id: "ecg",
+        term: "Electrocardiogram (ECG)",
+        system: "Cardiovascular",
+        definition: "A surface recording of the heart's electrical activity detected via chest electrodes, displaying the P-wave, QRS complex, and T-wave.",
+        context: "Used during clinical graded exercise tests (GXTs) to monitor myocardial electrical response under physical stress."
+      },
+      {
+        id: "p-wave",
+        term: "P-Wave (ECG)",
+        system: "Cardiovascular",
+        definition: "The initial upward deflection on an ECG representing atrial depolarization as the electrical impulse travels from the SA node to the AV node.",
+        context: "Immediately precedes atrial contraction (atrial systole)."
+      },
+      {
+        id: "qrs-complex",
+        term: "QRS Complex (ECG)",
+        system: "Cardiovascular",
+        definition: "The prominent spike on an ECG reflecting ventricular depolarization as the electrical impulse spreads from the AV node through the Purkinje fibers.",
+        context: "Atrial repolarization occurs at the same time but is masked by the larger electrical signal of the QRS complex."
+      },
+      {
+        id: "t-wave",
+        term: "T-Wave (ECG)",
+        system: "Cardiovascular",
+        definition: "The deflection following the QRS complex on an ECG representing electrical recovery (repolarization) of the ventricles.",
+        context: "Marks the electrical reset of the ventricles as they enter diastole."
+      },
+      {
+        id: "st-segment-depression",
+        term: "ST-Segment Depression",
+        system: "Cardiovascular",
+        definition: "An abnormal downward shift in the segment between the QRS complex and T-wave on an exercise ECG.",
+        context: "A classic clinical warning sign of myocardial ischemia (insufficient oxygen delivery to heart muscle) and potential heart disease."
+      },
+      {
+        id: "arteries-vs-veins",
+        term: "Arteries vs. Veins (Pressure & Valves)",
+        system: "Cardiovascular",
+        definition: "Arteries form a high-pressure system (~60–100 mmHg) carrying blood away from the heart; veins form a low-pressure system with one-way valves returning blood to the heart.",
+        context: "One-way venous valves prevent backward pooling of blood in the extremities."
+      },
+      {
+        id: "muscle-pump",
+        term: "Skeletal Muscle Pump",
+        system: "Cardiovascular",
+        definition: "The mechanical squeezing of veins by contracting skeletal muscles in the extremities, propelling blood upward through one-way venous valves back to the heart.",
+        context: "Crucial for boosting venous return during dynamic exercise and preventing blood pooling during an active cool-down."
+      },
+      {
+        id: "autonomic-hr-control",
+        term: "Autonomic Regulation of Heart Rate",
+        system: "Cardiovascular",
+        definition: "Dual neural control in which the parasympathetic branch keeps resting HR low, while the sympathetic branch elevates HR and contractility during exercise.",
+        context: "At the onset of exercise, initial HR rises first via parasympathetic withdrawal, followed by sympathetic stimulation."
+      },
+      {
+        id: "total-peripheral-resistance",
+        term: "Total Peripheral Resistance (TPR)",
+        system: "Cardiovascular",
+        definition: "The overall resistance to blood flow throughout the entire systemic arterial circulation, governed primarily by arteriole diameter.",
+        context: "Influenced by exercise mode, sympathetic stimulation, local muscle metabolites, and environmental heat or cold."
+      },
+      {
+        id: "blood-flow-redistribution",
+        term: "Exercise Blood Flow Redistribution (Vasodilation & Vasoconstriction)",
+        system: "Cardiovascular",
+        definition: "During exercise, arterioles feeding active skeletal muscles vasodilate (increasing muscle blood flow from ~15–20% to ~70–85% of Q̇), while arterioles to nonactive organs vasoconstrict.",
+        context: "Driven by local metabolic factors in working muscles overriding sympathetic vasoconstriction."
+      },
+      {
+        id: "cardiac-cycle",
+        term: "Cardiac Cycle (Systole & Diastole)",
+        system: "Cardiovascular",
+        definition: "All mechanical and electrical events occurring from the start of one heartbeat to the start of the next, alternating between relaxation (diastole) and contraction (systole).",
+        context: "Diastole allows ventricular filling; systole ejects blood into the pulmonary artery and aorta."
+      },
+      {
+        id: "sbp",
+        term: "Systolic Blood Pressure (SBP)",
+        system: "Cardiovascular",
+        definition: "The peak pressure exerted against arterial walls when blood is forcefully ejected from the left ventricle during ventricular contraction (systole).",
+        context: "Normal resting SBP is <120 mmHg; rises progressively with aerobic exercise intensity."
+      },
+      {
+        id: "dbp",
+        term: "Diastolic Blood Pressure (DBP)",
+        system: "Cardiovascular",
+        definition: "The minimum pressure exerted against arterial walls during ventricular relaxation (diastole) when no blood is being forcefully ejected.",
+        context: "Reflects peripheral vascular resistance—decreases with vasodilation and increases with vasoconstriction."
+      },
+      {
+        id: "rpp",
+        term: "Rate–Pressure Product (RPP / Double Product)",
+        system: "Cardiovascular",
+        definition: "An indirect clinical estimate of myocardial workload and myocardial oxygen uptake, calculated as RPP = SBP × HR.",
+        context: "Useful for monitoring cardiac strain in clients with cardiovascular disease."
+      },
+      {
+        id: "map",
+        term: "Mean Arterial Pressure (MAP)",
+        system: "Cardiovascular",
+        definition: "The average arterial blood pressure across an entire cardiac cycle, estimated as MAP = DBP + [0.33 × (SBP − DBP)].",
+        context: "Weighted toward DBP (not a simple 50/50 average) because the heart spends roughly two-thirds of the resting cardiac cycle in diastole."
+      },
+      {
+        id: "cardiac-output",
+        term: "Cardiac Output (Q̇ = SV × HR)",
+        system: "Cardiovascular",
+        definition: "The total volume of blood pumped by the heart per minute, equal to Stroke Volume multiplied by Heart Rate (Q̇ = SV × HR).",
+        context: "Increases from ~5 L/min at rest to ~25+ L/min during heavy exercise."
+      },
+      {
+        id: "stroke-volume",
+        term: "Stroke Volume (SV = EDV − ESV)",
+        system: "Cardiovascular",
+        definition: "The volume of blood ejected from the left ventricle per heartbeat, calculated by subtracting End-Systolic Volume from End-Diastolic Volume.",
+        context: "Increased maximal SV is the primary central adaptation responsible for higher V̇O₂max after endurance training."
+      },
+      {
+        id: "edv-esv",
+        term: "End-Diastolic Volume (EDV) & End-Systolic Volume (ESV)",
+        system: "Cardiovascular",
+        definition: "EDV is the volume of blood inside the ventricles after diastolic filling; ESV is the volume of blood remaining in the ventricles after systolic contraction.",
+        context: "Increasing EDV (preload) or decreasing ESV (stronger ejection) increases Stroke Volume."
+      },
+      {
+        id: "frank-starling",
+        term: "Frank-Starling Principle",
+        system: "Cardiovascular",
+        definition: "The length–tension relationship of cardiac muscle stating that the more the left ventricle is stretched during filling (preload), the more forcefully it contracts and ejects blood.",
+        context: "Explains how increased venous return during exercise automatically boosts Stroke Volume."
+      },
+      {
+        id: "preload",
+        term: "Preload",
+        system: "Cardiovascular",
+        definition: "The stretch placed on the ventricular myocardium at the end of diastole (directly represented by End-Diastolic Volume), governed by ventricular volume and venous return.",
+        context: "Enhanced during exercise by the skeletal muscle pump and sympathetic venoconstriction."
+      },
+
+      // --- RESPIRATORY SYSTEM & VO2 (20 Terms) ---
+      {
+        id: "nasal-cavity-functions",
+        term: "Three Functions of the Nasal Cavities",
+        system: "Respiratory",
+        definition: "As inspired air enters through the nose, the nasal cavities warm, humidify, and purify the incoming air before it reaches the lower airways.",
+        context: "Humidifying inspired air adds water vapor, lowering inspired PO₂ from 159 mmHg at the mouth to ~100 mmHg in the alveoli."
+      },
+      {
+        id: "conducting-airways-23-generations",
+        term: "23 Generations of the Airway Tree",
+        system: "Respiratory",
+        definition: "The branching pathway from the trachea into left and right bronchi and smaller bronchioles (~23 successive divisions) terminating in the alveoli.",
+        context: "The first ~16 generations conduct air; the final respiratory bronchioles and alveoli perform gas exchange."
+      },
+      {
+        id: "alveoli",
+        term: "Alveoli (Alveolus)",
+        system: "Respiratory",
+        definition: "Microscopic, thin-walled air sacs at the terminal end of the respiratory tree surrounded by dense capillary networks where pulmonary gas exchange occurs.",
+        context: "Provides an enormous surface area for rapid diffusion of O₂ and CO₂ across the respiratory membrane."
+      },
+      {
+        id: "inspiration-mechanics",
+        term: "Mechanics of Inspiration (Rest vs. Exercise)",
+        system: "Respiratory",
+        definition: "An active process driven by contraction of the diaphragm and external intercostal muscles, expanding thoracic volume to lower lung pressure below atmospheric pressure.",
+        context: "During heavy exercise, accessory muscles (scalenes, sternocleidomastoid, pectoralis minor) assist to expand the chest further."
+      },
+      {
+        id: "expiration-mechanics",
+        term: "Mechanics of Expiration (Rest vs. Exercise)",
+        system: "Respiratory",
+        definition: "Passive elastic recoil of the lungs and thorax at rest, becoming an active process during exercise via contraction of the internal intercostal and abdominal muscles.",
+        context: "Active expiration speeds up air expulsion so higher breathing frequencies can be sustained during intense workouts."
+      },
+      {
+        id: "spirometry",
+        term: "Spirometry",
+        system: "Respiratory",
+        definition: "The most common pulmonary function test, measuring the volume and flow speed of inhaled and exhaled air to evaluate static lung volumes and diagnose disorders like asthma or COPD.",
+        context: "Compares client breathing volumes against normative values based on age, height, sex, and ethnicity."
+      },
+      {
+        id: "tidal-volume",
+        term: "Tidal Volume (TV)",
+        system: "Respiratory",
+        definition: "The volume of air inhaled and exhaled during a single normal, unforced breath at rest.",
+        context: "Increases substantially during exercise as breathing becomes deeper."
+      },
+      {
+        id: "vital-capacity",
+        term: "Vital Capacity (VC)",
+        system: "Respiratory",
+        definition: "The maximum volume of air that can be forcefully exhaled from the lungs following a maximal inhalation.",
+        context: "Equals Total Lung Capacity minus Residual Volume (VC = TLC − RV)."
+      },
+      {
+        id: "total-lung-capacity",
+        term: "Total Lung Capacity (TLC)",
+        system: "Respiratory",
+        definition: "The entire volume of gas contained within a maximally inflated pulmonary system, equal to Vital Capacity plus Residual Volume.",
+        context: "Remains largely unchanged by aerobic training, though vital capacity may increase slightly."
+      },
+      {
+        id: "residual-volume",
+        term: "Residual Volume (RV)",
+        system: "Respiratory",
+        definition: "The volume of air remaining inside the lungs even after a person consciously exhales as forcefully and completely as possible.",
+        context: "Prevents the alveoli from collapsing completely between breaths and keeps pulmonary blood aerated."
+      },
+      {
+        id: "functional-residual-capacity",
+        term: "Functional Residual Capacity (FRC)",
+        system: "Respiratory",
+        definition: "The volume of air remaining in the lungs after a normal, passive exhalation at rest.",
+        context: "Serves as a buffer that prevents wild swings in blood O₂ and CO₂ levels between breaths."
+      },
+      {
+        id: "diffusion",
+        term: "Gas Diffusion & Concentration Gradients",
+        system: "Respiratory",
+        definition: "The passive movement of gas molecules (O₂ and CO₂) across a membrane from an area of higher partial pressure (concentration) to an area of lower partial pressure.",
+        context: "Drives gas exchange at both the alveolar–capillary membrane and the systemic capillary–muscle membrane."
+      },
+      {
+        id: "alveolar-gas-gradients",
+        term: "Alveolar vs. Venous Partial Pressures (100 vs. 40 mmHg)",
+        system: "Respiratory",
+        definition: "Alveolar air has a PO₂ of ~100 mmHg (down from 159 mmHg inspired) and PCO₂ of ~40 mmHg, whereas incoming venous blood has a PO₂ of ~40 mmHg and PCO₂ of ~46 mmHg.",
+        context: "This 60 mmHg PO₂ gradient rapidly loads oxygen into pulmonary capillaries while CO₂ diffuses out into the alveoli."
+      },
+      {
+        id: "oxygen-uptake-vo2",
+        term: "Oxygen Uptake (V̇O₂) vs. Oxygen Consumption",
+        system: "Respiratory",
+        definition: "V̇O₂ is the volume of oxygen taken up and used by the body's tissues per minute, typically measured at the mouth via a metabolic cart (whereas consumption refers to direct tissue measurement).",
+        context: "Can be expressed in absolute terms (mL O₂/min or L/min) or relative to body mass (mL·kg⁻¹·min⁻¹)."
+      },
+      {
+        id: "fick-equation",
+        term: "Fick Equation (V̇O₂ = Q̇ × a–v̄O₂ difference)",
+        system: "Respiratory",
+        definition: "The fundamental physiological equation defining oxygen uptake as the product of cardiac output and arteriovenous oxygen difference: V̇O₂ = (HR × SV) × a–v̄O₂.",
+        context: "Links central cardiovascular oxygen delivery (Q̇) with peripheral muscular oxygen extraction (a–v̄O₂)."
+      },
+      {
+        id: "a-vo2-difference",
+        term: "Arteriovenous Oxygen Difference (a–v̄O₂ diff)",
+        system: "Respiratory",
+        definition: "The difference between arterial oxygen content (~20 mL O₂/100 mL) and venous oxygen content, representing how much oxygen active tissues extract from the blood.",
+        context: "Rises from ~6 mL/100 mL at rest to ~10 mL at moderate intensity and ~16 mL during high-intensity exercise."
+      },
+      {
+        id: "vo2max",
+        term: "Maximal Oxygen Uptake (V̇O₂max)",
+        system: "Respiratory",
+        definition: "The highest rate at which oxygen can be taken up, transported, and utilized by the body during maximal aerobic exercise (V̇O₂max = Q̇max × maximal a–v̄O₂).",
+        context: "The gold-standard measure of cardiorespiratory fitness; higher V̇O₂max strongly correlates with lower cardiovascular disease and mortality risk."
+      },
+      {
+        id: "gxt",
+        term: "Graded Exercise Test (GXT)",
+        system: "Respiratory",
+        definition: "An incremental aerobic exercise test (e.g., on a treadmill or cycle ergometer) using a metabolic cart to directly measure V̇O₂max and monitor ECG/blood pressure responses.",
+        context: "Workloads increase in stages until volitional exhaustion or clinical termination criteria are reached."
+      },
+      {
+        id: "vo2-norms",
+        term: "V̇O₂ Resting & Maximal Norms (3.5 vs. 35–45 vs. 80+)",
+        system: "Respiratory",
+        definition: "Resting V̇O₂ averages ~3.5 mL·kg⁻¹·min⁻¹ (1 MET); average adult V̇O₂max is ~35–45 mL·kg⁻¹·min⁻¹; clinical cardiopulmonary patients may be ≤20, and elite endurance athletes reach ≥80.",
+        context: "Knowing these benchmarks helps trainers interpret aerobic fitness test results accurately."
+      },
+      {
+        id: "vo2max-training-adaptations",
+        term: "Aerobic Training Adaptations for V̇O₂max (+10–15%)",
+        system: "Respiratory",
+        definition: "Endurance training typically improves V̇O₂max by ~10%–15% via increased maximal Stroke Volume (central) and increased muscle capillary and mitochondrial density (peripheral).",
+        context: "Maximal heart rate does NOT typically increase with training; less-fit beginners achieve the largest percentage gains."
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'nsca_ch2_vocab_mastery_v1';
+    const REVIEW_STORAGE_KEY = 'nsca_ch2_vocab_review_v1';
+    const THEME_KEY = 'nsca_ch1_theme_v1';
+    const QUIZ_GATES_KEY = 'nsca_cpt_quiz_gates_v1';
+    const SCHEDULE_TRACKER_KEY = 'nsca_cpt_tracker_v2';
+    const CHAPTER_ID = 'ch2';
+    const CHAPTER_LABEL = 'Ch. 2';
+    const PASS_THRESHOLD_PCT = 85;
+
+    let masteredIds = new Set();
+    let extraReviewIds = new Set();
+    let currentMode = 'quiz';
+    let isDrillRetry = false;
+
+    function getTodayLocalIso() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function goToStudySchedule() {
+      const targetDoc = 'nsca_cpt_study_schedule_progress_tracker.html';
+      try {
+        if (window.top && window.top !== window && window.top.location.pathname.startsWith('/study')) {
+          window.top.location.href = `/study/${targetDoc}`;
+          return;
+        }
+      } catch (e) {}
+      window.location.href = targetDoc;
+    }
+
+    function goToFlashcardMixer() {
+      try {
+        if (window.top && window.top !== window) {
+          window.top.location.href = '/study/flashcards';
+          return;
+        }
+      } catch (e) {}
+      window.location.href = '/study/flashcards';
+    }
+
+    function loadQuizGate() {
+      const fallback = { passed: false, bestScorePct: 0, lastScorePct: null, attempts: 0, passedAt: '' };
+      try {
+        const raw = localStorage.getItem(QUIZ_GATES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed[CHAPTER_ID]) {
+            return { ...fallback, ...parsed[CHAPTER_ID] };
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load quiz gate state:', e);
+      }
+      return fallback;
+    }
+
+    function recordQuizAttempt(scorePct) {
+      const gate = loadQuizGate();
+      gate.attempts = (gate.attempts || 0) + 1;
+      gate.lastScorePct = scorePct;
+      if (scorePct > (gate.bestScorePct || 0)) {
+        gate.bestScorePct = scorePct;
+      }
+      if (scorePct >= PASS_THRESHOLD_PCT) {
+        gate.passed = true;
+        if (!gate.passedAt) {
+          gate.passedAt = getTodayLocalIso();
+        }
+        syncQuizPassNoteToSchedule(scorePct, gate.attempts);
+      }
+
+      try {
+        const allGatesRaw = localStorage.getItem(QUIZ_GATES_KEY);
+        const allGates = allGatesRaw ? JSON.parse(allGatesRaw) : {};
+        allGates[CHAPTER_ID] = gate;
+        localStorage.setItem(QUIZ_GATES_KEY, JSON.stringify(allGates));
+      } catch (e) {
+        console.warn('Could not save quiz gate state:', e);
+      }
+      updateGateStatusUI();
+      return gate;
+    }
+
+    function syncQuizPassNoteToSchedule(scorePct, attempts) {
+      try {
+        const saved = localStorage.getItem(SCHEDULE_TRACKER_KEY);
+        if (!saved) return;
+        const scheduleState = JSON.parse(saved);
+        if (!scheduleState || !Array.isArray(scheduleState.chapters)) return;
+        const ch = scheduleState.chapters.find(c => c.id === CHAPTER_ID);
+        if (!ch) return;
+
+        const stamp = `Passed ${CHAPTER_LABEL} Quiz (${scorePct}% on attempt #${attempts})`;
+        if (!ch.notes) {
+          ch.notes = stamp;
+        } else if (!ch.notes.includes(`Passed ${CHAPTER_LABEL} Quiz`)) {
+          ch.notes = `${ch.notes} • ${stamp}`;
+        }
+        localStorage.setItem(SCHEDULE_TRACKER_KEY, JSON.stringify(scheduleState));
+      } catch (e) {
+        console.warn('Could not sync pass note to schedule tracker:', e);
+      }
+    }
+
+    function updateGateStatusUI() {
+      const pill = document.getElementById('gate-status-pill');
+      if (!pill) return;
+      const gate = loadQuizGate();
+      if (gate.passed) {
+        pill.textContent = `\u2713 PASSED \u2022 Best: ${gate.bestScorePct}% (${gate.attempts} Attempt${gate.attempts === 1 ? '' : 's'})`;
+        pill.className = 'px-2.5 py-1 rounded-full font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30';
+      } else if (gate.attempts > 0) {
+        pill.textContent = `Best: ${gate.bestScorePct}% \u2022 Need ${PASS_THRESHOLD_PCT}%+ (${gate.attempts} Attempt${gate.attempts === 1 ? '' : 's'})`;
+        pill.className = 'px-2.5 py-1 rounded-full font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30';
+      } else {
+        pill.textContent = `${PASS_THRESHOLD_PCT}% Required \u2022 Unlimited Attempts`;
+        pill.className = 'px-2.5 py-1 rounded-full font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30';
+      }
+    }
+
+    let quizConfig = {
+      system: 'All',
+      length: 10,
+      pool: 'all'
+    };
+    let quizQuestions = [];
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let missedQuestions = [];
+    let systemStats = {};
+    let answeredCurrent = false;
+
+    let filteredCards = [...VOCAB_DATA];
+    let fcIndex = 0;
+    let isFlipped = false;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadTheme();
+      loadMastery();
+      loadExtraReview();
+      updateSystemCounts();
+      updateMasteryUI();
+      updateGateStatusUI();
+      filterFlashcards();
+      renderGlossary();
+    });
+
+    window.addEventListener('storage', () => {
+      loadMastery();
+      loadExtraReview();
+      updateMasteryUI();
+      updateGateStatusUI();
+      filterFlashcards();
+      renderGlossary();
+    });
+
+    function loadTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    }
+
+    function loadMastery() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            masteredIds = new Set(parsed);
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load mastery:', e);
+      }
+    }
+
+    function saveMastery() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredIds]));
+      } catch (e) {
+        console.warn('Could not save mastery:', e);
+      }
+      updateMasteryUI();
+      updateAvailablePill();
+    }
+
+    function loadExtraReview() {
+      try {
+        const raw = localStorage.getItem(REVIEW_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            extraReviewIds = new Set(parsed);
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load extra review:', e);
+      }
+    }
+
+    function saveExtraReview() {
+      try {
+        localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify([...extraReviewIds]));
+      } catch (e) {
+        console.warn('Could not save extra review:', e);
+      }
+      updateMasteryUI();
+      updateAvailablePill();
+    }
+
+    function updateMasteryUI() {
+      const total = VOCAB_DATA.length;
+      const count = masteredIds.size;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('mastered-count-badge').textContent = `${count} / ${total} Mastered (${pct}%)`;
+      document.getElementById('mastery-progress-bar').style.width = `${pct}%`;
+      const revBadge = document.getElementById('review-count-badge');
+      if (revBadge) {
+        revBadge.textContent = `\u2605 ${extraReviewIds.size} Extra Review`;
+      }
+    }
+
+    function updateSystemCounts() {
+      const counts = { All: VOCAB_DATA.length, Cardiovascular: 0, Respiratory: 0 };
+      VOCAB_DATA.forEach(item => { counts[item.system]++; });
+      Object.keys(counts).forEach(sys => {
+        const el = document.getElementById(`count-${sys}`);
+        if (el) el.textContent = `${counts[sys]} terms`;
+      });
+      updateAvailablePill();
+    }
+
+    function updateAvailablePill() {
+      const pool = getFilteredQuizPool();
+      document.getElementById('available-terms-pill').textContent = `${pool.length} Terms Available`;
+    }
+
+    // =========================================================================
+    // NAVIGATION TABS
+    // =========================================================================
+    function switchMode(mode) {
+      currentMode = mode;
+      ['quiz', 'flashcards', 'glossary'].forEach(m => {
+        const view = document.getElementById(`view-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (m === mode) {
+          view.classList.remove('hidden');
+          tab.classList.add('bg-nsca-600', 'text-white', 'shadow-sm');
+          tab.classList.remove('text-slate-600', 'dark:text-slate-300');
+        } else {
+          view.classList.add('hidden');
+          tab.classList.remove('bg-nsca-600', 'text-white', 'shadow-sm');
+          tab.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      });
+
+      if (mode === 'flashcards') {
+        filterFlashcards();
+      } else if (mode === 'glossary') {
+        renderGlossary();
+      }
+    }
+
+    // =========================================================================
+    // QUIZ CONFIGURATION & ENGINE
+    // =========================================================================
+    function setQuizSystem(sys) {
+      quizConfig.system = sys;
+      document.querySelectorAll('.sys-btn').forEach(btn => {
+        if (btn.dataset.sys === sys) {
+          btn.classList.add('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800');
+        } else {
+          btn.classList.remove('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.add('border-slate-200', 'dark:border-slate-800');
+        }
+      });
+      updateAvailablePill();
+    }
+
+    function setQuizLength(len) {
+      quizConfig.length = len;
+      document.querySelectorAll('.len-btn').forEach(btn => {
+        if (String(btn.dataset.len) === String(len)) {
+          btn.classList.add('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800');
+        } else {
+          btn.classList.remove('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.add('border-slate-200', 'dark:border-slate-800');
+        }
+      });
+    }
+
+    function setQuizPool(pool) {
+      quizConfig.pool = pool;
+      document.querySelectorAll('.pool-btn').forEach(btn => {
+        if (btn.dataset.pool === pool) {
+          btn.classList.add('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800');
+        } else {
+          btn.classList.remove('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.add('border-slate-200', 'dark:border-slate-800');
+        }
+      });
+      updateAvailablePill();
+    }
+
+    function getFilteredQuizPool() {
+      return VOCAB_DATA.filter(item => {
+        const sysMatch = quizConfig.system === 'All' || item.system === quizConfig.system;
+        let poolMatch = true;
+        if (quizConfig.pool === 'unmastered') {
+          poolMatch = !masteredIds.has(item.id) || extraReviewIds.has(item.id);
+        } else if (quizConfig.pool === 'extra_review') {
+          poolMatch = extraReviewIds.has(item.id);
+        }
+        return sysMatch && poolMatch;
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(customItems = null) {
+      isDrillRetry = Array.isArray(customItems) && customItems.length > 0;
+      let pool = customItems || getFilteredQuizPool();
+
+      if (pool.length === 0) {
+        pool = VOCAB_DATA.filter(item => quizConfig.system === 'All' || item.system === quizConfig.system);
+      }
+
+      const shuffled = shuffleArray(pool);
+      const count = customItems
+        ? shuffled.length
+        : (quizConfig.length === 'ALL' ? shuffled.length : Math.min(quizConfig.length, shuffled.length));
+
+      const selectedTerms = shuffled.slice(0, count);
+
+      quizQuestions = selectedTerms.map(target => {
+        const sameSystem = VOCAB_DATA.filter(v => v.id !== target.id && v.system === target.system);
+        const otherSystems = VOCAB_DATA.filter(v => v.id !== target.id && v.system !== target.system);
+        const distractors = [
+          ...shuffleArray(sameSystem).slice(0, 3),
+          ...shuffleArray(otherSystems)
+        ].slice(0, 3);
+
+        const options = shuffleArray([target, ...distractors]);
+        return {
+          target,
+          options
+        };
+      });
+
+      currentQIndex = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      missedQuestions = [];
+      systemStats = {
+        Cardiovascular: { correct: 0, total: 0 },
+        Respiratory: { correct: 0, total: 0 }
+      };
+
+      document.getElementById('quiz-setup').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = quizQuestions[currentQIndex];
+      const total = quizQuestions.length;
+
+      document.getElementById('q-counter').textContent = `Question ${currentQIndex + 1} of ${total}`;
+      document.getElementById('q-score').textContent = quizScore;
+      document.getElementById('q-streak').textContent = quizStreak;
+      document.getElementById('q-progress-bar').style.width = `${((currentQIndex + 1) / total) * 100}%`;
+
+      document.getElementById('q-system-badge').textContent = `${q.target.system} System`;
+      document.getElementById('q-prompt').textContent = q.target.definition;
+
+      const fb = document.getElementById('q-feedback');
+      fb.classList.add('hidden');
+      document.getElementById('q-next-btn').classList.add('hidden');
+
+      const optionsContainer = document.getElementById('q-options');
+      optionsContainer.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.id = opt.id;
+        btn.onclick = () => selectAnswer(opt.id);
+        btn.className = 'option-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 hover:border-nsca-500 hover:bg-nsca-500/5 transition-all flex items-center gap-3.5 group';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 group-hover:border-nsca-500 flex items-center justify-center text-xs font-bold shrink-0">
+            ${letters[idx]}
+          </span>
+          <span class="font-semibold text-sm sm:text-base">${opt.term}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedId) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = quizQuestions[currentQIndex];
+      const isCorrect = selectedId === q.target.id;
+
+      systemStats[q.target.system].total++;
+      if (isCorrect) {
+        quizScore++;
+        quizStreak++;
+        systemStats[q.target.system].correct++;
+      } else {
+        quizStreak = 0;
+        missedQuestions.push(q.target);
+      }
+
+      document.getElementById('q-score').textContent = quizScore;
+      document.getElementById('q-streak').textContent = quizStreak;
+
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.disabled = true;
+        const id = btn.dataset.id;
+        if (id === q.target.id) {
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/50');
+          btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300');
+        } else if (id === selectedId && !isCorrect) {
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/50');
+          btn.classList.add('border-rose-500', 'bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const fb = document.getElementById('q-feedback');
+      const fbTitle = document.getElementById('q-feedback-title');
+      const fbText = document.getElementById('q-feedback-text');
+
+      fb.classList.remove('hidden', 'border-emerald-500/40', 'bg-emerald-500/10', 'border-rose-500/40', 'bg-rose-500/10');
+      if (isCorrect) {
+        fb.classList.add('border-emerald-500/40', 'bg-emerald-500/10');
+        fbTitle.textContent = `Correct! — ${q.target.term}`;
+        fbTitle.className = 'font-bold text-base text-emerald-600 dark:text-emerald-400';
+      } else {
+        fb.classList.add('border-rose-500/40', 'bg-rose-500/10');
+        fbTitle.textContent = `Not quite — Correct answer: ${q.target.term}`;
+        fbTitle.className = 'font-bold text-base text-rose-600 dark:text-rose-400';
+      }
+      fbText.textContent = q.target.context;
+
+      updateQuizMasterToggleBtn();
+
+      const nextBtn = document.getElementById('q-next-btn');
+      nextBtn.textContent = currentQIndex < quizQuestions.length - 1 ? 'Next Question \u2192' : 'See Quiz Results \u2192';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function updateQuizMasterToggleBtn() {
+      const q = quizQuestions[currentQIndex];
+      const btn = document.getElementById('q-master-toggle');
+      const revBtn = document.getElementById('q-review-toggle');
+      const isMastered = masteredIds.has(q.target.id);
+      const isReview = extraReviewIds.has(q.target.id);
+      if (isMastered) {
+        btn.textContent = '\u2713 Mastered';
+        btn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-emerald-500/40 bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 cursor-pointer';
+      } else {
+        btn.textContent = '+ Mark Mastered';
+        btn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-nsca-500 text-slate-600 dark:text-slate-300 cursor-pointer';
+      }
+      if (revBtn) {
+        if (isReview) {
+          revBtn.textContent = '\u2605 Extra Review';
+          revBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-amber-500/50 bg-amber-500/20 text-amber-600 dark:text-amber-300 cursor-pointer';
+        } else {
+          revBtn.textContent = '+ Extra Review';
+          revBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-slate-600 dark:text-slate-300 cursor-pointer';
+        }
+      }
+    }
+
+    function toggleCurrentQuizTermMastered() {
+      const q = quizQuestions[currentQIndex];
+      if (masteredIds.has(q.target.id)) {
+        masteredIds.delete(q.target.id);
+      } else {
+        masteredIds.add(q.target.id);
+        extraReviewIds.delete(q.target.id);
+        saveExtraReview();
+      }
+      saveMastery();
+      updateQuizMasterToggleBtn();
+    }
+
+    function toggleCurrentQuizTermExtraReview() {
+      const q = quizQuestions[currentQIndex];
+      if (extraReviewIds.has(q.target.id)) {
+        extraReviewIds.delete(q.target.id);
+      } else {
+        extraReviewIds.add(q.target.id);
+        masteredIds.delete(q.target.id);
+        saveMastery();
+      }
+      saveExtraReview();
+      updateQuizMasterToggleBtn();
+    }
+
+    function nextQuestion() {
+      if (currentQIndex < quizQuestions.length - 1) {
+        currentQIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.remove('hidden');
+
+      const total = quizQuestions.length;
+      const pct = Math.round((quizScore / total) * 100);
+      const neededCorrect = Math.ceil((PASS_THRESHOLD_PCT / 100) * total);
+
+      const badgeEl = document.getElementById('summary-badge');
+      const titleEl = document.getElementById('summary-title');
+      const bannerEl = document.getElementById('summary-gate-banner');
+      const continueBtn = document.getElementById('continue-schedule-btn');
+
+      badgeEl.textContent = `${pct}%`;
+      document.getElementById('summary-subtitle').textContent = `You answered ${quizScore} out of ${total} questions correctly.`;
+
+      if (isDrillRetry) {
+        const gate = loadQuizGate();
+        badgeEl.className = 'inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-nsca-500/15 text-nsca-600 dark:text-nsca-400 text-3xl font-extrabold mb-3 border border-nsca-500/30';
+        titleEl.textContent = 'Missed-Terms Drill Complete!';
+        bannerEl.className = 'p-4 rounded-xl border border-nsca-500/30 bg-nsca-500/10 text-slate-700 dark:text-slate-200 text-sm leading-relaxed text-center font-medium';
+        bannerEl.textContent = gate.passed
+          ? `Nice targeted review! You've already cleared the ${PASS_THRESHOLD_PCT}% ${CHAPTER_LABEL} pass gate (Best: ${gate.bestScorePct}%).`
+          : `Targeted drill complete! Start a standard 10Q, 20Q, or All-Terms quiz whenever you're ready to clear the ${PASS_THRESHOLD_PCT}% pass gate.`;
+        if (gate.passed) {
+          continueBtn.classList.remove('hidden');
+        } else {
+          continueBtn.classList.add('hidden');
+        }
+      } else {
+        const gate = recordQuizAttempt(pct);
+        if (pct >= PASS_THRESHOLD_PCT) {
+          badgeEl.className = 'inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-3xl font-extrabold mb-3 border border-emerald-500/40';
+          titleEl.textContent = 'Chapter 2 Passed!';
+          bannerEl.className = 'p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 text-sm leading-relaxed text-center font-medium';
+          bannerEl.textContent = `\u2713 ${PASS_THRESHOLD_PCT}%+ Mastery Gate Cleared (Attempt #${gate.attempts} \u2022 Best: ${gate.bestScorePct}%)! Your Chapter 2 primary checkmark is now unlocked on the Study Schedule (defaults to today's date when checked). Retake anytime for extra reps!`;
+          continueBtn.classList.remove('hidden');
+        } else {
+          badgeEl.className = 'inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 text-3xl font-extrabold mb-3 border border-amber-500/40';
+          titleEl.textContent = `${PASS_THRESHOLD_PCT}% Needed to Pass & Unlock Checkmark`;
+          bannerEl.className = 'p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-sm leading-relaxed text-center font-medium';
+          bannerEl.textContent = `You scored ${pct}% (${quizScore}/${total}) \u2014 you need at least ${neededCorrect}/${total} (${PASS_THRESHOLD_PCT}%) to pass ${CHAPTER_LABEL} and unlock checking it off. Retake as many times as you want!`;
+          continueBtn.classList.add('hidden');
+        }
+      }
+
+      const breakdownEl = document.getElementById('summary-breakdown');
+      breakdownEl.innerHTML = '';
+      ['Cardiovascular', 'Respiratory'].forEach(sys => {
+        const st = systemStats[sys];
+        const sysPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) + '%' : 'N/A';
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 text-center';
+        card.innerHTML = `
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">${sys}</div>
+          <div class="text-xl font-extrabold mt-1 text-nsca-600 dark:text-nsca-400">${sysPct}</div>
+          <div class="text-xs text-slate-500 mt-0.5">${st.correct} / ${st.total} correct</div>
+        `;
+        breakdownEl.appendChild(card);
+      });
+
+      const missedSection = document.getElementById('missed-section');
+      const missedList = document.getElementById('missed-list');
+      const retryBtn = document.getElementById('retry-missed-btn');
+
+      if (missedQuestions.length === 0) {
+        missedSection.classList.add('hidden');
+        retryBtn.classList.add('hidden');
+      } else {
+        missedSection.classList.remove('hidden');
+        retryBtn.classList.remove('hidden');
+        document.getElementById('missed-count-btn').textContent = missedQuestions.length;
+        missedList.innerHTML = '';
+        missedQuestions.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'p-3.5 rounded-xl bg-rose-500/5 border border-rose-500/20 text-sm';
+          div.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-rose-600 dark:text-rose-400">${item.term}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.system}</span>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300 mt-1 text-xs sm:text-sm">${item.definition}</p>
+          `;
+          missedList.appendChild(div);
+        });
+      }
+    }
+
+    function retryMissedTerms() {
+      if (missedQuestions.length > 0) {
+        startQuiz([...missedQuestions]);
+      }
+    }
+
+    function quitQuiz() {
+      resetQuizToSetup();
+    }
+
+    function resetQuizToSetup() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.add('hidden');
+      document.getElementById('quiz-setup').classList.remove('hidden');
+      updateAvailablePill();
+    }
+
+    // =========================================================================
+    // FLASHCARDS ENGINE
+    // =========================================================================
+    function filterFlashcards() {
+      const sys = document.getElementById('fc-system-filter').value;
+      const status = document.getElementById('fc-status-filter').value;
+
+      filteredCards = VOCAB_DATA.filter(item => {
+        const sysMatch = sys === 'All' || item.system === sys;
+        const isMast = masteredIds.has(item.id);
+        const isRev = extraReviewIds.has(item.id);
+        let statusMatch = true;
+        if (status === 'mastered') statusMatch = isMast;
+        else if (status === 'extra_review') statusMatch = isRev;
+        else if (status === 'unmastered') statusMatch = !isMast;
+        else if (status === 'needs_work' || status === 'review') statusMatch = !isMast || isRev;
+        return sysMatch && statusMatch;
+      });
+
+      fcIndex = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      filteredCards = shuffleArray(filteredCards);
+      fcIndex = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const emptyEl = document.getElementById('fc-empty-state');
+      const stageEl = document.getElementById('fc-stage');
+      const controlsEl = document.getElementById('fc-controls');
+      const counterEl = document.getElementById('fc-counter');
+
+      if (filteredCards.length === 0) {
+        emptyEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        controlsEl.classList.add('hidden');
+        counterEl.textContent = '0 / 0';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+      controlsEl.classList.remove('hidden');
+
+      const card = filteredCards[fcIndex];
+      const cardEl = document.getElementById('fc-card');
+
+      if (isFlipped) {
+        cardEl.classList.add('rotate-y-180');
+      } else {
+        cardEl.classList.remove('rotate-y-180');
+      }
+
+      counterEl.textContent = `${fcIndex + 1} / ${filteredCards.length}`;
+      document.getElementById('fc-front-system').textContent = `${card.system} System`;
+      document.getElementById('fc-term').textContent = card.term;
+      document.getElementById('fc-back-term').textContent = card.term;
+      document.getElementById('fc-back-system').textContent = `${card.system} System`;
+      document.getElementById('fc-definition').textContent = card.definition;
+      document.getElementById('fc-context').textContent = card.context;
+
+      const isMastered = masteredIds.has(card.id);
+      const isExtraReview = extraReviewIds.has(card.id);
+      const statusBadge = document.getElementById('fc-front-status');
+      const masterBtn = document.getElementById('fc-master-btn');
+      const reviewBtn = document.getElementById('fc-review-btn');
+
+      if (isExtraReview) {
+        statusBadge.textContent = '\u2605 Extra Review';
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/40';
+      } else if (isMastered) {
+        statusBadge.textContent = '\u2713 Mastered';
+        statusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+      } else {
+        statusBadge.textContent = 'Needs Work';
+        statusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500';
+      }
+
+      if (reviewBtn) {
+        if (isExtraReview) {
+          reviewBtn.textContent = '\u2605 Extra Review (On)';
+          reviewBtn.className = 'py-3.5 px-4 rounded-xl bg-amber-500 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+        } else {
+          reviewBtn.textContent = '\u2605 Extra Review';
+          reviewBtn.className = 'py-3.5 px-4 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+        }
+      }
+
+      if (isMastered) {
+        masterBtn.textContent = '\u2713 Mastered (Undo)';
+        masterBtn.className = 'py-3.5 px-4 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+      } else {
+        masterBtn.textContent = '\u2713 Mark Mastered';
+        masterBtn.className = 'py-3.5 px-4 rounded-xl bg-emerald-600/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+      }
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      renderFlashcard();
+    }
+
+    function nextCard() {
+      if (filteredCards.length === 0) return;
+      isFlipped = false;
+      fcIndex = (fcIndex + 1) % filteredCards.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (filteredCards.length === 0) return;
+      isFlipped = false;
+      fcIndex = (fcIndex - 1 + filteredCards.length) % filteredCards.length;
+      renderFlashcard();
+    }
+
+    function toggleFlashcardExtraReview() {
+      if (filteredCards.length === 0) return;
+      const card = filteredCards[fcIndex];
+      if (extraReviewIds.has(card.id)) {
+        extraReviewIds.delete(card.id);
+      } else {
+        extraReviewIds.add(card.id);
+        masteredIds.delete(card.id);
+        saveMastery();
+      }
+      saveExtraReview();
+      renderFlashcard();
+    }
+
+    function toggleFlashcardMastered() {
+      if (filteredCards.length === 0) return;
+      const card = filteredCards[fcIndex];
+      if (masteredIds.has(card.id)) {
+        masteredIds.delete(card.id);
+      } else {
+        masteredIds.add(card.id);
+        extraReviewIds.delete(card.id);
+        saveExtraReview();
+      }
+      saveMastery();
+      renderFlashcard();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (currentMode !== 'flashcards') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        prevCard();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        toggleFlashcardExtraReview();
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        toggleFlashcardMastered();
+      }
+    });
+
+    // =========================================================================
+    // GLOSSARY VIEW
+    // =========================================================================
+    function renderGlossary() {
+      const query = document.getElementById('glossary-search').value.toLowerCase().trim();
+      const sys = document.getElementById('glossary-system-filter').value;
+      const listEl = document.getElementById('glossary-list');
+
+      const matches = VOCAB_DATA.filter(item => {
+        const sysMatch = sys === 'All' || item.system === sys;
+        const textMatch = !query ||
+          item.term.toLowerCase().includes(query) ||
+          item.definition.toLowerCase().includes(query) ||
+          item.context.toLowerCase().includes(query);
+        return sysMatch && textMatch;
+      });
+
+      listEl.innerHTML = '';
+
+      if (matches.length === 0) {
+        listEl.innerHTML = `<div class="p-8 text-center text-sm text-slate-500 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">No matching vocabulary terms found.</div>`;
+        return;
+      }
+
+      matches.forEach(item => {
+        const isMast = masteredIds.has(item.id);
+        const isRev = extraReviewIds.has(item.id);
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500/40 transition-colors';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2.5">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${item.term}</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-nsca-500/15 text-nsca-600 dark:text-nsca-400">${item.system}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleGlossaryReview('${item.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${isRev ? 'border-amber-500/50 bg-amber-500/20 text-amber-600 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:border-amber-500'}">
+                ${isRev ? '\u2605 Extra Review' : '+ Extra Review'}
+              </button>
+              <button onclick="toggleGlossaryMaster('${item.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${isMast ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:border-nsca-500'}">
+                ${isMast ? '\u2713 Mastered' : 'Mark Mastered'}
+              </button>
+            </div>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-2">${item.definition}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"><span class="font-semibold text-nsca-600 dark:text-nsca-400">Exam &amp; Training Application:</span> ${item.context}</p>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function toggleGlossaryReview(id) {
+      if (extraReviewIds.has(id)) {
+        extraReviewIds.delete(id);
+      } else {
+        extraReviewIds.add(id);
+        masteredIds.delete(id);
+        saveMastery();
+      }
+      saveExtraReview();
+      renderGlossary();
+    }
+
+    function toggleGlossaryMaster(id) {
+      if (masteredIds.has(id)) {
+        masteredIds.delete(id);
+      } else {
+        masteredIds.add(id);
+        extraReviewIds.delete(id);
+        saveExtraReview();
+      }
+      saveMastery();
+      renderGlossary();
+    }
+  </script>
+</body>
+</html>

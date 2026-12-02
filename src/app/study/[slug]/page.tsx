@@ -54,6 +54,12 @@ export default async function StudyDocumentViewerPage({ params }: StudyViewerPag
           <span className="text-slate-700">|</span>
 
           <nav className="flex items-center gap-1.5" aria-label="Study documents">
+            <Link
+              href="/study/flashcards"
+              className="px-2.5 py-1 rounded-sm text-[11px] uppercase tracking-wider border border-[#ffaa00]/45 text-[#ffaa00] hover:border-[#ffaa00] hover:bg-[#ffaa00]/10 transition-colors shrink-0"
+            >
+              ⇄ FLASHCARD MIXER
+            </Link>
             {allDocs.map((doc) => {
               const isActive = doc.slug === resolved.meta.slug;
               return (

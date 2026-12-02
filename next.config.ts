@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   outputFileTracingIncludes: {
     '/study': ['./study/**/*'],
+    '/study/flashcards': ['./study/**/*'],
     '/study/[slug]': ['./study/**/*'],
     '/study/lab/[chapterId]': ['./study/**/*'],
     '/api/study/catalog': ['./study/**/*'],
