@@ -15,12 +15,13 @@ import {
 import { cn } from '@/lib/utils';
 import type { ChapterLabBlueprint } from '@/lib/study-vault/curriculum-blueprint';
 import type { ChapterLabCatalogEntry } from '@/lib/study-vault/study-catalog';
-import { useChapterMasteryLab } from '@/hooks/useChapterMasteryLab';
+import { useChapterMasteryLab, type LabMode } from '@/hooks/useChapterMasteryLab';
 
 interface ChapterMasteryLabClientProps {
   blueprint: ChapterLabBlueprint;
   prevChapter: ChapterLabCatalogEntry | null;
   nextChapter: ChapterLabCatalogEntry | null;
+  initialMode?: LabMode;
 }
 
 const SCHEDULE_VIEWER_HREF = '/study/nsca_cpt_study_schedule_progress_tracker.html';
@@ -29,8 +30,9 @@ export default function ChapterMasteryLabClient({
   blueprint,
   prevChapter,
   nextChapter,
+  initialMode = 'quiz',
 }: ChapterMasteryLabClientProps) {
-  const lab = useChapterMasteryLab(blueprint);
+  const lab = useChapterMasteryLab(blueprint, initialMode);
   const totalTerms = blueprint.questions.length;
   const hasQuestions = totalTerms > 0;
   const currentQ = lab.quizQuestions[lab.currentQIndex];

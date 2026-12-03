@@ -19,15 +19,19 @@ export const metadata: Metadata = {
 
 interface StudyViewerPageProps {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ mode?: string }>;
 }
 
-export default async function StudyDocumentViewerPage({ params }: StudyViewerPageProps) {
+export default async function StudyDocumentViewerPage({
+  params,
+  searchParams,
+}: StudyViewerPageProps) {
   const authenticated = await isStudySessionAuthenticated();
   if (!authenticated) {
     redirect('/study');
   }
 
-  const { slug } = await params;
+  const [{ slug }, resolvedSearch] = await Promise.all([params, searchParams]);
   const decodedSlug = decodeURIComponent(slug);
   const resolved = await resolveStudyDocumentFile(decodedSlug);
 
@@ -36,7 +40,11 @@ export default async function StudyDocumentViewerPage({ params }: StudyViewerPag
   }
 
   const allDocs = await listStudyDocuments();
-  const rawDocHref = `/api/study/doc/${encodeURIComponent(resolved.meta.slug)}`;
+  const modeQuery =
+    resolvedSearch?.mode && ['quiz', 'flashcards', 'glossary'].includes(resolvedSearch.mode)
+      ? `?mode=${encodeURIComponent(resolvedSearch.mode)}`
+      : '';
+  const rawDocHref = `/api/study/doc/${encodeURIComponent(resolved.meta.slug)}${modeQuery}`;
 
   return (
     <div className="h-screen w-screen flex flex-col bg-[#04070d] overflow-hidden">
