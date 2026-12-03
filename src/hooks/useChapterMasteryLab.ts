@@ -47,10 +47,13 @@ function shuffleItems<T>(arr: T[]): T[] {
   return copy;
 }
 
-export function useChapterMasteryLab(blueprint: ChapterLabBlueprint) {
+export function useChapterMasteryLab(
+  blueprint: ChapterLabBlueprint,
+  initialMode: LabMode = 'quiz'
+) {
   const masteryStorageKey = `nsca_${blueprint.chapterId}_vocab_mastery_v1`;
 
-  const [mode, setMode] = useState<LabMode>('quiz');
+  const [mode, setMode] = useState<LabMode>(initialMode);
   const [selectedSection, setSelectedSection] = useState<string>('All');
   const [quizLength, setQuizLength] = useState<QuizLengthOption>(10);
   const [quizPool, setQuizPool] = useState<PoolFilterOption>('all');

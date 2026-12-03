@@ -1436,6 +1436,10 @@
       updateGateStatusUI();
       filterFlashcards();
       renderGlossary();
+      const requestedMode = new URLSearchParams(window.location.search).get('mode');
+      if (requestedMode === 'flashcards' || requestedMode === 'glossary' || requestedMode === 'quiz') {
+        switchMode(requestedMode);
+      }
     });
 
     window.addEventListener('storage', () => {

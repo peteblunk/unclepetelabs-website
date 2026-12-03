@@ -17,15 +17,19 @@ export const metadata: Metadata = {
 
 interface ChapterLabPageProps {
   params: Promise<{ chapterId: string }>;
+  searchParams: Promise<{ mode?: string }>;
 }
 
-export default async function ChapterLabPage({ params }: ChapterLabPageProps) {
+export default async function ChapterLabPage({
+  params,
+  searchParams,
+}: ChapterLabPageProps) {
   const authenticated = await isStudySessionAuthenticated();
   if (!authenticated) {
     redirect('/study');
   }
 
-  const { chapterId } = await params;
+  const [{ chapterId }, resolvedSearch] = await Promise.all([params, searchParams]);
   const decodedId = decodeURIComponent(chapterId).toLowerCase();
   const blueprint = getChapterLabBlueprint(decodedId);
 
@@ -37,9 +41,15 @@ export default async function ChapterLabPage({ params }: ChapterLabPageProps) {
   const currentEntryIndex = allEntries.findIndex((entry) => entry.chapterId === decodedId);
   const currentEntry = allEntries[currentEntryIndex];
 
+  const validMode =
+    resolvedSearch?.mode === 'flashcards' || resolvedSearch?.mode === 'glossary'
+      ? resolvedSearch.mode
+      : 'quiz';
+  const modeSuffix = resolvedSearch?.mode ? `?mode=${encodeURIComponent(resolvedSearch.mode)}` : '';
+
   // If a standalone HTML quiz exists in study/ for this chapter (e.g., ch1), redirect seamlessly to its Vault Viewer!
   if (currentEntry?.standaloneSlug) {
-    redirect(`/study/${encodeURIComponent(currentEntry.standaloneSlug)}`);
+    redirect(`/study/${encodeURIComponent(currentEntry.standaloneSlug)}${modeSuffix}`);
   }
 
   const prevChapter = currentEntryIndex > 0 ? allEntries[currentEntryIndex - 1] : null;
@@ -87,6 +97,7 @@ export default async function ChapterLabPage({ params }: ChapterLabPageProps) {
         blueprint={blueprint}
         prevChapter={prevChapter}
         nextChapter={nextChapter}
+        initialMode={validMode}
       />
     </div>
   );
