@@ -292,9 +292,20 @@ export function useChapterMasteryLab(
       } else {
         setQuizStreak(0);
         setMissedItems((prev) => [...prev, currentQ.target]);
+        try {
+          const uid = `${blueprint.chapterId}::${currentQ.target.id}`;
+          const rawMissed = window.localStorage.getItem('nsca_spiral_missed_v1');
+          const parsedMissed: string[] = rawMissed ? JSON.parse(rawMissed) : [];
+          if (!parsedMissed.includes(uid)) {
+            parsedMissed.push(uid);
+            window.localStorage.setItem('nsca_spiral_missed_v1', JSON.stringify(parsedMissed));
+          }
+        } catch {
+          // Ignore storage error
+        }
       }
     },
-    [currentQIndex, quizQuestions, selectedAnswerId]
+    [blueprint.chapterId, currentQIndex, quizQuestions, selectedAnswerId]
   );
 
   const advanceQuestion = useCallback(() => {
