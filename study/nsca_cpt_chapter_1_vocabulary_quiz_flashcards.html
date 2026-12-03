@@ -1053,7 +1053,7 @@
         if (!gate.passedAt) {
           gate.passedAt = getTodayLocalIso();
         }
-        syncChapterCompletionToSchedule(scorePct, gate.attempts);
+        syncChapterCompletionToSchedule(scorePct, gate.attempts, gate.passedAt);
       }
 
       try {
@@ -1068,7 +1068,7 @@
       return gate;
     }
 
-    function syncChapterCompletionToSchedule(scorePct, attempts) {
+    function syncChapterCompletionToSchedule(scorePct, attempts, passedAtIso) {
       try {
         const saved = localStorage.getItem(SCHEDULE_TRACKER_KEY);
         if (!saved) return;
@@ -1076,6 +1076,15 @@
         if (!scheduleState || !Array.isArray(scheduleState.chapters)) return;
         const ch = scheduleState.chapters.find(c => c.id === CHAPTER_ID);
         if (!ch) return;
+
+        ch.completed = true;
+        ch.manuallyUnchecked = false;
+        if (Array.isArray(ch.subtopics)) {
+          ch.subtopicsChecked = ch.subtopics.map(() => true);
+        }
+        if (!ch.actualDate) {
+          ch.actualDate = passedAtIso || getTodayLocalIso();
+        }
 
         const stamp = `Passed Ch. 1 Quiz (${scorePct}% on attempt #${attempts})`;
         if (!ch.notes) {
