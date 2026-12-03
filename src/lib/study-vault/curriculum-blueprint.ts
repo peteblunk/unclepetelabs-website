@@ -1,9 +1,16 @@
+export type ExamQuestionType = 'recall' | 'applied' | 'calculation' | 'scenario';
+
 export interface ChapterVocabItem {
   id: string;
   term: string;
   section: string;
   definition: string;
   context: string;
+  domain?: string;
+  questionType?: ExamQuestionType;
+  question?: string;
+  answer?: string;
+  distractors?: string[];
 }
 
 export interface ChapterLabBlueprint {

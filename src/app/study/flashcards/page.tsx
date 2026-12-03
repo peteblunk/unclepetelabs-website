@@ -43,6 +43,12 @@ export default async function FlashcardMixerPage() {
 
           <nav className="flex items-center gap-1.5" aria-label="Study documents">
             <Link
+              href="/study/spiral"
+              className="px-2.5 py-1 rounded-sm text-[11px] uppercase tracking-wider border border-[#33ff33]/50 text-[#33ff33] hover:border-[#33ff33] hover:bg-[#33ff33]/10 transition-colors shrink-0"
+            >
+              ↻ SPIRAL &amp; GATE
+            </Link>
+            <Link
               href="/study/flashcards"
               className="px-2.5 py-1 rounded-sm text-[11px] uppercase tracking-wider border border-[#ffaa00]/80 bg-[#ffaa00]/15 text-[#ffaa00] font-bold shrink-0"
             >

@@ -17,6 +17,8 @@ import {
   Layers,
   ArrowRight,
   Shuffle,
+  Flame,
+  ShieldCheck,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -44,7 +46,8 @@ export default function StudyVaultClient({
 }: StudyVaultClientProps) {
   const router = useRouter();
   const [locking, setLocking] = useState(false);
-  const { gates } = useStudyQuizGates();
+  const { gates, cumulativeGates, gateEnforcementMode, warmupStats, isWarmupDoneToday } =
+    useStudyQuizGates();
 
   const gate = useCyberPinGate({
     active: !authenticated,
@@ -159,8 +162,56 @@ export default function StudyVaultClient({
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Cumulative Spiral Review & 85% Pre-Chapter Unlock Gate Card */}
+          <Card className="bg-black/80 border-[#33ff33]/50 hover:border-[#33ff33] transition-colors flex flex-col justify-between overflow-hidden">
+            <CardHeader className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono">
+                <Badge
+                  variant="outline"
+                  className="border-[#33ff33]/60 text-[#33ff33] bg-[#33ff33]/10 text-[10px] tracking-widest"
+                >
+                  <Flame className="h-3 w-3 mr-1" />
+                  SPIRAL REVIEW &amp; 85% GATE
+                </Badge>
+                <span className="text-[11px] text-[#ffaa00]">
+                  {isWarmupDoneToday
+                    ? `✓ DAILY WARM-UP DONE (${warmupStats.lastScorePct ?? 0}%)`
+                    : gateEnforcementMode === 'strict'
+                      ? 'STRICT 85% PRE-CHAPTER GATE ON'
+                      : 'DAILY 10 READY'}
+                </span>
+              </div>
+              <CardTitle className="font-headline text-xl text-white leading-snug">
+                Cumulative Spiral Quiz &amp; Next-Chapter Unlock
+              </CardTitle>
+              <p className="font-mono text-xs text-slate-300 leading-relaxed">
+                Beat the forgetting curve with a weighted{' '}
+                <span className="text-[#33ff33]">Daily Spiral Warm-Up</span>, or score{' '}
+                <span className="text-[#ffaa00]">85%+ on all prior chapters combined</span> to
+                unlock starting your next chapter ({Object.values(cumulativeGates).filter((g) => g.passed).length}{' '}
+                cumulative gates passed).
+              </p>
+            </CardHeader>
+            <CardContent className="pt-2 flex flex-wrap gap-2.5 font-mono">
+              <Link
+                href="/study/spiral?mode=warmup"
+                className="cyber-keypad-btn cyber-keypad-btn-enter flex-1 py-2.5 px-4 rounded-sm text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-1.5"
+              >
+                <Flame className="h-4 w-4" />
+                DAILY SPIRAL
+              </Link>
+              <Link
+                href="/study/spiral?mode=gate"
+                className="cyber-keypad-btn flex-1 py-2.5 px-4 rounded-sm text-xs font-bold uppercase tracking-widest text-[#ffaa00] border-[#ffaa00]/45 flex items-center justify-center gap-1.5"
+              >
+                <ShieldCheck className="h-4 w-4" />
+                85% UNLOCK GATE
+              </Link>
+            </CardContent>
+          </Card>
+
           {/* Multi-Chapter Flashcard Mixer Feature Card */}
-          <Card className="bg-black/80 border-[#ffaa00]/45 hover:border-[#ffaa00] transition-colors flex flex-col justify-between overflow-hidden md:col-span-2">
+          <Card className="bg-black/80 border-[#ffaa00]/45 hover:border-[#ffaa00] transition-colors flex flex-col justify-between overflow-hidden">
             <CardHeader className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono">
                 <Badge

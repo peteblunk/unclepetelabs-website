@@ -1443,6 +1443,15 @@
       } else {
         quizStreak = 0;
         missedQuestions.push(q.target);
+        try {
+          const uid = 'ch1::' + q.target.id;
+          const rawMissed = localStorage.getItem('nsca_spiral_missed_v1');
+          const arr = rawMissed ? JSON.parse(rawMissed) : [];
+          if (Array.isArray(arr) && !arr.includes(uid)) {
+            arr.push(uid);
+            localStorage.setItem('nsca_spiral_missed_v1', JSON.stringify(arr));
+          }
+        } catch (e) {}
       }
 
       document.getElementById('q-score').textContent = quizScore;

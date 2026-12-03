@@ -69,6 +69,9 @@
 
         <!-- Action Toolbar -->
         <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="openSpiralReview('warmup')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-extrabold text-sm shadow-sm transition cursor-pointer">
+            <span>&#8635; Spiral &amp; Cumulative Quiz</span>
+          </button>
           <button type="button" onclick="openFlashcardMixer()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-sm transition cursor-pointer">
             <span>&#8644; Flashcard Mixer</span>
           </button>
@@ -171,6 +174,10 @@
             <option value="Domain III">Domain III: Exercise Technique</option>
             <option value="Domain IV">Domain IV: Safety, Legal &amp; Business</option>
           </select>
+
+          <button id="btnToggleCumulativeGate" type="button" onclick="toggleCumulativeGateMode()" class="px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs sm:text-sm font-bold text-amber-900 transition cursor-pointer">
+            &#128274; Cumulative Gate (85%+): ON
+          </button>
 
           <button id="btnToggleAll" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 transition cursor-pointer">
             Expand All TOC
@@ -831,6 +838,8 @@
     // =========================================================================
     const STORAGE_KEY = 'nsca_cpt_tracker_v2';
     const QUIZ_GATES_KEY = 'nsca_cpt_quiz_gates_v1';
+    const CUMULATIVE_GATES_KEY = 'nsca_cpt_cumulative_gates_v1';
+    const CUMULATIVE_GATE_MODE_KEY = 'nsca_cpt_cumulative_gate_mode_v1';
 
     function getTodayLocalIso() {
       const now = new Date();
@@ -848,6 +857,49 @@
         }
       } catch (e) {}
       window.location.href = '/study/flashcards';
+    }
+
+    function openSpiralReview(mode = 'warmup', targetChId = '') {
+      const params = new URLSearchParams();
+      if (mode) params.set('mode', mode);
+      if (targetChId) params.set('target', targetChId);
+      const query = params.toString() ? `?${params.toString()}` : '';
+      const dest = `/study/spiral${query}`;
+      try {
+        if (window.top && window.top !== window) {
+          window.top.location.href = dest;
+          return;
+        }
+      } catch (e) {}
+      window.location.href = dest;
+    }
+
+    function isCumulativeGateStrict() {
+      try {
+        return localStorage.getItem(CUMULATIVE_GATE_MODE_KEY) !== 'advisory';
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function updateCumulativeGateToggleBtn() {
+      const btn = document.getElementById('btnToggleCumulativeGate');
+      if (!btn) return;
+      if (isCumulativeGateStrict()) {
+        btn.innerHTML = '&#128274; Cumulative Gate (85%+): ON';
+        btn.className = 'px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs sm:text-sm font-bold text-amber-900 transition cursor-pointer';
+      } else {
+        btn.innerHTML = '&#128275; Cumulative Gate: Optional';
+        btn.className = 'px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-600 transition cursor-pointer';
+      }
+    }
+
+    function toggleCumulativeGateMode() {
+      const next = isCumulativeGateStrict() ? 'advisory' : 'strict';
+      try {
+        localStorage.setItem(CUMULATIVE_GATE_MODE_KEY, next);
+      } catch (e) {}
+      refreshAll();
     }
 
     const CHAPTER_QUIZZES = {};
@@ -900,7 +952,7 @@
       }
     }
 
-    let pendingGateQuizChapterId = 'ch1';
+    let pendingGateAction = { type: 'chapter_quiz', chapterId: 'ch1' };
 
     function getChapterQuizStatus(chId) {
       const cfg = CHAPTER_QUIZZES[chId];
@@ -920,26 +972,129 @@
       return { ...cfg, ...fallback };
     }
 
-    function getBlockingQuizForChapter(targetChapterId) {
-      const targetIdx = DEFAULT_CURRICULUM.findIndex(c => c.id === targetChapterId);
-      if (targetIdx === -1) return null;
+    function getCumulativePreGateStatus(chId) {
+      const idx = DEFAULT_CURRICULUM.findIndex(c => c.id === chId);
+      if (idx <= 0) return null; // Ch. 1 has no prior chapters
 
-      // Primary Checkmark next to ANY chapter requires passing that chapter's 85% Quiz & Cards (and prior chapters)
-      for (let i = 0; i <= targetIdx; i++) {
+      const priorUnits = DEFAULT_CURRICULUM.slice(0, idx);
+      const priorLiveUnits = priorUnits.filter(u => CHAPTER_QUIZZES[u.id] && CHAPTER_QUIZZES[u.id].hasQuestions);
+      if (priorLiveUnits.length === 0) return null;
+
+      const allPriorChaptersPassed = priorUnits.every(u => {
+        const qs = getChapterQuizStatus(u.id);
+        return qs && qs.passed;
+      });
+
+      const ownStatus = getChapterQuizStatus(chId);
+      const grandfathered = Boolean(ownStatus && ownStatus.passed);
+
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(CUMULATIVE_GATES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed[chId]) saved = parsed[chId];
+        }
+      } catch (e) {}
+
+      const priorRangeLabel = idx === 1
+        ? DEFAULT_CURRICULUM[0].number
+        : `${DEFAULT_CURRICULUM[0].number}\u2013${DEFAULT_CURRICULUM[idx - 1].number}`;
+
+      return {
+        targetChapterId: chId,
+        targetLabel: DEFAULT_CURRICULUM[idx].number,
+        priorRangeLabel,
+        requiredPct: 85,
+        passed: Boolean(saved && saved.passed) || grandfathered,
+        recordedPass: Boolean(saved && saved.passed),
+        bestScorePct: saved ? (saved.bestScorePct || 0) : 0,
+        attempts: saved ? (saved.attempts || 0) : 0,
+        allPriorChaptersPassed
+      };
+    }
+
+    function getPreStartBlockerForChapter(targetChapterId) {
+      const targetIdx = DEFAULT_CURRICULUM.findIndex(c => c.id === targetChapterId);
+      if (targetIdx <= 0) return null;
+      const ownStatus = getChapterQuizStatus(targetChapterId);
+      if (ownStatus && ownStatus.passed) return null;
+      if (!isCumulativeGateStrict()) return null;
+
+      for (let i = 0; i < targetIdx; i++) {
         const checkId = DEFAULT_CURRICULUM[i].id;
         const qStatus = getChapterQuizStatus(checkId);
         if (qStatus && !qStatus.passed) {
           return {
+            type: 'chapter_quiz',
             blockingChapterId: checkId,
-            isSelf: checkId === targetChapterId,
+            isSelf: false,
             ...qStatus
           };
         }
       }
+
+      const cumGate = getCumulativePreGateStatus(targetChapterId);
+      if (cumGate && !cumGate.passed) {
+        return {
+          type: 'cumulative_gate',
+          ...cumGate
+        };
+      }
+      return null;
+    }
+
+    function getBlockingQuizForChapter(targetChapterId) {
+      const targetIdx = DEFAULT_CURRICULUM.findIndex(c => c.id === targetChapterId);
+      if (targetIdx === -1) return null;
+
+      // 1. Check all prior chapters' 85% quizzes
+      for (let i = 0; i < targetIdx; i++) {
+        const checkId = DEFAULT_CURRICULUM[i].id;
+        const qStatus = getChapterQuizStatus(checkId);
+        if (qStatus && !qStatus.passed) {
+          return {
+            type: 'chapter_quiz',
+            blockingChapterId: checkId,
+            isSelf: false,
+            ...qStatus
+          };
+        }
+      }
+
+      // 2. If Strict Cumulative Pre-Chapter Gate is ON, require 85%+ cumulative check before starting/completing
+      if (targetIdx >= 1 && isCumulativeGateStrict()) {
+        const cumGate = getCumulativePreGateStatus(targetChapterId);
+        if (cumGate && !cumGate.passed) {
+          return {
+            type: 'cumulative_gate',
+            ...cumGate
+          };
+        }
+      }
+
+      // 3. Check this chapter's own 85% Quiz & Cards
+      const selfStatus = getChapterQuizStatus(targetChapterId);
+      if (selfStatus && !selfStatus.passed) {
+        return {
+          type: 'chapter_quiz',
+          blockingChapterId: targetChapterId,
+          isSelf: true,
+          ...selfStatus
+        };
+      }
+
       return null;
     }
 
     function openChapterQuiz(chId, mode = 'quiz') {
+      const preBlocker = getPreStartBlockerForChapter(chId);
+      if (preBlocker) {
+        const targetCh = DEFAULT_CURRICULUM.find(c => c.id === chId);
+        showQuizGateModal(preBlocker, targetCh ? targetCh.number : chId);
+        return;
+      }
+
       const cfg = CHAPTER_QUIZZES[chId];
       if (!cfg) return;
       const query = mode ? `?mode=${encodeURIComponent(mode)}` : '';
@@ -959,7 +1114,6 @@
     }
 
     function showQuizGateModal(blocker, attemptedChapterNumber) {
-      pendingGateQuizChapterId = blocker.blockingChapterId;
       const modal = document.getElementById('quizGateModal');
       const titleEl = document.getElementById('quizGateModalTitle');
       const bodyEl = document.getElementById('quizGateModalBody');
@@ -969,18 +1123,26 @@
         ? ` Your current best is <strong>${blocker.bestScorePct}%</strong> across ${blocker.attempts} attempt${blocker.attempts === 1 ? '' : 's'}.`
         : '';
 
-      if (!blocker.hasQuestions) {
-        titleEl.textContent = `${blocker.chapterLabel} Quiz & Cards Not Completed Yet`;
-        bodyEl.innerHTML = `The primary chapter checkmark stays locked until <strong>${blocker.requiredPct}%+</strong> is attained on <strong>${blocker.label}</strong> (question bank not yet added — reading TOC progress is still saved!).`;
-        launchBtn.innerHTML = `View ${blocker.chapterLabel} Staged Lab &rarr;`;
-      } else if (blocker.isSelf) {
-        titleEl.textContent = `Pass ${blocker.chapterLabel} Quiz (${blocker.requiredPct}%+) to Check Off`;
-        bodyEl.innerHTML = `You can take the <strong>${blocker.label}</strong> as many times as you want, but you need at least <strong>${blocker.requiredPct}%</strong> before checking off the primary ${blocker.chapterLabel} checkmark.${bestNote}`;
-        launchBtn.innerHTML = `Open ${blocker.label} &rarr;`;
+      if (blocker.type === 'cumulative_gate') {
+        pendingGateAction = { type: 'cumulative_gate', chapterId: blocker.targetChapterId };
+        titleEl.textContent = `Unlock ${attemptedChapterNumber}: Pass ${blocker.priorRangeLabel} Cumulative Quiz`;
+        bodyEl.innerHTML = `Before beginning <strong>${attemptedChapterNumber}</strong>, attain <strong>${blocker.requiredPct}% or higher</strong> on a <strong>Cumulative Spiral Quiz (${blocker.priorRangeLabel})</strong> to lock in retention across earlier chapters (unlimited retakes allowed!).${bestNote}`;
+        launchBtn.innerHTML = `Start ${blocker.priorRangeLabel} Cumulative Quiz &rarr;`;
       } else {
-        titleEl.textContent = `Pass ${blocker.chapterLabel} Quiz Before ${attemptedChapterNumber}`;
-        bodyEl.innerHTML = `Before checking off <strong>${attemptedChapterNumber}</strong>, attain <strong>${blocker.requiredPct}% or higher</strong> on <strong>${blocker.label}</strong> (unlimited retakes allowed!).${bestNote}`;
-        launchBtn.innerHTML = `Open ${blocker.label} &rarr;`;
+        pendingGateAction = { type: 'chapter_quiz', chapterId: blocker.blockingChapterId };
+        if (!blocker.hasQuestions) {
+          titleEl.textContent = `${blocker.chapterLabel} Quiz & Cards Not Completed Yet`;
+          bodyEl.innerHTML = `The primary chapter checkmark stays locked until <strong>${blocker.requiredPct}%+</strong> is attained on <strong>${blocker.label}</strong> (question bank not yet added — reading TOC progress is still saved!).`;
+          launchBtn.innerHTML = `View ${blocker.chapterLabel} Staged Lab &rarr;`;
+        } else if (blocker.isSelf) {
+          titleEl.textContent = `Pass ${blocker.chapterLabel} Quiz (${blocker.requiredPct}%+) to Check Off`;
+          bodyEl.innerHTML = `You can take the <strong>${blocker.label}</strong> as many times as you want, but you need at least <strong>${blocker.requiredPct}%</strong> before checking off the primary ${blocker.chapterLabel} checkmark.${bestNote}`;
+          launchBtn.innerHTML = `Open ${blocker.label} &rarr;`;
+        } else {
+          titleEl.textContent = `Pass ${blocker.chapterLabel} Quiz Before ${attemptedChapterNumber}`;
+          bodyEl.innerHTML = `Before starting or checking off <strong>${attemptedChapterNumber}</strong>, attain <strong>${blocker.requiredPct}% or higher</strong> on <strong>${blocker.label}</strong> (unlimited retakes allowed!).${bestNote}`;
+          launchBtn.innerHTML = `Open ${blocker.label} &rarr;`;
+        }
       }
 
       modal.classList.remove('hidden');
@@ -1252,6 +1414,7 @@
         const subTotal = ch.subtopics.length;
         const subPct = Math.round((subDone / subTotal) * 100);
         const quizStatus = getChapterQuizStatus(ch.id);
+        const cumGate = getCumulativePreGateStatus(ch.id);
         const blocker = getBlockingQuizForChapter(ch.id);
 
         const domainBadges = ch.domains.map(d =>
@@ -1273,11 +1436,20 @@
           } else {
             quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-nsca-50 text-nsca-800 border border-nsca-200">Quiz Gate: ${quizStatus.requiredPct}%+ Required</span>`;
           }
-        } else if (blocker && !blocker.isSelf && firstUnpassedIdx !== -1 && currentIdx === firstUnpassedIdx + 1) {
+        } else if (blocker && blocker.type === 'chapter_quiz' && !blocker.isSelf && firstUnpassedIdx !== -1 && currentIdx === firstUnpassedIdx + 1) {
           quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50/80 text-amber-800 border border-amber-200">&#128274; Pass ${blocker.chapterLabel} Quiz (${blocker.requiredPct}%+) First</span>`;
         } else if (quizStatus) {
           const secCount = ch.subtopics.filter(s => s !== 'Conclusion' && s !== 'Exercise Finder').length;
           quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Quiz Lab Staged (${secCount} Sections)</span>`;
+        }
+
+        let cumGateBadgeHtml = '';
+        if (cumGate) {
+          if (cumGate.recordedPass) {
+            cumGateBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">&#10003; ${cumGate.priorRangeLabel} Cumulative Passed (${cumGate.bestScorePct}%)</span>`;
+          } else if (cumGate.allPriorChaptersPassed && !cumGate.passed) {
+            cumGateBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">&#128274; Unlock ${ch.number}: ${cumGate.priorRangeLabel} Cumulative (85%+)</span>`;
+          }
         }
 
         const priorityBadge = ch.priority
@@ -1330,6 +1502,7 @@
                         ${variance.label}
                       </span>
                       ${quizBadgeHtml}
+                      ${cumGateBadgeHtml}
                     </div>
 
                     <h3 class="text-base sm:text-lg font-bold ${ch.completed ? 'text-slate-600' : 'text-slate-900'} leading-snug">
@@ -1340,9 +1513,18 @@
                     </p>
 
                     <!-- Chapter Faceplate Study Action Buttons -->
-                    ${quizStatus ? (
-                      quizStatus.hasQuestions ? `
-                        <div class="pt-2 flex flex-wrap items-center gap-2.5">
+                    <div class="pt-2 flex flex-wrap items-center gap-2.5">
+                      ${cumGate && cumGate.allPriorChaptersPassed && !cumGate.passed ? `
+                        <button
+                          type="button"
+                          onclick="openSpiralReview('gate', '${ch.id}')"
+                          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-xs transition cursor-pointer">
+                          <span>&#128274; Unlock ${ch.number}: Take ${cumGate.priorRangeLabel} Cumulative Quiz (85%+) &rarr;</span>
+                        </button>
+                      ` : ''}
+
+                      ${quizStatus ? (
+                        quizStatus.hasQuestions ? `
                           <button
                             type="button"
                             onclick="openChapterQuiz('${ch.id}', 'quiz')"
@@ -1357,9 +1539,7 @@
                             <svg class="w-4 h-4 text-nsca-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                             <span>Study Flashcards from this Chapter</span>
                           </button>
-                        </div>
-                      ` : `
-                        <div class="pt-1.5">
+                        ` : `
                           <button
                             type="button"
                             onclick="openChapterQuiz('${ch.id}', 'quiz')"
@@ -1367,9 +1547,18 @@
                             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition cursor-pointer">
                             <span>Quiz &amp; Flashcards Lab (Staged) &rarr;</span>
                           </button>
-                        </div>
-                      `
-                    ) : ''}
+                        `
+                      ) : ''}
+
+                      ${cumGate && cumGate.recordedPass ? `
+                        <button
+                          type="button"
+                          onclick="openSpiralReview('gate', '${ch.id}')"
+                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold text-xs bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition cursor-pointer">
+                          <span>&#8635; Re-take ${cumGate.priorRangeLabel} Cumulative</span>
+                        </button>
+                      ` : ''}
+                    </div>
                   </div>
                 </div>
 
@@ -1507,6 +1696,14 @@
     function toggleSubtopic(id, idx) {
       const ch = state.chapters.find(c => c.id === id);
       if (!ch) return;
+      if (!ch.subtopicsChecked[idx]) {
+        const preBlocker = getPreStartBlockerForChapter(id);
+        if (preBlocker) {
+          refreshAll();
+          showQuizGateModal(preBlocker, ch.number);
+          return;
+        }
+      }
       // TOC checkboxes track section reading only — never auto-check the Primary Chapter Checkmark
       ch.subtopicsChecked[idx] = !ch.subtopicsChecked[idx];
       saveState();
@@ -1516,6 +1713,13 @@
     function setAllSubtopics(id, value) {
       const ch = state.chapters.find(c => c.id === id);
       if (!ch) return;
+      if (value) {
+        const preBlocker = getPreStartBlockerForChapter(id);
+        if (preBlocker) {
+          showQuizGateModal(preBlocker, ch.number);
+          return;
+        }
+      }
       // Check/Uncheck All inside TOC updates section reading progress only
       ch.subtopicsChecked = ch.subtopics.map(() => value);
       saveState();
@@ -1583,6 +1787,7 @@
     }
 
     function refreshAll() {
+      updateCumulativeGateToggleBtn();
       updateDashboardAnalytics();
       renderChapters();
       renderMilestones();
@@ -1702,6 +1907,7 @@
     document.getElementById('confirmReset').addEventListener('click', () => {
       try {
         localStorage.removeItem(QUIZ_GATES_KEY);
+        localStorage.removeItem(CUMULATIVE_GATES_KEY);
       } catch (e) {}
       state = buildInitialState();
       saveState();
@@ -1719,12 +1925,21 @@
     document.getElementById('launchQuizFromGateBtn').addEventListener('click', () => {
       quizGateModal.classList.add('hidden');
       quizGateModal.classList.remove('flex');
-      openChapterQuiz(pendingGateQuizChapterId);
+      if (pendingGateAction.type === 'cumulative_gate') {
+        openSpiralReview('gate', pendingGateAction.chapterId);
+      } else {
+        openChapterQuiz(pendingGateAction.chapterId);
+      }
     });
 
-    // Live sync when returning from Quiz tab
+    // Live sync when returning from Quiz or Spiral tab
     window.addEventListener('storage', (e) => {
-      if (e.key === QUIZ_GATES_KEY || e.key === STORAGE_KEY) {
+      if (
+        e.key === QUIZ_GATES_KEY ||
+        e.key === CUMULATIVE_GATES_KEY ||
+        e.key === CUMULATIVE_GATE_MODE_KEY ||
+        e.key === STORAGE_KEY
+      ) {
         state = loadState();
         refreshAll();
       }

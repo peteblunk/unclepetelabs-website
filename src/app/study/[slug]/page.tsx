@@ -63,6 +63,12 @@ export default async function StudyDocumentViewerPage({
 
           <nav className="flex items-center gap-1.5" aria-label="Study documents">
             <Link
+              href="/study/spiral"
+              className="px-2.5 py-1 rounded-sm text-[11px] uppercase tracking-wider border border-[#33ff33]/50 text-[#33ff33] hover:border-[#33ff33] hover:bg-[#33ff33]/10 transition-colors shrink-0"
+            >
+              ↻ SPIRAL &amp; GATE
+            </Link>
+            <Link
               href="/study/flashcards"
               className="px-2.5 py-1 rounded-sm text-[11px] uppercase tracking-wider border border-[#ffaa00]/45 text-[#ffaa00] hover:border-[#ffaa00] hover:bg-[#ffaa00]/10 transition-colors shrink-0"
             >
