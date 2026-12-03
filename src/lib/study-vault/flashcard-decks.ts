@@ -95,7 +95,7 @@ function parseVocabItemsFromHtml(html: string): Array<{
   // Strip full-line // comments, quote known object keys, and remove trailing commas
   const normalized = rawSlice
     .replace(/^\s*\/\/.*$/gm, '')
-    .replace(/([{,]\s*)(id|term|system|section|definition|context)\s*:/g, '$1"$2":')
+    .replace(/([{,]\s*)(id|term|system|section|definition|context|question|answer|distractors)\s*:/g, '$1"$2":')
     .replace(/,\s*([}\]])/g, '$1');
 
   try {
