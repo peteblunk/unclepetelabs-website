@@ -1130,7 +1130,11 @@
         launchBtn.innerHTML = `Start ${blocker.priorRangeLabel} Cumulative Quiz &rarr;`;
       } else {
         pendingGateAction = { type: 'chapter_quiz', chapterId: blocker.blockingChapterId };
-        if (!blocker.hasQuestions) {
+        if (!blocker.hasQuestions && !blocker.isSelf) {
+          titleEl.textContent = `${attemptedChapterNumber} Is Locked — Complete ${blocker.chapterLabel} First`;
+          bodyEl.innerHTML = `Future chapters stay locked in Cumulative Gate Mode! Finish studying <strong>${blocker.chapterLabel}</strong>, pass its <strong>85%+ Chapter Quiz</strong>, and then pass <strong>${attemptedChapterNumber}'s 85%+ Cumulative Spiral Gate</strong> to unlock ${attemptedChapterNumber}.`;
+          launchBtn.innerHTML = `Go to Active ${blocker.chapterLabel} Lab &rarr;`;
+        } else if (!blocker.hasQuestions) {
           titleEl.textContent = `${blocker.chapterLabel} Quiz & Cards Not Completed Yet`;
           bodyEl.innerHTML = `The primary chapter checkmark stays locked until <strong>${blocker.requiredPct}%+</strong> is attained on <strong>${blocker.label}</strong> (question bank not yet added — reading TOC progress is still saved!).`;
           launchBtn.innerHTML = `View ${blocker.chapterLabel} Staged Lab &rarr;`;
@@ -1155,12 +1159,19 @@
         scheduleObj.referenceDate = todayIso;
       }
       scheduleObj.chapters.forEach(ch => {
+        if (!Array.isArray(ch.subtopicsDates) || ch.subtopicsDates.length !== ch.subtopics.length) {
+          const prevDates = Array.isArray(ch.subtopicsDates) ? ch.subtopicsDates : [];
+          ch.subtopicsDates = ch.subtopics.map((_, idx) => prevDates[idx] || '');
+        }
+
         const qStatus = getChapterQuizStatus(ch.id);
         if (qStatus && qStatus.passed) {
           if (!ch.manuallyUnchecked) {
             ch.completed = true;
+            const fallbackDate = ch.actualDate || qStatus.passedAt || todayIso;
             if (Array.isArray(ch.subtopics)) {
               ch.subtopicsChecked = ch.subtopics.map(() => true);
+              ch.subtopicsDates = ch.subtopics.map((_, idx) => ch.subtopicsDates[idx] || fallbackDate);
             }
             if (!ch.actualDate) {
               ch.actualDate = qStatus.passedAt || todayIso;
@@ -1173,14 +1184,21 @@
         if (!ch.completed && ch.actualDate) {
           ch.actualDate = '';
         }
+
+        // Keep subtopicsDates aligned with subtopicsChecked
+        ch.subtopicsDates = ch.subtopics.map((_, idx) =>
+          ch.subtopicsChecked[idx] ? (ch.subtopicsDates[idx] || ch.actualDate || todayIso) : ''
+        );
       });
       return scheduleObj;
     }
 
     function buildInitialState() {
+      const todayIso = getTodayLocalIso();
       const chapters = DEFAULT_CURRICULUM.map(ch => ({
         ...ch,
         subtopicsChecked: ch.subtopics.map(() => ch.completed),
+        subtopicsDates: ch.subtopics.map(() => ch.completed ? todayIso : ''),
         manuallyUnchecked: false,
         expanded: false
       }));
@@ -1416,19 +1434,22 @@
         const quizStatus = getChapterQuizStatus(ch.id);
         const cumGate = getCumulativePreGateStatus(ch.id);
         const blocker = getBlockingQuizForChapter(ch.id);
+        const preBlocker = getPreStartBlockerForChapter(ch.id);
+        const isPreLocked = Boolean(preBlocker);
+        const isReadyToUnlockCumulative = Boolean(preBlocker && preBlocker.type === 'cumulative_gate');
+        const isSealedFutureChapter = Boolean(preBlocker && preBlocker.type !== 'cumulative_gate');
+        const isActiveUnlockedChapter = !ch.completed && !isPreLocked;
 
         const domainBadges = ch.domains.map(d =>
           `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border ${getDomainBadgeClasses(d)}">${d}</span>`
         ).join('');
 
-        const firstUnpassedIdx = DEFAULT_CURRICULUM.findIndex(item => {
-          const qs = getChapterQuizStatus(item.id);
-          return qs && qs.hasQuestions && !qs.passed;
-        });
-        const currentIdx = DEFAULT_CURRICULUM.findIndex(item => item.id === ch.id);
-
         let quizBadgeHtml = '';
-        if (quizStatus && quizStatus.hasQuestions) {
+        if (isSealedFutureChapter) {
+          quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-200/90 text-slate-700 border border-slate-300">&#128274; Locked &mdash; Complete ${preBlocker.chapterLabel} First</span>`;
+        } else if (isReadyToUnlockCumulative) {
+          quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">&#128274; Locked &mdash; Pass ${cumGate.priorRangeLabel} Cumulative (85%+) to Begin</span>`;
+        } else if (quizStatus && quizStatus.hasQuestions) {
           if (quizStatus.passed) {
             quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">&#10003; Quiz Passed (${quizStatus.bestScorePct}% &bull; ${quizStatus.attempts} tr${quizStatus.attempts === 1 ? 'y' : 'ies'})</span>`;
           } else if (quizStatus.attempts > 0) {
@@ -1436,20 +1457,14 @@
           } else {
             quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-nsca-50 text-nsca-800 border border-nsca-200">Quiz Gate: ${quizStatus.requiredPct}%+ Required</span>`;
           }
-        } else if (blocker && blocker.type === 'chapter_quiz' && !blocker.isSelf && firstUnpassedIdx !== -1 && currentIdx === firstUnpassedIdx + 1) {
-          quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50/80 text-amber-800 border border-amber-200">&#128274; Pass ${blocker.chapterLabel} Quiz (${blocker.requiredPct}%+) First</span>`;
         } else if (quizStatus) {
           const secCount = ch.subtopics.filter(s => s !== 'Conclusion' && s !== 'Exercise Finder').length;
-          quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">Quiz Lab Staged (${secCount} Sections)</span>`;
+          quizBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">&#128275; Unlocked &amp; Active (${secCount} Sections)</span>`;
         }
 
         let cumGateBadgeHtml = '';
-        if (cumGate) {
-          if (cumGate.recordedPass) {
-            cumGateBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">&#10003; ${cumGate.priorRangeLabel} Cumulative Passed (${cumGate.bestScorePct}%)</span>`;
-          } else if (cumGate.allPriorChaptersPassed && !cumGate.passed) {
-            cumGateBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">&#128274; Unlock ${ch.number}: ${cumGate.priorRangeLabel} Cumulative (85%+)</span>`;
-          }
+        if (cumGate && cumGate.recordedPass) {
+          cumGateBadgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">&#10003; ${cumGate.priorRangeLabel} Cumulative Passed (${cumGate.bestScorePct}%)</span>`;
         }
 
         const priorityBadge = ch.priority
@@ -1461,21 +1476,41 @@
 
         const subtopicsHtml = ch.subtopics.map((sub, idx) => {
           const isChecked = ch.subtopicsChecked[idx];
+          const subDate = Array.isArray(ch.subtopicsDates) ? ch.subtopicsDates[idx] : '';
           return `
-            <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer select-none border border-transparent hover:border-slate-200/70">
-              <input type="checkbox"
-                ${isChecked ? 'checked' : ''}
-                onchange="toggleSubtopic('${ch.id}', ${idx})"
-                class="mt-0.5 w-4 h-4 rounded border-slate-300 text-nsca-600 focus:ring-nsca-500 cursor-pointer" />
-              <span class="text-sm ${isChecked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">
-                ${sub}
-              </span>
+            <label class="flex items-start justify-between gap-3 p-2.5 rounded-xl ${isChecked ? 'bg-emerald-50/50 border-emerald-200/70' : 'hover:bg-slate-50 border-transparent hover:border-slate-200/70'} transition cursor-pointer select-none border">
+              <div class="flex items-start gap-3 min-w-0">
+                <input type="checkbox"
+                  ${isChecked ? 'checked' : ''}
+                  onchange="toggleSubtopic('${ch.id}', ${idx})"
+                  class="mt-0.5 w-4 h-4 rounded border-slate-300 text-nsca-600 focus:ring-nsca-500 cursor-pointer shrink-0" />
+                <span class="text-sm ${isChecked ? 'line-through text-slate-500' : 'text-slate-700 font-medium'}">
+                  ${sub}
+                </span>
+              </div>
+              ${isChecked && subDate ? `
+                <span class="shrink-0 text-[11px] font-semibold text-emerald-700 bg-emerald-100/80 border border-emerald-200 px-2 py-0.5 rounded-md whitespace-nowrap">
+                  completed on ${formatDisplayDate(subDate)}
+                </span>
+              ` : ''}
             </label>
           `;
         }).join('');
 
+        const articleCardClasses = ch.completed
+          ? 'border-emerald-200/90 bg-emerald-50/10'
+          : isSealedFutureChapter
+          ? 'border-slate-200 bg-slate-100/80 opacity-65'
+          : isReadyToUnlockCumulative
+          ? 'border-amber-300 bg-amber-50/20'
+          : isActiveUnlockedChapter
+          ? 'border-teal-400 bg-white ring-1 ring-teal-500/20'
+          : ch.priority
+          ? 'border-nsca-300 bg-white'
+          : 'border-slate-200/90 bg-white';
+
         return `
-          <article class="bg-white rounded-2xl shadow-xs border ${ch.completed ? 'border-emerald-200/90 bg-emerald-50/10' : ch.priority ? 'border-nsca-300' : 'border-slate-200/90'} transition-all overflow-hidden">
+          <article class="rounded-2xl shadow-xs border ${articleCardClasses} transition-all overflow-hidden">
             <div class="p-4 sm:p-5">
               <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
 
@@ -1495,7 +1530,7 @@
 
                   <div class="space-y-1.5 flex-1">
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-900 text-white">${ch.number}</span>
+                      <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${isSealedFutureChapter ? 'bg-slate-500 text-white' : 'bg-slate-900 text-white'}">${isPreLocked ? '&#128274; ' : ''}${ch.number}</span>
                       ${domainBadges}
                       ${priorityBadge}
                       <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold border ${variance.badgeClass}">
@@ -1505,7 +1540,7 @@
                       ${cumGateBadgeHtml}
                     </div>
 
-                    <h3 class="text-base sm:text-lg font-bold ${ch.completed ? 'text-slate-600' : 'text-slate-900'} leading-snug">
+                    <h3 class="text-base sm:text-lg font-bold ${ch.completed ? 'text-slate-600' : isSealedFutureChapter ? 'text-slate-500' : 'text-slate-900'} leading-snug">
                       ${ch.title}
                     </h3>
                     <p class="text-xs sm:text-sm text-slate-500 font-medium">
@@ -1514,50 +1549,57 @@
 
                     <!-- Chapter Faceplate Study Action Buttons -->
                     <div class="pt-2 flex flex-wrap items-center gap-2.5">
-                      ${cumGate && cumGate.allPriorChaptersPassed && !cumGate.passed ? `
+                      ${isSealedFutureChapter ? `
+                        <button
+                          type="button"
+                          onclick="openChapterQuiz('${ch.id}', 'quiz')"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold text-xs border border-slate-300 bg-slate-200/80 hover:bg-slate-200 text-slate-600 transition cursor-pointer">
+                          <span>&#128274; Sealed &mdash; Complete ${preBlocker.chapterLabel} &amp; 85% Cumulative Gate First</span>
+                        </button>
+                      ` : isReadyToUnlockCumulative ? `
                         <button
                           type="button"
                           onclick="openSpiralReview('gate', '${ch.id}')"
                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-xs transition cursor-pointer">
                           <span>&#128274; Unlock ${ch.number}: Take ${cumGate.priorRangeLabel} Cumulative Quiz (85%+) &rarr;</span>
                         </button>
-                      ` : ''}
+                      ` : `
+                        ${quizStatus ? (
+                          quizStatus.hasQuestions ? `
+                            <button
+                              type="button"
+                              onclick="openChapterQuiz('${ch.id}', 'quiz')"
+                              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer ${quizStatus.passed ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-nsca-600 hover:bg-nsca-500 text-white'}">
+                              <span>${(quizStatus.passed || quizStatus.attempts > 0) ? '&#8635; Re-take Quiz' : 'Take Quiz &rarr;'}</span>
+                            </button>
 
-                      ${quizStatus ? (
-                        quizStatus.hasQuestions ? `
+                            <button
+                              type="button"
+                              onclick="openChapterQuiz('${ch.id}', 'flashcards')"
+                              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-nsca-50 hover:bg-nsca-100 text-nsca-800 border border-nsca-200 transition cursor-pointer">
+                              <svg class="w-4 h-4 text-nsca-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                              <span>Study Flashcards from this Chapter</span>
+                            </button>
+                          ` : `
+                            <button
+                              type="button"
+                              onclick="openChapterQuiz('${ch.id}', 'quiz')"
+                              title="Open prepared ${ch.number} section lab"
+                              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold text-xs border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 transition cursor-pointer">
+                              <span>Open ${ch.number} Unlocked Lab Shell &rarr;</span>
+                            </button>
+                          `
+                        ) : ''}
+
+                        ${cumGate && cumGate.recordedPass ? `
                           <button
                             type="button"
-                            onclick="openChapterQuiz('${ch.id}', 'quiz')"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer ${quizStatus.passed ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-nsca-600 hover:bg-nsca-500 text-white'}">
-                            <span>${(quizStatus.passed || quizStatus.attempts > 0) ? '&#8635; Re-take Quiz' : 'Take Quiz &rarr;'}</span>
+                            onclick="openSpiralReview('gate', '${ch.id}')"
+                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer">
+                            <span>&#8635; Re-take ${cumGate.priorRangeLabel} Cumulative</span>
                           </button>
-
-                          <button
-                            type="button"
-                            onclick="openChapterQuiz('${ch.id}', 'flashcards')"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-nsca-50 hover:bg-nsca-100 text-nsca-800 border border-nsca-200 transition cursor-pointer">
-                            <svg class="w-4 h-4 text-nsca-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                            <span>Study Flashcards from this Chapter</span>
-                          </button>
-                        ` : `
-                          <button
-                            type="button"
-                            onclick="openChapterQuiz('${ch.id}', 'quiz')"
-                            title="Open prepared ${ch.number} section lab"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold text-xs border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition cursor-pointer">
-                            <span>Quiz &amp; Flashcards Lab (Staged) &rarr;</span>
-                          </button>
-                        `
-                      ) : ''}
-
-                      ${cumGate && cumGate.recordedPass ? `
-                        <button
-                          type="button"
-                          onclick="openSpiralReview('gate', '${ch.id}')"
-                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-semibold text-xs bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition cursor-pointer">
-                          <span>&#8635; Re-take ${cumGate.priorRangeLabel} Cumulative</span>
-                        </button>
-                      ` : ''}
+                        ` : ''}
+                      `}
                     </div>
                   </div>
                 </div>
@@ -1586,9 +1628,9 @@
 
                   <button
                     onclick="toggleExpand('${ch.id}')"
-                    class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer">
-                    <span>TOC (${subDone}/${subTotal})</span>
-                    <svg class="w-4 h-4 text-slate-500 transition-transform duration-200 ${ch.expanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border ${isPreLocked ? 'border-slate-300 bg-slate-200/70 text-slate-500' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'} text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    <span>${isPreLocked ? '&#128274; ' : ''}TOC (${subDone}/${subTotal})</span>
+                    ${!isPreLocked ? `<svg class="w-4 h-4 text-slate-500 transition-transform duration-200 ${ch.expanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>` : ''}
                   </button>
                 </div>
               </div>
@@ -1598,15 +1640,16 @@
                 <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 <input
                   type="text"
+                  ${isPreLocked ? 'disabled' : ''}
                   value="${escapeHtml(ch.notes)}"
-                  placeholder="Add study notes, quiz score, or pacing reflections..."
+                  placeholder="${isPreLocked ? `Locked — unlock ${ch.number} first to add study notes` : 'Add study notes, quiz score, or pacing reflections...'}"
                   onchange="updateChapterNotes('${ch.id}', this.value)"
-                  class="w-full text-xs sm:text-sm text-slate-600 placeholder-slate-400 bg-transparent border-b border-transparent hover:border-slate-200 focus:border-nsca-500 focus:outline-none py-1 transition" />
+                  class="w-full text-xs sm:text-sm ${isPreLocked ? 'text-slate-400 cursor-not-allowed' : 'text-slate-600 hover:border-slate-200 focus:border-nsca-500'} placeholder-slate-400 bg-transparent border-b border-transparent focus:outline-none py-1 transition" />
               </div>
             </div>
 
             <!-- Collapsible Table of Contents Sub-Topics -->
-            ${ch.expanded ? `
+            ${!isPreLocked && ch.expanded ? `
               <div class="border-t border-slate-100 bg-slate-50/60 px-4 sm:px-6 py-4">
                 <div class="flex items-center justify-between mb-3">
                   <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -1680,11 +1723,16 @@
       const qStatus = getChapterQuizStatus(id);
       ch.completed = !ch.completed;
       if (ch.completed) {
+        const completionDate = (qStatus && qStatus.passedAt) ? qStatus.passedAt : getTodayLocalIso();
         ch.manuallyUnchecked = false;
-        ch.subtopicsChecked = ch.subtopics.map(() => true);
         if (!ch.actualDate) {
-          ch.actualDate = (qStatus && qStatus.passedAt) ? qStatus.passedAt : getTodayLocalIso();
+          ch.actualDate = completionDate;
         }
+        ch.subtopicsChecked = ch.subtopics.map(() => true);
+        if (!Array.isArray(ch.subtopicsDates)) {
+          ch.subtopicsDates = ch.subtopics.map(() => '');
+        }
+        ch.subtopicsDates = ch.subtopics.map((_, idx) => ch.subtopicsDates[idx] || ch.actualDate);
       } else {
         ch.manuallyUnchecked = true;
         ch.actualDate = '';
@@ -1704,8 +1752,13 @@
           return;
         }
       }
-      // TOC checkboxes track section reading only — never auto-check the Primary Chapter Checkmark
-      ch.subtopicsChecked[idx] = !ch.subtopicsChecked[idx];
+      // TOC checkboxes track section reading + date stamp — never auto-check the Primary Chapter Checkmark
+      const nextChecked = !ch.subtopicsChecked[idx];
+      ch.subtopicsChecked[idx] = nextChecked;
+      if (!Array.isArray(ch.subtopicsDates)) {
+        ch.subtopicsDates = ch.subtopics.map(() => '');
+      }
+      ch.subtopicsDates[idx] = nextChecked ? getTodayLocalIso() : '';
       saveState();
       refreshAll();
     }
@@ -1720,8 +1773,13 @@
           return;
         }
       }
-      // Check/Uncheck All inside TOC updates section reading progress only
+      // Check/Uncheck All inside TOC updates section reading progress + completion dates
+      const todayIso = getTodayLocalIso();
+      if (!Array.isArray(ch.subtopicsDates)) {
+        ch.subtopicsDates = ch.subtopics.map(() => '');
+      }
       ch.subtopicsChecked = ch.subtopics.map(() => value);
+      ch.subtopicsDates = ch.subtopics.map((_, idx) => value ? (ch.subtopicsDates[idx] || todayIso) : '');
       saveState();
       refreshAll();
     }
@@ -1744,6 +1802,10 @@
         ch.completed = true;
         ch.manuallyUnchecked = false;
         ch.subtopicsChecked = ch.subtopics.map(() => true);
+        if (!Array.isArray(ch.subtopicsDates)) {
+          ch.subtopicsDates = ch.subtopics.map(() => '');
+        }
+        ch.subtopicsDates = ch.subtopics.map((_, idx) => ch.subtopicsDates[idx] || newDate);
       } else if (!newDate && ch.completed) {
         ch.completed = false;
         ch.manuallyUnchecked = true;
@@ -1766,6 +1828,11 @@
     function toggleExpand(id) {
       const ch = state.chapters.find(c => c.id === id);
       if (!ch) return;
+      const preBlocker = getPreStartBlockerForChapter(id);
+      if (preBlocker) {
+        showQuizGateModal(preBlocker, ch.number);
+        return;
+      }
       ch.expanded = !ch.expanded;
       saveState();
       renderChapters();
@@ -1843,7 +1910,9 @@
 
     document.getElementById('btnToggleAll').addEventListener('click', () => {
       allExpanded = !allExpanded;
-      state.chapters.forEach(ch => ch.expanded = allExpanded);
+      state.chapters.forEach(ch => {
+        ch.expanded = allExpanded && !getPreStartBlockerForChapter(ch.id);
+      });
       document.getElementById('btnToggleAll').textContent = allExpanded ? 'Collapse All TOC' : 'Expand All TOC';
       saveState();
       renderChapters();

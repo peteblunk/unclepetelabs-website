@@ -1,9 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type {
-  ChapterLabBlueprint,
-  ChapterVocabItem,
+import {
+  NSCA_CURRICULUM_LABS,
+  type ChapterLabBlueprint,
+  type ChapterVocabItem,
 } from '@/lib/study-vault/curriculum-blueprint';
 
 /**
@@ -28,7 +29,14 @@ export interface ChapterGateState {
 }
 
 const QUIZ_GATES_KEY = 'nsca_cpt_quiz_gates_v1';
+const CUMULATIVE_GATES_KEY = 'nsca_cpt_cumulative_gates_v1';
+const CUMULATIVE_GATE_MODE_KEY = 'nsca_cpt_cumulative_gate_mode_v1';
 const SCHEDULE_TRACKER_KEY = 'nsca_cpt_tracker_v2';
+
+export type ChapterLabLockState =
+  | null
+  | { type: 'sealed_future'; blockingLabel: string }
+  | { type: 'needs_cumulative_gate'; priorRangeLabel: string };
 
 function getTodayLocalIso(): string {
   const now = new Date();
@@ -59,6 +67,7 @@ export function useChapterMasteryLab(
   const [quizPool, setQuizPool] = useState<PoolFilterOption>('all');
 
   const [masteredIds, setMasteredIds] = useState<string[]>([]);
+  const [chapterLockState, setChapterLockState] = useState<ChapterLabLockState>(null);
   const [gate, setGate] = useState<ChapterGateState>({
     passed: false,
     bestScorePct: 0,
@@ -98,23 +107,52 @@ export function useChapterMasteryLab(
 
     try {
       const rawGates = window.localStorage.getItem(QUIZ_GATES_KEY);
-      if (rawGates) {
-        const parsedGates = JSON.parse(rawGates) as Record<string, Partial<ChapterGateState>>;
-        const existing = parsedGates?.[blueprint.chapterId];
-        if (existing) {
-          setGate({
-            passed: Boolean(existing.passed),
-            bestScorePct: existing.bestScorePct ?? 0,
-            lastScorePct: existing.lastScorePct ?? null,
-            attempts: existing.attempts ?? 0,
-            passedAt: existing.passedAt ?? '',
+      const parsedGates: Record<string, Partial<ChapterGateState>> = rawGates
+        ? JSON.parse(rawGates)
+        : {};
+      const existing = parsedGates?.[blueprint.chapterId];
+      if (existing) {
+        setGate({
+          passed: Boolean(existing.passed),
+          bestScorePct: existing.bestScorePct ?? 0,
+          lastScorePct: existing.lastScorePct ?? null,
+          attempts: existing.attempts ?? 0,
+          passedAt: existing.passedAt ?? '',
+        });
+      }
+
+      const gateMode = window.localStorage.getItem(CUMULATIVE_GATE_MODE_KEY);
+      const isStrict = gateMode !== 'advisory';
+      const rawCum = window.localStorage.getItem(CUMULATIVE_GATES_KEY);
+      const parsedCum: Record<string, { passed?: boolean }> = rawCum ? JSON.parse(rawCum) : {};
+
+      if (!isStrict || existing?.passed || blueprint.order <= 1) {
+        setChapterLockState(null);
+      } else {
+        const priors = NSCA_CURRICULUM_LABS.filter((u) => u.order < blueprint.order);
+        const firstUnpassedPrior = priors.find((u) => !parsedGates?.[u.chapterId]?.passed);
+        if (firstUnpassedPrior) {
+          setChapterLockState({
+            type: 'sealed_future',
+            blockingLabel: firstUnpassedPrior.numberLabel,
           });
+        } else if (!parsedCum?.[blueprint.chapterId]?.passed) {
+          const priorRangeLabel =
+            priors.length === 1
+              ? priors[0].numberLabel
+              : `${priors[0].numberLabel}–${priors[priors.length - 1].numberLabel}`;
+          setChapterLockState({
+            type: 'needs_cumulative_gate',
+            priorRangeLabel,
+          });
+        } else {
+          setChapterLockState(null);
         }
       }
     } catch {
       // Ignore malformed storage
     }
-  }, [blueprint.chapterId, masteryStorageKey]);
+  }, [blueprint.chapterId, blueprint.order, masteryStorageKey]);
 
   const masteredSet = useMemo(() => new Set(masteredIds), [masteredIds]);
 
@@ -359,6 +397,7 @@ export function useChapterMasteryLab(
     masteredCount: masteredIds.length,
     toggleMastered,
     gate,
+    chapterLockState,
     sectionCounts,
     availableQuizPool,
     quizStage,
