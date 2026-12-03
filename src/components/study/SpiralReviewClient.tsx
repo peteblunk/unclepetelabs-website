@@ -409,9 +409,21 @@ export default function SpiralReviewClient({
                         const rec = spiral.cumulativeGates[unit.chapterId];
                         const selfDone = Boolean(spiral.chapterGates[unit.chapterId]?.passed);
                         const isUnlocked = Boolean(rec?.passed) || selfDone;
+                        const readiness = spiral.getUnitUnlockReadiness(unit);
+                        const isSealedFuture =
+                          spiral.gateEnforcementMode === 'strict' && !readiness.ready && !isUnlocked;
+
                         return (
-                          <option key={unit.chapterId} value={unit.chapterId}>
-                            {isUnlocked ? '✓ ' : '🔒 '}
+                          <option
+                            key={unit.chapterId}
+                            value={unit.chapterId}
+                            disabled={isSealedFuture}
+                          >
+                            {isUnlocked
+                              ? '✓ '
+                              : isSealedFuture
+                                ? `🔒 [Complete ${readiness.blockingLabel} First] `
+                                : '🔓 [Ready to Unlock] '}
                             {unit.numberLabel}: {unit.title}
                           </option>
                         );
@@ -486,14 +498,23 @@ export default function SpiralReviewClient({
 
                 <button
                   type="button"
-                  disabled={spiral.gatePriorDecks.length === 0}
+                  disabled={
+                    spiral.gatePriorDecks.length === 0 ||
+                    (spiral.gateEnforcementMode === 'strict' &&
+                      spiral.gateUnpassedPriorUnits.length > 0 &&
+                      !spiral.currentTargetGateRecord.passed)
+                  }
                   onClick={spiral.startSpiralQuiz}
                   className="w-full py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2"
                 >
                   <ShieldCheck className="h-4 w-4" />
-                  {spiral.currentTargetGateRecord.passed
-                    ? `↻ Re-take ${spiral.selectedTargetUnit?.numberLabel} Cumulative Quiz (${spiral.gateLength} Qs)`
-                    : `Take ${spiral.selectedTargetUnit?.numberLabel} Cumulative Unlock Quiz (${spiral.gateLength} Qs • 85%+ Required) →`}
+                  {spiral.gateEnforcementMode === 'strict' &&
+                  spiral.gateUnpassedPriorUnits.length > 0 &&
+                  !spiral.currentTargetGateRecord.passed
+                    ? `🔒 Complete ${spiral.gateUnpassedPriorUnits[0].numberLabel} Quiz Before Unlocking ${spiral.selectedTargetUnit?.numberLabel}`
+                    : spiral.currentTargetGateRecord.passed
+                      ? `↻ Re-take ${spiral.selectedTargetUnit?.numberLabel} Cumulative Quiz (${spiral.gateLength} Qs)`
+                      : `Take ${spiral.selectedTargetUnit?.numberLabel} Cumulative Unlock Quiz (${spiral.gateLength} Qs • 85%+ Required) →`}
                 </button>
               </section>
             )}

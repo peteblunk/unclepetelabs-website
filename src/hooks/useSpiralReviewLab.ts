@@ -320,17 +320,39 @@ export function useSpiralReviewLab(
     setMasteredByChapter(nextMastery);
     setExtraReviewByChapter(nextReview);
 
-    // Choose default target chapter if none explicitly passed in URL
-    if (!initialTargetChapterId && gateEligibleUnits.length > 0) {
-      const recommended =
-        gateEligibleUnits.find((u) => {
-          const alreadyCompletedSelf = Boolean(parsedChGates[u.chapterId]?.passed);
-          const alreadyUnlocked = Boolean(parsedCumGates[u.chapterId]?.passed);
-          return !alreadyCompletedSelf && !alreadyUnlocked;
-        }) || gateEligibleUnits[0];
-      setTargetChapterId(recommended.chapterId);
+    // Choose default target chapter if none explicitly passed in URL (or if requested target is still sealed behind an unfinished prior chapter)
+    if (gateEligibleUnits.length > 0) {
+      const isUnitReady = (u: CurriculumUnitOutline) => {
+        const priors = units.filter((p) => p.order < u.order);
+        return priors.every((p) => Boolean(parsedChGates[p.chapterId]?.passed));
+      };
+      const readyUnits = gateEligibleUnits.filter(isUnitReady);
+
+      if (initialTargetChapterId) {
+        const requestedUnit = gateEligibleUnits.find(
+          (u) => u.chapterId === initialTargetChapterId
+        );
+        if (requestedUnit && isUnitReady(requestedUnit)) {
+          setTargetChapterId(requestedUnit.chapterId);
+        } else if (readyUnits.length > 0) {
+          const fallback =
+            readyUnits.find(
+              (u) =>
+                !parsedChGates[u.chapterId]?.passed && !parsedCumGates[u.chapterId]?.passed
+            ) || readyUnits[readyUnits.length - 1];
+          setTargetChapterId(fallback.chapterId);
+        }
+      } else if (readyUnits.length > 0) {
+        const recommended =
+          readyUnits.find((u) => {
+            const alreadyCompletedSelf = Boolean(parsedChGates[u.chapterId]?.passed);
+            const alreadyUnlocked = Boolean(parsedCumGates[u.chapterId]?.passed);
+            return !alreadyCompletedSelf && !alreadyUnlocked;
+          }) || readyUnits[readyUnits.length - 1];
+        setTargetChapterId(recommended.chapterId);
+      }
     }
-  }, [decks, gateEligibleUnits, initialTargetChapterId]);
+  }, [decks, units, gateEligibleUnits, initialTargetChapterId]);
 
   useEffect(() => {
     loadStorageState();
@@ -418,6 +440,19 @@ export function useSpiralReviewLab(
       (u) => u.order < selectedTargetUnit.order && !chapterGates[u.chapterId]?.passed
     );
   }, [units, selectedTargetUnit, chapterGates]);
+
+  const getUnitUnlockReadiness = useCallback(
+    (unit: CurriculumUnitOutline): { ready: boolean; blockingLabel: string | null } => {
+      const firstUnpassedPrior = units.find(
+        (p) => p.order < unit.order && !chapterGates[p.chapterId]?.passed
+      );
+      if (firstUnpassedPrior) {
+        return { ready: false, blockingLabel: firstUnpassedPrior.numberLabel };
+      }
+      return { ready: true, blockingLabel: null };
+    },
+    [units, chapterGates]
+  );
 
   const currentTargetGateRecord = useMemo((): CumulativeGateRecord => {
     if (!selectedTargetUnit) {
@@ -820,6 +855,7 @@ export function useSpiralReviewLab(
     selectedTargetUnit,
     gatePriorDecks,
     gateUnpassedPriorUnits,
+    getUnitUnlockReadiness,
     currentTargetGateRecord,
     completedDecks,
     warmupActiveDecks,

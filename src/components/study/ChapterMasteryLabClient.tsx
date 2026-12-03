@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   Layers,
+  Lock,
   Sparkles,
   Target,
 } from 'lucide-react';
@@ -103,6 +104,55 @@ export default function ChapterMasteryLabClient({
       </header>
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        {lab.chapterLockState ? (
+          <section className="rounded-3xl bg-slate-900 border border-amber-500/40 p-8 sm:p-10 text-center space-y-5 shadow-xl">
+            <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mx-auto text-amber-400">
+              <Lock className="h-7 w-7" />
+            </div>
+
+            <div className="space-y-2 max-w-xl mx-auto">
+              <span className="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                Strict Cumulative Gate Active
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+                {blueprint.numberLabel} Is Currently Locked
+              </h2>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                {lab.chapterLockState.type === 'sealed_future' ? (
+                  <>
+                    Complete <strong>{lab.chapterLockState.blockingLabel}</strong> (85%+ Chapter
+                    Quiz) and pass {blueprint.numberLabel}&apos;s{' '}
+                    <strong>85%+ Cumulative Spiral Gate</strong> before opening{' '}
+                    {blueprint.numberLabel}.
+                  </>
+                ) : (
+                  <>
+                    Pass the <strong>{lab.chapterLockState.priorRangeLabel} Cumulative Quiz</strong>{' '}
+                    with <strong>85%+</strong> to unlock {blueprint.numberLabel}.
+                  </>
+                )}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              {lab.chapterLockState.type === 'needs_cumulative_gate' && (
+                <Link
+                  href={`/study/spiral?mode=gate&target=${encodeURIComponent(blueprint.chapterId)}`}
+                  className="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition-colors"
+                >
+                  Take {lab.chapterLockState.priorRangeLabel} Cumulative Unlock Quiz &rarr;
+                </Link>
+              )}
+              <Link
+                href={SCHEDULE_VIEWER_HREF}
+                className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm transition-colors"
+              >
+                &larr; Return to Study Schedule
+              </Link>
+            </div>
+          </section>
+        ) : (
+          <>
         {/* Chapter Mastery & 85% Pass Gate Strip */}
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -670,22 +720,31 @@ export default function ChapterMasteryLabClient({
           </Link>
 
           {nextChapter ? (
-            <Link
-              href={nextChapter.viewerHref}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 transition-colors"
-            >
-              <span>
-                {nextChapter.numberLabel}{' '}
-                <span className="hidden sm:inline text-slate-400 font-normal">
-                  ({nextChapter.hasQuestions ? 'Live Quiz' : 'Staged'})
+            lab.gate.passed ? (
+              <Link
+                href={nextChapter.viewerHref}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 transition-colors"
+              >
+                <span>
+                  {nextChapter.numberLabel}{' '}
+                  <span className="hidden sm:inline text-slate-400 font-normal">
+                    ({nextChapter.hasQuestions ? 'Live Quiz' : 'Staged'})
+                  </span>
                 </span>
+                <ArrowRight className="h-4 w-4 text-teal-400" />
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-500 cursor-not-allowed">
+                <Lock className="h-3.5 w-3.5" />
+                <span>{nextChapter.numberLabel} Locked</span>
               </span>
-              <ArrowRight className="h-4 w-4 text-teal-400" />
-            </Link>
+            )
           ) : (
             <span />
           )}
         </footer>
+          </>
+        )}
       </main>
     </div>
   );

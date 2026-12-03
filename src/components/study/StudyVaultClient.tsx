@@ -46,8 +46,14 @@ export default function StudyVaultClient({
 }: StudyVaultClientProps) {
   const router = useRouter();
   const [locking, setLocking] = useState(false);
-  const { gates, cumulativeGates, gateEnforcementMode, warmupStats, isWarmupDoneToday } =
-    useStudyQuizGates();
+  const {
+    gates,
+    cumulativeGates,
+    gateEnforcementMode,
+    warmupStats,
+    isWarmupDoneToday,
+    getChapterAccessState,
+  } = useStudyQuizGates();
 
   const gate = useCyberPinGate({
     active: !authenticated,
@@ -297,9 +303,8 @@ export default function StudyVaultClient({
                           >
                             <Target className="h-3 w-3 mr-1" />
                             {quizGate && quizGate.attempts > 0
-                              ? `BEST ${quizGate.bestScorePct}% • NEED 85%+ (${quizGate.attempts} ${
-                                  quizGate.attempts === 1 ? 'TRY' : 'TRIES'
-                                })`
+                              ? `BEST ${quizGate.bestScorePct}% • NEED 85%+ (${quizGate.attempts} ${quizGate.attempts === 1 ? 'TRY' : 'TRIES'
+                              })`
                               : '85% TO PASS • UNLIMITED RETRIES'}
                           </Badge>
                         )
@@ -406,49 +411,138 @@ export default function StudyVaultClient({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {stagedLabs.map((lab) => (
-              <Link
-                key={lab.chapterId}
-                href={lab.viewerHref}
-                className="group rounded-md border border-[#00ffff]/20 bg-black/75 hover:border-[#00ffff]/70 hover:bg-[#06101d] p-4 transition-all flex flex-col justify-between gap-3"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 font-mono">
-                    <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold tracking-widest bg-[#00ffff]/10 text-[#00ffff] border border-[#00ffff]/30">
-                      {lab.badge}
-                    </span>
-                    <span className="text-[10px] text-slate-400 tracking-wider uppercase">
-                      {lab.sections.length} {lab.sections.length === 1 ? 'Section' : 'Sections'} Ready
-                    </span>
+            {stagedLabs.map((lab) => {
+              const access = getChapterAccessState(lab.chapterId, chapterLabs);
+              const isSealed = access.state === 'sealed_future';
+              const needsCumGate = access.state === 'needs_cumulative_gate';
+
+              if (isSealed) {
+                return (
+                  <div
+                    key={lab.chapterId}
+                    className="rounded-md border border-slate-800 bg-black/50 opacity-55 p-4 flex flex-col justify-between gap-3 select-none"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2 font-mono">
+                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold tracking-widest bg-slate-900 text-slate-400 border border-slate-700 inline-flex items-center gap-1">
+                          <Lock className="h-2.5 w-2.5" />
+                          {lab.badge}
+                        </span>
+                        <span className="text-[10px] text-slate-500 tracking-wider uppercase">
+                          LOCKED
+                        </span>
+                      </div>
+
+                      <h3 className="font-headline text-sm font-bold text-slate-400 leading-snug line-clamp-2">
+                        {lab.title}
+                      </h3>
+
+                      <div className="flex flex-wrap gap-1.5 pt-0.5">
+                        {lab.domains.map((dom) => (
+                          <span
+                            key={dom}
+                            className="font-mono text-[10px] px-1.5 py-0.5 rounded-sm bg-white/5 text-slate-500 border border-white/10"
+                          >
+                            {dom}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-2 border-t border-white/10 flex items-center justify-between font-mono text-[10px] text-slate-500 uppercase tracking-wider">
+                      <span>COMPLETE {access.blockingLabel} FIRST</span>
+                      <Lock className="h-3.5 w-3.5" />
+                    </div>
+                  </div>
+                );
+              }
+
+              if (needsCumGate) {
+                return (
+                  <Link
+                    key={lab.chapterId}
+                    href={`/study/spiral?mode=gate&target=${encodeURIComponent(lab.chapterId)}`}
+                    className="group rounded-md border border-[#ffaa00]/55 bg-black/80 hover:border-[#ffaa00] p-4 transition-all flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2 font-mono">
+                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold tracking-widest bg-[#ffaa00]/15 text-[#ffaa00] border border-[#ffaa00]/40 inline-flex items-center gap-1">
+                          <Lock className="h-2.5 w-2.5" />
+                          {lab.badge}
+                        </span>
+                        <span className="text-[10px] text-[#ffaa00] tracking-wider uppercase font-bold">
+                          85% GATE READY
+                        </span>
+                      </div>
+
+                      <h3 className="font-headline text-sm font-bold text-white group-hover:text-[#ffaa00] transition-colors leading-snug line-clamp-2">
+                        {lab.title}
+                      </h3>
+
+                      <div className="flex flex-wrap gap-1.5 pt-0.5">
+                        {lab.domains.map((dom) => (
+                          <span
+                            key={dom}
+                            className="font-mono text-[10px] px-1.5 py-0.5 rounded-sm bg-white/5 text-slate-300 border border-white/10"
+                          >
+                            {dom}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-2 border-t border-white/10 flex items-center justify-between font-mono text-[11px] text-[#ffaa00] font-bold">
+                      <span>UNLOCK ({access.priorRangeLabel} QUIZ)</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                  </Link>
+                );
+              }
+
+              return (
+                <Link
+                  key={lab.chapterId}
+                  href={lab.viewerHref}
+                  className="group rounded-md border border-[#33ff33]/55 bg-[#041010] hover:border-[#33ff33] p-4 transition-all flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 font-mono">
+                      <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold tracking-widest bg-[#33ff33]/15 text-[#33ff33] border border-[#33ff33]/40">
+                        {lab.badge}
+                      </span>
+                      <span className="text-[10px] text-[#33ff33] tracking-wider uppercase font-bold">
+                        ✓ UNLOCKED ({lab.sections.length} SECTIONS)
+                      </span>
+                    </div>
+
+                    <h3 className="font-headline text-sm font-bold text-white group-hover:text-[#33ff33] transition-colors leading-snug line-clamp-2">
+                      {lab.title}
+                    </h3>
+
+                    <div className="flex flex-wrap gap-1.5 pt-0.5">
+                      {lab.domains.map((dom) => (
+                        <span
+                          key={dom}
+                          className="font-mono text-[10px] px-1.5 py-0.5 rounded-sm bg-white/5 text-slate-300 border border-white/10"
+                        >
+                          {dom}
+                        </span>
+                      ))}
+                      {lab.priority && (
+                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-sm bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                          High Priority
+                        </span>
+                      )}
+                    </div>
                   </div>
 
-                  <h3 className="font-headline text-sm font-bold text-white group-hover:text-[#33ff33] transition-colors leading-snug line-clamp-2">
-                    {lab.title}
-                  </h3>
-
-                  <div className="flex flex-wrap gap-1.5 pt-0.5">
-                    {lab.domains.map((dom) => (
-                      <span
-                        key={dom}
-                        className="font-mono text-[10px] px-1.5 py-0.5 rounded-sm bg-white/5 text-slate-300 border border-white/10"
-                      >
-                        {dom}
-                      </span>
-                    ))}
-                    {lab.priority && (
-                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-sm bg-rose-500/15 text-rose-300 border border-rose-500/30">
-                        High Priority
-                      </span>
-                    )}
+                  <div className="pt-2 border-t border-white/10 flex items-center justify-between font-mono text-[11px] text-[#33ff33] font-bold">
+                    <span>OPEN UNLOCKED CHAPTER</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </div>
-                </div>
-
-                <div className="pt-2 border-t border-white/10 flex items-center justify-between font-mono text-[11px] text-[#00ffff]/80 group-hover:text-[#33ff33]">
-                  <span>VIEW PREPARED SECTIONS</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}

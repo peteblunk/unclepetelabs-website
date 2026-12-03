@@ -100,11 +100,52 @@ export function useStudyQuizGates() {
 
   const isWarmupDoneToday = warmupStats.lastCompletedDate === getTodayLocalIso();
 
+  const getChapterAccessState = useCallback(
+    (
+      chapterId: string,
+      orderedUnits: Array<{ chapterId: string; numberLabel: string }>
+    ):
+      | { state: 'completed' }
+      | { state: 'unlocked' }
+      | { state: 'needs_cumulative_gate'; priorRangeLabel: string }
+      | { state: 'sealed_future'; blockingLabel: string } => {
+      if (gates[chapterId]?.passed) {
+        return { state: 'completed' };
+      }
+      if (gateEnforcementMode !== 'strict') {
+        return { state: 'unlocked' };
+      }
+      const idx = orderedUnits.findIndex((u) => u.chapterId === chapterId);
+      if (idx <= 0) {
+        return { state: 'unlocked' };
+      }
+
+      for (let i = 0; i < idx; i++) {
+        const prior = orderedUnits[i];
+        if (!gates[prior.chapterId]?.passed) {
+          return { state: 'sealed_future', blockingLabel: prior.numberLabel };
+        }
+      }
+
+      if (!cumulativeGates[chapterId]?.passed) {
+        const priorRangeLabel =
+          idx === 1
+            ? orderedUnits[0].numberLabel
+            : `${orderedUnits[0].numberLabel}–${orderedUnits[idx - 1].numberLabel}`;
+        return { state: 'needs_cumulative_gate', priorRangeLabel };
+      }
+
+      return { state: 'unlocked' };
+    },
+    [gates, cumulativeGates, gateEnforcementMode]
+  );
+
   return {
     gates,
     cumulativeGates,
     gateEnforcementMode,
     warmupStats,
     isWarmupDoneToday,
+    getChapterAccessState,
   };
 }
