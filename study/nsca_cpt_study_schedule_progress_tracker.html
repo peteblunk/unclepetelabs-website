@@ -986,45 +986,60 @@
       modal.classList.add('flex');
     }
 
+    function reconcileChaptersWithQuizGates(scheduleObj) {
+      const todayIso = getTodayLocalIso();
+      if (!scheduleObj.referenceDate || scheduleObj.referenceDate < todayIso) {
+        scheduleObj.referenceDate = todayIso;
+      }
+      scheduleObj.chapters.forEach(ch => {
+        const qStatus = getChapterQuizStatus(ch.id);
+        if (qStatus && qStatus.passed) {
+          if (!ch.manuallyUnchecked) {
+            ch.completed = true;
+            if (Array.isArray(ch.subtopics)) {
+              ch.subtopicsChecked = ch.subtopics.map(() => true);
+            }
+            if (!ch.actualDate) {
+              ch.actualDate = qStatus.passedAt || todayIso;
+            }
+          }
+        } else {
+          ch.completed = false;
+          ch.actualDate = '';
+        }
+        if (!ch.completed && ch.actualDate) {
+          ch.actualDate = '';
+        }
+      });
+      return scheduleObj;
+    }
+
     function buildInitialState() {
       const chapters = DEFAULT_CURRICULUM.map(ch => ({
         ...ch,
         subtopicsChecked: ch.subtopics.map(() => ch.completed),
+        manuallyUnchecked: false,
         expanded: false
       }));
-      return {
+      return reconcileChaptersWithQuizGates({
         referenceDate: getTodayLocalIso(),
         chapters,
         milestones: JSON.parse(JSON.stringify(DEFAULT_MILESTONES))
-      };
+      });
     }
 
     let state = loadState();
+    saveState();
     let activeExportTab = 'markdown';
     let allExpanded = false;
 
     function loadState() {
-      const todayIso = getTodayLocalIso();
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && Array.isArray(parsed.chapters) && parsed.chapters.length === DEFAULT_CURRICULUM.length) {
-            if (!parsed.referenceDate || parsed.referenceDate < todayIso) {
-              parsed.referenceDate = todayIso;
-            }
-            parsed.chapters.forEach(ch => {
-              const qStatus = getChapterQuizStatus(ch.id);
-              // Enforce strict 85% gate: primary checkmark cannot be checked unless quiz is passed
-              if (qStatus && !qStatus.passed && ch.completed) {
-                ch.completed = false;
-                ch.actualDate = '';
-              }
-              if (!ch.completed && ch.actualDate) {
-                ch.actualDate = '';
-              }
-            });
-            return parsed;
+            return reconcileChaptersWithQuizGates(parsed);
           }
         }
       } catch (e) {
@@ -1351,18 +1366,19 @@
                     <div class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">${formatDisplayDate(ch.targetDate)}</div>
                   </div>
 
-                  <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-1.5 text-left">
-                    <div class="flex items-center justify-between gap-2">
-                      <label for="actual-${ch.id}" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Actual Date</label>
-                      ${ch.actualDate ? `<button type="button" onclick="clearActualDate('${ch.id}')" title="Clear Actual Date" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 leading-none cursor-pointer">✕</button>` : ''}
+                  ${ch.completed ? `
+                    <div class="bg-emerald-50/70 border border-emerald-200/90 rounded-xl px-3 py-1.5 text-left">
+                      <div class="flex items-center justify-between gap-2">
+                        <label for="actual-${ch.id}" class="block text-[11px] font-bold uppercase tracking-wider text-emerald-700">Completed Date</label>
+                      </div>
+                      <input
+                        id="actual-${ch.id}"
+                        type="date"
+                        value="${ch.actualDate}"
+                        onchange="updateActualDate('${ch.id}', this.value)"
+                        class="text-xs sm:text-sm font-bold text-emerald-900 bg-transparent focus:outline-none focus:text-nsca-700 cursor-pointer" />
                     </div>
-                    <input
-                      id="actual-${ch.id}"
-                      type="date"
-                      value="${ch.actualDate}"
-                      onchange="updateActualDate('${ch.id}', this.value)"
-                      class="text-xs sm:text-sm font-semibold ${ch.actualDate ? 'text-slate-800' : 'text-slate-400'} bg-transparent focus:outline-none focus:text-nsca-700 cursor-pointer" />
-                  </div>
+                  ` : ''}
 
                   <button
                     onclick="toggleExpand('${ch.id}')"
@@ -1457,13 +1473,16 @@
         }
       }
 
+      const qStatus = getChapterQuizStatus(id);
       ch.completed = !ch.completed;
       if (ch.completed) {
+        ch.manuallyUnchecked = false;
         ch.subtopicsChecked = ch.subtopics.map(() => true);
         if (!ch.actualDate) {
-          ch.actualDate = getTodayLocalIso();
+          ch.actualDate = (qStatus && qStatus.passedAt) ? qStatus.passedAt : getTodayLocalIso();
         }
       } else {
+        ch.manuallyUnchecked = true;
         ch.actualDate = '';
       }
       saveState();
@@ -1504,9 +1523,11 @@
       ch.actualDate = newDate || '';
       if (newDate && !ch.completed) {
         ch.completed = true;
+        ch.manuallyUnchecked = false;
         ch.subtopicsChecked = ch.subtopics.map(() => true);
       } else if (!newDate && ch.completed) {
         ch.completed = false;
+        ch.manuallyUnchecked = true;
       }
       saveState();
       refreshAll();
@@ -1560,7 +1581,7 @@
       let md = `# NSCA-CPT Study Schedule & Progress Tracker\n`;
       md += `**Textbook:** *NSCA's Essentials of Personal Training* (3rd Edition)\n`;
       md += `**Study Window:** Nov 25, 2026 – Mar 31, 2027 | **Target Exam:** Mid-April 2027\n\n`;
-      md += `| Status | Chapter & Title | Authors | Domain | Target Date | Actual Date | Variance / Notes |\n`;
+      md += `| Status | Chapter & Title | Authors | Domain | Target Date | Completed Date | Variance / Notes |\n`;
       md += `| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n`;
 
       state.chapters.forEach(ch => {

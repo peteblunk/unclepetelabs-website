@@ -30,6 +30,14 @@ export interface ChapterGateState {
 const QUIZ_GATES_KEY = 'nsca_cpt_quiz_gates_v1';
 const SCHEDULE_TRACKER_KEY = 'nsca_cpt_tracker_v2';
 
+function getTodayLocalIso(): string {
+  const now = new Date();
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
 function shuffleItems<T>(arr: T[]): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -168,7 +176,7 @@ export function useChapterMasteryLab(blueprint: ChapterLabBlueprint) {
           targetCh.subtopicsChecked = targetCh.subtopics.map(() => true);
         }
         if (!targetCh.actualDate) {
-          targetCh.actualDate = schedule.referenceDate || new Date().toISOString().slice(0, 10);
+          targetCh.actualDate = getTodayLocalIso();
         }
         const stamp = `Passed ${blueprint.numberLabel} Quiz (${scorePct}% on attempt #${attempts})`;
         if (!targetCh.notes) {
@@ -191,7 +199,7 @@ export function useChapterMasteryLab(blueprint: ChapterLabBlueprint) {
         const bestScorePct = Math.max(prev.bestScorePct, scorePct);
         const passed = prev.passed || scorePct >= blueprint.passThresholdPct;
         const passedAt =
-          passed && !prev.passedAt ? new Date().toISOString().slice(0, 10) : prev.passedAt;
+          passed && !prev.passedAt ? getTodayLocalIso() : prev.passedAt;
 
         const updated: ChapterGateState = {
           passed,

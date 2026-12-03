@@ -293,7 +293,7 @@
 
         <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
           <button id="continue-schedule-btn" onclick="goToStudySchedule()" class="hidden flex-1 py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
-            &#10003; Passed! Go Check Off Ch. 2 on Schedule &rarr;
+            &#10003; Passed! View Completed Schedule &amp; Move On &rarr;
           </button>
           <button id="retry-missed-btn" onclick="retryMissedTerms()" class="hidden flex-1 py-3 px-5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition-all cursor-pointer">
             Drill Missed Terms Only (<span id="missed-count-btn">0</span>)
@@ -1349,7 +1349,7 @@
         if (!gate.passedAt) {
           gate.passedAt = getTodayLocalIso();
         }
-        syncQuizPassNoteToSchedule(scorePct, gate.attempts);
+        syncQuizPassNoteToSchedule(scorePct, gate.attempts, gate.passedAt);
       }
 
       try {
@@ -1364,7 +1364,7 @@
       return gate;
     }
 
-    function syncQuizPassNoteToSchedule(scorePct, attempts) {
+    function syncQuizPassNoteToSchedule(scorePct, attempts, passedAtIso) {
       try {
         const saved = localStorage.getItem(SCHEDULE_TRACKER_KEY);
         if (!saved) return;
@@ -1372,6 +1372,15 @@
         if (!scheduleState || !Array.isArray(scheduleState.chapters)) return;
         const ch = scheduleState.chapters.find(c => c.id === CHAPTER_ID);
         if (!ch) return;
+
+        ch.completed = true;
+        ch.manuallyUnchecked = false;
+        if (Array.isArray(ch.subtopics)) {
+          ch.subtopicsChecked = ch.subtopics.map(() => true);
+        }
+        if (!ch.actualDate) {
+          ch.actualDate = passedAtIso || getTodayLocalIso();
+        }
 
         const stamp = `Passed ${CHAPTER_LABEL} Quiz (${scorePct}% on attempt #${attempts})`;
         if (!ch.notes) {
@@ -1879,7 +1888,7 @@
           badgeEl.className = 'inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-3xl font-extrabold mb-3 border border-emerald-500/40';
           titleEl.textContent = 'Chapter 2 Passed!';
           bannerEl.className = 'p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 text-sm leading-relaxed text-center font-medium';
-          bannerEl.textContent = `\u2713 ${PASS_THRESHOLD_PCT}%+ Mastery Gate Cleared (Attempt #${gate.attempts} \u2022 Best: ${gate.bestScorePct}%)! Your Chapter 2 primary checkmark is now unlocked on the Study Schedule (defaults to today's date when checked). Retake anytime for extra reps!`;
+          bannerEl.textContent = `\u2713 ${PASS_THRESHOLD_PCT}%+ Mastery Gate Cleared (Attempt #${gate.attempts} \u2022 Best: ${gate.bestScorePct}%)! Chapter 2 is now marked complete with Completed Date ${gate.passedAt}. Retake anytime for extra reps!`;
           continueBtn.classList.remove('hidden');
         } else {
           badgeEl.className = 'inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 text-3xl font-extrabold mb-3 border border-amber-500/40';
