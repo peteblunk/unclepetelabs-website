@@ -148,7 +148,7 @@
             <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Drill cardiac conduction, ECG waves, hemodynamic equations, spirometry, and VO&#8322;max.</p>
           </div>
           <span id="available-terms-pill" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-            58 Terms Available
+            59 Terms Available
           </span>
         </div>
 
@@ -310,9 +310,9 @@
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <select id="fc-system-filter" onchange="filterFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
-            <option value="All">All Cardiorespiratory (58)</option>
+            <option value="All">All Cardiorespiratory (59)</option>
             <option value="Cardiovascular">Cardiovascular (38)</option>
-            <option value="Respiratory">Respiratory &amp; VO&#8322; (20)</option>
+            <option value="Respiratory">Respiratory &amp; VO&#8322; (21)</option>
           </select>
 
           <select id="fc-status-filter" onchange="filterFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
@@ -441,403 +441,837 @@
 
   <script>
     // =========================================================================
-    // COMPREHENSIVE CHAPTER 2 VOCABULARY & FORMULAS DATASET (58 TERMS)
+    // COMPREHENSIVE CHAPTER 2 VOCABULARY & EXAM QUESTION BANK (58 ITEMS)
     // =========================================================================
     const VOCAB_DATA = [
-      // --- CARDIOVASCULAR SYSTEM (38 Terms) ---
+      // --- CARDIOVASCULAR SYSTEM (38 Items) ---
       {
         id: "whole-blood-composition",
-        term: "Whole Blood Composition (Plasma, Erythrocytes, Leukocytes)",
+        term: "Whole Blood Composition",
         system: "Cardiovascular",
         definition: "Whole blood consists of ~55% liquid plasma, ~45% erythrocytes (red blood cells carrying hemoglobin), and <1% leukocytes (white blood cells) and platelets.",
-        context: "An average healthy non-anemic adult has ~5.0 L of blood (~7% of body weight), with a resting pH of approximately 7.4."
+        context: "An average healthy non-anemic adult has ~5.0 L of blood (~7% of body weight).",
+        question: "In a healthy, non-anemic adult at rest, what are the approximate volume proportions of plasma, red blood cells (erythrocytes), and white blood cells/platelets in whole blood?",
+        answer: "~55% plasma, ~45% erythrocytes, and <1% leukocytes & platelets",
+        distractors: [
+          "~70% erythrocytes, ~25% plasma, and ~5% leukocytes & platelets",
+          "~45% plasma, ~45% leukocytes, and ~10% erythrocytes & platelets",
+          "~80% plasma, ~15% erythrocytes, and ~5% leukocytes & platelets"
+        ]
       },
       {
         id: "blood-oxygen-capacity",
-        term: "Blood Oxygen-Carrying Capacity (20.8 mL O₂ / 100 mL)",
+        term: "Arterial Blood Oxygen-Carrying Capacity",
         system: "Cardiovascular",
         definition: "Healthy arterial blood carries approximately 20.8 mL of oxygen per 100 mL of blood (~20.4 mL bound to hemoglobin + ~0.3 mL dissolved in plasma).",
-        context: "Mirrors the ~20.95% atmospheric O₂ concentration due to ~15 g/dL hemoglobin concentration; drops in anemic clients."
+        context: "Depends heavily on normal hemoglobin concentration (~15 g/dL) and drops significantly in anemic clients.",
+        question: "Approximately how much total oxygen is transported per 100 mL of healthy arterial blood when hemoglobin saturation is normal?",
+        answer: "~20.8 mL of O₂ per 100 mL of blood (nearly all bound to hemoglobin)",
+        distractors: [
+          "~5.0 mL of O₂ per 100 mL of blood (split evenly between plasma and RBCs)",
+          "~45.0 mL of O₂ per 100 mL of blood (mostly dissolved directly in plasma)",
+          "~98.0 mL of O₂ per 100 mL of blood (bound to leukocytes and platelets)"
+        ]
       },
       {
         id: "resting-blood-ph",
-        term: "Resting Arterial Blood pH (~7.4)",
+        term: "Resting Arterial Blood pH",
         system: "Cardiovascular",
-        definition: "The slightly alkaline acid-base balance of human blood at rest, tightly regulated around 7.4.",
-        context: "High-intensity exercise produces H⁺ ions that lower blood pH (more acidic), shifting the oxyhemoglobin curve right to unload more O₂."
+        definition: "Human arterial blood at rest is slightly alkaline, tightly regulated around a pH of approximately 7.4.",
+        context: "High-intensity exercise generates H⁺ ions that lower pH (increasing acidity) inside working muscle capillaries.",
+        question: "What is the normal resting acid–base value of human arterial blood, and in which direction does blood pH move during high-intensity anaerobic exercise?",
+        answer: "Slightly alkaline at ~7.4; pH decreases (becomes more acidic) with H⁺ accumulation",
+        distractors: [
+          "Strictly neutral at 7.0; pH increases (becomes more alkaline) with lactate production",
+          "Slightly acidic at ~6.8; pH remains completely unchanged regardless of exercise intensity",
+          "Strongly alkaline at ~8.2; pH rises further as carbon dioxide is produced"
+        ]
       },
       {
         id: "partial-pressure",
-        term: "Partial Pressure (PO₂ and PCO₂)",
+        term: "Partial Pressure of a Gas (PO₂ & PCO₂)",
         system: "Cardiovascular",
-        definition: "The individual pressure exerted by one specific gas within a mixture of gases, proportional to its concentration (mole fraction) and total barometric pressure.",
-        context: "Independent of gas molecular weight; pressure gradients drive O₂ from alveoli (100 mmHg) into venous blood (40 mmHg)."
+        definition: "The individual pressure exerted by a single gas within a gas mixture, determined by its fractional concentration multiplied by total barometric pressure.",
+        context: "Independent of gas molecular weight; pressure differentials drive diffusion across pulmonary and tissue membranes.",
+        question: "Which two factors directly determine the individual pressure exerted by oxygen within a mixture of inspired atmospheric gases?",
+        answer: "Oxygen's fractional concentration in the mixture and the total barometric pressure",
+        distractors: [
+          "Oxygen's molecular weight and the client's resting respiratory rate",
+          "Blood hemoglobin concentration and core body temperature",
+          "Total lung capacity and arterial systolic blood pressure"
+        ]
       },
       {
         id: "oxyhemoglobin-curve",
         term: "Oxygen–Hemoglobin Dissociation Curve",
         system: "Cardiovascular",
-        definition: "An S-shaped (sigmoidal) graph showing the percentage of hemoglobin saturated with oxygen across varying partial pressures of oxygen (PO₂).",
-        context: "Upper plateau (60–100 mmHg = 90%–98% saturation) protects O₂ loading in lungs; steep lower slope (20–40 mmHg) enables rapid O₂ unloading in tissues."
+        definition: "An S-shaped (sigmoidal) curve plotting hemoglobin O₂ saturation (%) against partial pressure of oxygen (PO₂), featuring a flat upper plateau (60–100 mmHg) and steep lower slope (20–40 mmHg).",
+        context: "The flat upper portion protects O₂ loading in the lungs even at moderate altitude, while the steep portion promotes rapid O₂ unloading in active muscles.",
+        question: "What is the physiological advantage of the steep middle-to-lower slope (between 20 and 40 mmHg PO₂) on the S-shaped oxygen–hemoglobin graph?",
+        answer: "Small drops in tissue PO₂ trigger large, rapid unloading of oxygen to working muscles",
+        distractors: [
+          "Hemoglobin locks onto oxygen more tightly so venous blood stays 98% saturated",
+          "Carbon dioxide is converted directly into ATP inside erythrocytes",
+          "Alveolar PO₂ rises above 159 mmHg during maximal exercise"
+        ]
       },
       {
         id: "cooperative-binding",
-        term: "Cooperative Binding",
+        term: "Cooperative Binding of Hemoglobin",
         system: "Cardiovascular",
-        definition: "The property of hemoglobin in which binding of the first O₂ molecule increases hemoglobin's affinity for subsequent O₂ molecules, making the fourth bind much easier.",
-        context: "Creates the signature S-shape of the oxygen–hemoglobin dissociation curve."
+        definition: "Binding of the first O₂ molecule to hemoglobin induces a conformational change that increases affinity for the second, third, and fourth O₂ molecules.",
+        context: "Accounts for the characteristic sigmoidal (S-shaped) curve of hemoglobin saturation.",
+        question: "Why does the fourth oxygen molecule bind to a hemoglobin protein much more readily than the very first oxygen molecule?",
+        answer: "Each bound O₂ alters hemoglobin's shape, progressively increasing its affinity for additional O₂",
+        distractors: [
+          "Plasma temperature drops as each oxygen molecule enters the erythrocyte",
+          "The fourth binding site uses active ATP transport rather than passive diffusion",
+          "Carbon dioxide must bind first to unlock all four heme iron sites simultaneously"
+        ]
       },
       {
         id: "rightward-shift",
-        term: "Rightward Shift of the Oxyhemoglobin Curve (Bohr Effect)",
+        term: "Bohr Effect (Rightward Curve Shift)",
         system: "Cardiovascular",
-        definition: "A shift caused by increased temperature or decreased blood pH (acidity) that lowers hemoglobin's affinity for oxygen, releasing O₂ more easily to tissues.",
-        context: "Occurs inside warm, metabolically active muscles during exercise to enhance local oxygen delivery."
+        definition: "A rightward shift of the oxyhemoglobin dissociation curve caused by elevated temperature, higher PCO₂, and lower pH (acidity), reducing hemoglobin's O₂ affinity.",
+        context: "Enhances oxygen unloading directly into hot, acidic, metabolically active skeletal muscles during intense training.",
+        question: "During a heavy set of squats, rising muscle temperature and accumulating H⁺ ions lower local capillary pH. How does this affect hemoglobin?",
+        answer: "Shifts the dissociation curve to the right, lowering O₂ affinity so more oxygen unloads into the muscle",
+        distractors: [
+          "Shifts the dissociation curve to the left, increasing O₂ affinity so hemoglobin retains oxygen",
+          "Flattens the dissociation curve completely, halting peripheral oxygen diffusion",
+          "Doubles arterial hemoglobin concentration within seconds via splenic contraction"
+        ]
       },
       {
         id: "leftward-shift",
         term: "Leftward Shift of the Oxyhemoglobin Curve",
         system: "Cardiovascular",
-        definition: "A shift caused by decreased core temperature or increased blood pH (alkalosis) that increases hemoglobin's affinity for oxygen, holding onto O₂ more tightly.",
-        context: "Favors oxygen loading in cooler, less acidic environments such as the pulmonary capillaries."
+        definition: "A shift toward higher hemoglobin–oxygen affinity triggered by cooler temperatures, lower PCO₂, and higher blood pH (alkalosis).",
+        context: "Occurs in the pulmonary capillaries to maximize oxygen pickup from the alveoli.",
+        question: "In the cooler, higher-pH environment of the pulmonary capillaries (compared to exercising muscle), how does hemoglobin's behavior change?",
+        answer: "Its affinity for oxygen increases (leftward shift), facilitating rapid O₂ loading in the lungs",
+        distractors: [
+          "Its affinity for oxygen decreases (rightward shift), dumping O₂ back into the alveoli",
+          "It releases iron ions into plasma to buffer carbonic acid",
+          "It preferentially binds nitrogen over oxygen until arterial PO₂ drops below 40 mmHg"
+        ]
       },
       {
         id: "myocardium",
         term: "Myocardium",
         system: "Cardiovascular",
-        definition: "The muscular middle layer of the heart wall composed of involuntary, striated, single-nucleus cardiac muscle cells that contract spontaneously.",
-        context: "Unlike skeletal muscle, cardiac muscle cells are mononucleated and depolarize automatically without central nervous system input."
+        definition: "The contractile muscular middle layer of the heart wall composed of involuntary, striated, mononucleated cardiac muscle fibers interconnected by intercalated discs.",
+        context: "Possesses autorhythmicity—contracting spontaneously without requiring external nerve impulses to initiate depolarization.",
+        question: "How do the contractile cells of the heart's muscular wall differ structurally and functionally from skeletal muscle fibers?",
+        answer: "They are involuntary, typically single-nucleated striated cells capable of spontaneous depolarization",
+        distractors: [
+          "They are non-striated, multinucleated smooth muscle cells controlled consciously by the motor cortex",
+          "They lack actin and myosin filaments and rely purely on elastic recoil to pump blood",
+          "They require a somatic alpha-motor neuron impulse for every single contraction"
+        ]
       },
       {
         id: "heart-chambers",
-        term: "Four Chambers of the Heart (Atria & Ventricles)",
+        term: "Atria vs. Ventricles (Pulmonary & Systemic Sides)",
         system: "Cardiovascular",
-        definition: "The two upper receiving chambers (right and left atria) and two lower pumping chambers (right and left ventricles) of the heart.",
-        context: "Right side pumps deoxygenated blood to the lungs (pulmonary circuit); left side pumps oxygenated blood to the entire body (systemic circuit)."
+        definition: "The right atrium and right ventricle receive and pump deoxygenated blood to the lungs; the left atrium and left ventricle receive and pump oxygenated blood to the body.",
+        context: "The left ventricle has the thickest muscular wall because it must pump against high systemic arterial resistance.",
+        question: "Which chamber of the heart receives freshly oxygenated blood returning from the lungs, and which chamber ejects it out to systemic tissues?",
+        answer: "Left atrium receives it; left ventricle ejects it into systemic circulation",
+        distractors: [
+          "Right atrium receives it; right ventricle ejects it into systemic circulation",
+          "Left ventricle receives it; right atrium ejects it into the aorta",
+          "Right ventricle receives it; left atrium ejects it into the pulmonary trunk"
+        ]
       },
       {
         id: "sa-node",
         term: "Sinoatrial (SA) Node",
         system: "Cardiovascular",
-        definition: "The primary intrinsic pacemaker of the heart, located in the right atrium, that initiates each heartbeat by generating an electrical impulse.",
-        context: "Impulse spreads quickly (~0.08 m/s) across both atria, causing atrial contraction."
+        definition: "Specialized autorhythmic tissue in the upper posterior wall of the right atrium that initiates each heartbeat and sets the intrinsic sinus rhythm.",
+        context: "Known as the heart's natural pacemaker; impulses travel across both atria at ~0.08 m/s.",
+        question: "Where is the heart's primary intrinsic pacemaker located, and what event does its spontaneous firing directly initiate?",
+        answer: "In the right atrium; it initiates the electrical impulse that depolarizes both atria",
+        distractors: [
+          "In the left ventricular apex; it directly triggers aortic valve closure",
+          "In the interventricular septum; it delays electrical conduction for 0.5 seconds",
+          "In the arch of the aorta; it mechanically pumps blood into the coronary veins"
+        ]
       },
       {
         id: "av-node",
         term: "Atrioventricular (AV) Node",
         system: "Cardiovascular",
-        definition: "The electrical relay station between the atria and ventricles where the cardiac impulse slows slightly before entering the bundle branches.",
-        context: "This brief delay ensures the atria finish emptying blood into the ventricles before ventricular contraction begins."
+        definition: "The electrical relay node at the junction of the atria and ventricles that briefly delays the cardiac impulse before passing it into the bundle of His.",
+        context: "That brief conduction delay allows the atria to finish contracting and topping off ventricular volume before the ventricles contract.",
+        question: "Why is the brief electrical delay at the junction between the atria and ventricles essential for efficient cardiac pumping?",
+        answer: "It gives the atria time to finish emptying blood into the ventricles before ventricular contraction begins",
+        distractors: [
+          "It allows the ventricles to repolarize completely before the P-wave begins",
+          "It prevents oxygenated and deoxygenated blood from mixing inside the aorta",
+          "It keeps resting heart rate above 100 beats/min without sympathetic input"
+        ]
       },
       {
         id: "purkinje-system",
-        term: "Purkinje System (Purkinje Fibers)",
+        term: "Left & Right Bundle Branches and Purkinje Fibers",
         system: "Cardiovascular",
-        definition: "Specialized conductive fibers branching off the left and right bundle branches that surround the ventricles and trigger rapid, coordinated ventricular contraction.",
-        context: "Total conduction time from SA node → AV node → Purkinje fibers → ventricular contraction is approximately 0.2 seconds."
+        definition: "Rapidly conducting specialized fibers extending through the interventricular septum and around both ventricles to trigger synchronized ventricular contraction.",
+        context: "Total transit from SA node firing to complete ventricular depolarization takes roughly 0.2 seconds.",
+        question: "In what sequence does an electrical impulse travel through the heart's intrinsic conduction pathway during a normal heartbeat?",
+        answer: "SA node → AV node → AV bundle (bundle branches) → Purkinje fibers",
+        distractors: [
+          "AV node → SA node → Purkinje fibers → Left & right bundle branches",
+          "Purkinje fibers → Bundle branches → SA node → AV node",
+          "SA node → Purkinje fibers → AV node → Sinoatrial bundle"
+        ]
       },
       {
         id: "vena-cava",
-        term: "Superior and Inferior Vena Cava",
+        term: "Superior and Inferior Venae Cavae",
         system: "Cardiovascular",
-        definition: "The two largest systemic veins returning deoxygenated blood (~70% O₂ saturated at rest) into the right atrium from the upper and lower body, respectively.",
-        context: "Venous blood returns to the right atrium → right ventricle → pulmonary artery → lungs."
+        definition: "The two largest systemic veins returning deoxygenated blood (~70% O₂ saturated at rest) from the upper and lower body directly into the right atrium.",
+        context: "Marks the endpoint of systemic venous return before blood enters the right side of the heart.",
+        question: "Systemic venous blood returning from the head, arms, trunk, and legs empties directly into the right atrium through which vessels?",
+        answer: "The superior and inferior venae cavae",
+        distractors: [
+          "The right and left pulmonary veins",
+          "The ascending and descending aorta",
+          "The main pulmonary trunk and coronary arteries"
+        ]
       },
       {
         id: "pulmonary-artery-vein",
-        term: "Pulmonary Artery vs. Pulmonary Veins",
+        term: "Pulmonary Arteries vs. Pulmonary Veins",
         system: "Cardiovascular",
-        definition: "The pulmonary artery carries deoxygenated blood from the right ventricle to the lungs, whereas pulmonary veins carry oxygenated blood from the lungs to the left atrium.",
-        context: "The only exception in the body where an artery carries deoxygenated blood and veins carry oxygenated blood."
+        definition: "Pulmonary arteries carry deoxygenated blood away from the right ventricle to the lungs; pulmonary veins carry oxygenated blood from the lungs to the left atrium.",
+        context: "Vessel naming is strictly based on direction relative to the heart (arteries = away, veins = toward), not oxygen content.",
+        question: "Which blood vessels represent the unique anatomical exception where an artery transports deoxygenated blood and veins transport oxygen-rich blood?",
+        answer: "The pulmonary artery (right ventricle to lungs) and pulmonary veins (lungs to left atrium)",
+        distractors: [
+          "The carotid artery (heart to brain) and jugular veins (brain to heart)",
+          "The coronary arteries and the coronary sinus feeding the myocardium",
+          "The renal artery and hepatic portal vein in the abdominal cavity"
+        ]
       },
       {
         id: "aorta",
         term: "Aorta",
         system: "Cardiovascular",
-        definition: "The body's largest artery, receiving oxygen-rich blood ejected from the left ventricle to distribute throughout systemic circulation.",
-        context: "Maintains high arterial pressure (~100 mmHg) to drive blood flow out to organs and working skeletal muscles."
+        definition: "The largest elastic artery in the body, arising from the left ventricle to distribute high-pressure (~100 mmHg) oxygenated blood to all systemic tissues.",
+        context: "Branches into systemic arteries and arterioles supplying organs and working skeletal muscles.",
+        question: "When the left ventricle contracts forcefully, through which major high-pressure vessel is oxygenated blood immediately ejected to supply the body?",
+        answer: "The aorta",
+        distractors: [
+          "The pulmonary trunk",
+          "The superior vena cava",
+          "The left pulmonary vein"
+        ]
       },
       {
         id: "ecg",
         term: "Electrocardiogram (ECG)",
         system: "Cardiovascular",
-        definition: "A surface recording of the heart's electrical activity detected via chest electrodes, displaying the P-wave, QRS complex, and T-wave.",
-        context: "Used during clinical graded exercise tests (GXTs) to monitor myocardial electrical response under physical stress."
+        definition: "A noninvasive surface recording via skin electrodes that graphically traces the composite electrical depolarization and repolarization waves of the heart.",
+        context: "Used clinically during graded exercise tests to detect arrhythmias or myocardial ischemia.",
+        question: "What physiological phenomenon is directly measured by skin electrodes placed on a client's chest during a clinical exercise stress test?",
+        answer: "Composite electrical depolarization and repolarization waves across the heart",
+        distractors: [
+          "Direct mechanical force (in Newtons) generated by the left ventricular wall",
+          "Exact milliliter volume of blood ejected per beat via ultrasound reflection",
+          "Partial pressure of oxygen dissolved inside the coronary arteries"
+        ]
       },
       {
         id: "p-wave",
-        term: "P-Wave (ECG)",
+        term: "ECG P-Wave",
         system: "Cardiovascular",
-        definition: "The initial upward deflection on an ECG representing atrial depolarization as the electrical impulse travels from the SA node to the AV node.",
-        context: "Immediately precedes atrial contraction (atrial systole)."
+        definition: "The first small upward deflection on a normal ECG tracing, representing electrical depolarization of the right and left atria.",
+        context: "Immediately precedes mechanical contraction of the atria.",
+        question: "On a standard cardiac electrical tracing, which electrical event produces the initial small upward deflection before the large central spike?",
+        answer: "Depolarization of the atria as the impulse spreads from the SA node toward the AV node",
+        distractors: [
+          "Depolarization of the right and left ventricles via the Purkinje fibers",
+          "Electrical repolarization of the ventricles at the start of diastole",
+          "Mechanical closure of the aortic and pulmonic semilunar valves"
+        ]
       },
       {
         id: "qrs-complex",
-        term: "QRS Complex (ECG)",
+        term: "ECG QRS Complex",
         system: "Cardiovascular",
-        definition: "The prominent spike on an ECG reflecting ventricular depolarization as the electrical impulse spreads from the AV node through the Purkinje fibers.",
-        context: "Atrial repolarization occurs at the same time but is masked by the larger electrical signal of the QRS complex."
+        definition: "The large central waveform complex on an ECG produced by rapid electrical depolarization of the ventricles (while simultaneously masking atrial repolarization).",
+        context: "Immediately precedes mechanical ventricular systole (ejection).",
+        question: "Why is atrial repolarization not visible as its own separate wave on a normal surface cardiac tracing?",
+        answer: "It occurs simultaneously with—and is masked by—the much larger ventricular depolarization signal",
+        distractors: [
+          "The atria never repolarize once sinoatrial pacing begins",
+          "Atrial repolarization happens after the T-wave during silent mid-diastole",
+          "Surface chest electrodes can only detect electrical impulses in the left ventricle"
+        ]
       },
       {
         id: "t-wave",
-        term: "T-Wave (ECG)",
+        term: "ECG T-Wave",
         system: "Cardiovascular",
-        definition: "The deflection following the QRS complex on an ECG representing electrical recovery (repolarization) of the ventricles.",
-        context: "Marks the electrical reset of the ventricles as they enter diastole."
+        definition: "The rounded waveform following the QRS complex on an ECG, representing electrical repolarization (recovery) of the ventricles.",
+        context: "Corresponds to the ventricles resetting electrically as they relax into diastole.",
+        question: "What cardiac event is represented by the rounded waveform that appears shortly after the main ventricular depolarization spike?",
+        answer: "Electrical repolarization (recovery) of the ventricles",
+        distractors: [
+          "Initial firing of the sinoatrial node in the right atrium",
+          "Peak mechanical contraction of the left and right atria",
+          "Conduction delay between the atria and the bundle of His"
+        ]
       },
       {
         id: "st-segment-depression",
         term: "ST-Segment Depression",
         system: "Cardiovascular",
-        definition: "An abnormal downward shift in the segment between the QRS complex and T-wave on an exercise ECG.",
-        context: "A classic clinical warning sign of myocardial ischemia (insufficient oxygen delivery to heart muscle) and potential heart disease."
+        definition: "An abnormal downward displacement of the flat baseline between the QRS complex and T-wave during an exercise ECG, indicating myocardial ischemia.",
+        context: "Signals inadequate oxygen supply to the heart muscle (often from coronary artery narrowing) and requires immediate test termination.",
+        question: "During a physician-supervised graded exercise test, the clinician observes a significant downward shift in the baseline between the ventricular depolarization spike and the recovery wave. What does this classic sign indicate?",
+        answer: "Myocardial ischemia—insufficient oxygen delivery to the heart muscle",
+        distractors: [
+          "Optimal aerobic conditioning and enhanced parasympathetic tone",
+          "Harmless respiratory sinus arrhythmia caused by deep breathing",
+          "Increased skeletal muscle pump efficiency in the lower extremities"
+        ]
       },
       {
         id: "arteries-vs-veins",
-        term: "Arteries vs. Veins (Pressure & Valves)",
+        term: "Systemic Arteries vs. Veins",
         system: "Cardiovascular",
-        definition: "Arteries form a high-pressure system (~60–100 mmHg) carrying blood away from the heart; veins form a low-pressure system with one-way valves returning blood to the heart.",
-        context: "One-way venous valves prevent backward pooling of blood in the extremities."
+        definition: "Arteries are thick-walled, elastic, high-pressure vessels (~60–100 mmHg) carrying blood away from the heart; veins are thin-walled, low-pressure vessels equipped with one-way valves.",
+        context: "Venous valves prevent retrograde blood flow and pooling in the limbs against gravity.",
+        question: "Which structural feature enables low-pressure vessels in the legs to return blood upward against gravity without flowing backward between heartbeats?",
+        answer: "One-way luminal valves positioned along the veins",
+        distractors: [
+          "Thick autorhythmic smooth muscle rings that beat in sync with the SA node",
+          "High resting luminal pressure exceeding 120 mmHg in the ankles",
+          "Direct suction generated by closure of the aortic semilunar valve"
+        ]
       },
       {
         id: "muscle-pump",
         term: "Skeletal Muscle Pump",
         system: "Cardiovascular",
-        definition: "The mechanical squeezing of veins by contracting skeletal muscles in the extremities, propelling blood upward through one-way venous valves back to the heart.",
-        context: "Crucial for boosting venous return during dynamic exercise and preventing blood pooling during an active cool-down."
+        definition: "Rhythmic contraction and relaxation of limb skeletal muscles that compresses deep veins and milks blood toward the heart past one-way valves.",
+        context: "Explains why an active cool-down prevents post-exercise dizziness and venous pooling.",
+        question: "Why should a trainer guide a client through a light active cool-down rather than letting them stand completely motionless right after an intense run?",
+        answer: "Rhythmic muscle contractions compress veins to maintain venous return and prevent blood pooling",
+        distractors: [
+          "Standing still causes immediate vasoconstriction of active leg arterioles, spiking blood pressure",
+          "Active movement keeps the glottis closed to maintain intrathoracic pressure",
+          "Continuing light movement prevents hemoglobin from unloading oxygen to the brain"
+        ]
       },
       {
         id: "autonomic-hr-control",
-        term: "Autonomic Regulation of Heart Rate",
+        term: "Parasympathetic vs. Sympathetic HR Control",
         system: "Cardiovascular",
-        definition: "Dual neural control in which the parasympathetic branch keeps resting HR low, while the sympathetic branch elevates HR and contractility during exercise.",
-        context: "At the onset of exercise, initial HR rises first via parasympathetic withdrawal, followed by sympathetic stimulation."
+        definition: "Parasympathetic (vagal) input slows intrinsic heart rate at rest, whereas sympathetic stimulation (and epinephrine/norepinephrine) increases heart rate and contractility.",
+        context: "At exercise onset, HR rises up to ~100 bpm primarily via parasympathetic withdrawal, then rises further via sympathetic drive.",
+        question: "What neural mechanism is primarily responsible for the immediate initial rise in heart rate at the very beginning of light-to-moderate exercise?",
+        answer: "Withdrawal of parasympathetic (vagal) tone, followed by increased sympathetic stimulation at higher workloads",
+        distractors: [
+          "Complete blockade of beta-adrenergic receptors on the sinoatrial node",
+          "A surge in parasympathetic acetylcholine release onto the Purkinje fibers",
+          "Direct somatic motor neuron activation of the left ventricular myocardium"
+        ]
       },
       {
         id: "total-peripheral-resistance",
         term: "Total Peripheral Resistance (TPR)",
         system: "Cardiovascular",
-        definition: "The overall resistance to blood flow throughout the entire systemic arterial circulation, governed primarily by arteriole diameter.",
-        context: "Influenced by exercise mode, sympathetic stimulation, local muscle metabolites, and environmental heat or cold."
+        definition: "The sum of all frictional resistance to blood flow across the systemic vascular network, regulated predominantly by smooth muscle constriction or dilation of arterioles.",
+        context: "During dynamic large-muscle aerobic exercise, widespread muscle vasodilation causes overall TPR to decrease.",
+        question: "Changes in the luminal diameter of which specific class of blood vessels exert the greatest control over systemic vascular resistance?",
+        answer: "Arterioles",
+        distractors: [
+          "Venae cavae",
+          "Pulmonary veins",
+          "Venules"
+        ]
       },
       {
         id: "blood-flow-redistribution",
-        term: "Exercise Blood Flow Redistribution (Vasodilation & Vasoconstriction)",
+        term: "Exercise Blood Flow Redistribution",
         system: "Cardiovascular",
-        definition: "During exercise, arterioles feeding active skeletal muscles vasodilate (increasing muscle blood flow from ~15–20% to ~70–85% of Q̇), while arterioles to nonactive organs vasoconstrict.",
-        context: "Driven by local metabolic factors in working muscles overriding sympathetic vasoconstriction."
+        definition: "During heavy aerobic exercise, local metabolic vasodilation directs ~70%–85% of cardiac output to working skeletal muscles (up from ~15%–20% at rest), while splanchnic/renal vessels vasoconstrict.",
+        context: "Ensures oxygen delivery matches metabolic demand without causing systemic blood pressure to collapse.",
+        question: "From rest to maximal aerobic exercise, roughly how does the share of total cardiac output delivered to active skeletal muscles change?",
+        answer: "Increases from ~15%–20% at rest to ~70%–85% during heavy exercise via local vasodilation",
+        distractors: [
+          "Remains constant at ~50% while digestive organ blood flow doubles",
+          "Drops from ~60% at rest to ~25% so the brain and kidneys receive extra blood",
+          "Increases from ~5% to ~30% solely through constriction of muscle capillaries"
+        ]
       },
       {
         id: "cardiac-cycle",
-        term: "Cardiac Cycle (Systole & Diastole)",
+        term: "Systole and Diastole (Cardiac Cycle)",
         system: "Cardiovascular",
-        definition: "All mechanical and electrical events occurring from the start of one heartbeat to the start of the next, alternating between relaxation (diastole) and contraction (systole).",
-        context: "Diastole allows ventricular filling; systole ejects blood into the pulmonary artery and aorta."
+        definition: "One complete heartbeat consisting of diastole (ventricular relaxation and blood filling) and systole (ventricular contraction and blood ejection).",
+        context: "At rest, diastole lasts roughly twice as long as systole, giving the myocardium time to fill and perfuse its own coronary arteries.",
+        question: "Within a single heartbeat, what occurs mechanically during ventricular diastole versus ventricular systole?",
+        answer: "During diastole the ventricles relax and fill with blood; during systole they contract and eject blood",
+        distractors: [
+          "During diastole blood is ejected into the aorta; during systole the chambers passively refill",
+          "During diastole the atria repolarize; during systole both ventricles remain completely empty",
+          "During diastole arterial pressure peaks; during systole arterial pressure drops to zero"
+        ]
       },
       {
         id: "sbp",
         term: "Systolic Blood Pressure (SBP)",
         system: "Cardiovascular",
-        definition: "The peak pressure exerted against arterial walls when blood is forcefully ejected from the left ventricle during ventricular contraction (systole).",
-        context: "Normal resting SBP is <120 mmHg; rises progressively with aerobic exercise intensity."
+        definition: "The highest arterial pressure recorded during a cardiac cycle, generated as the left ventricle forcefully ejects blood into the aorta (<120 mmHg normal resting).",
+        context: "During graded aerobic exercise, SBP rises linearly with workload as cardiac output increases.",
+        question: "During a progressive treadmill workout, how should a healthy client's arterial blood pressures normally respond as aerobic intensity increases?",
+        answer: "Peak ejection pressure rises progressively with workload, while resting-phase arterial pressure stays stable or dips slightly",
+        distractors: [
+          "Both systolic and diastolic pressures drop by 30–40 mmHg as heart rate climbs",
+          "Systolic pressure stays flat at 115 mmHg while diastolic pressure climbs above 130 mmHg",
+          "Both pressures remain completely unchanged until maximal heart rate is reached"
+        ]
       },
       {
         id: "dbp",
         term: "Diastolic Blood Pressure (DBP)",
         system: "Cardiovascular",
-        definition: "The minimum pressure exerted against arterial walls during ventricular relaxation (diastole) when no blood is being forcefully ejected.",
-        context: "Reflects peripheral vascular resistance—decreases with vasodilation and increases with vasoconstriction."
+        definition: "The lowest pressure exerted on arterial walls during ventricular relaxation (<80 mmHg normal resting), reflecting peripheral resistance and arterial runoff.",
+        context: "Typically changes very little (or decreases slightly) during dynamic rhythmic aerobic exercise due to muscle vasodilation.",
+        question: "Which blood pressure measurement reflects the baseline pressure against arterial walls while the ventricles are relaxed and refilling?",
+        answer: "Diastolic blood pressure, which heavily reflects peripheral vascular resistance",
+        distractors: [
+          "Systolic blood pressure, which measures peak left ventricular contractile force",
+          "Pulse pressure, calculated by multiplying heart rate by stroke volume",
+          "Rate–pressure product, measured inside the right atrium at peak exercise"
+        ]
       },
       {
         id: "rpp",
-        term: "Rate–Pressure Product (RPP / Double Product)",
+        term: "Rate–Pressure Product (Double Product)",
         system: "Cardiovascular",
-        definition: "An indirect clinical estimate of myocardial workload and myocardial oxygen uptake, calculated as RPP = SBP × HR.",
-        context: "Useful for monitoring cardiac strain in clients with cardiovascular disease."
+        definition: "A noninvasive clinical index of myocardial oxygen demand and cardiac workload, calculated as Heart Rate × Systolic Blood Pressure (RPP = HR × SBP).",
+        context: "Upper-body or isometric exercises with high SBP spike myocardial oxygen cost even at modest heart rates.",
+        question: "A trainer wants to estimate the oxygen demand and workload placed specifically on the heart muscle (myocardium) during an exercise bout. Which two variables are multiplied together?",
+        answer: "Heart Rate × Systolic Blood Pressure",
+        distractors: [
+          "Stroke Volume × Arteriovenous Oxygen Difference",
+          "Diastolic Blood Pressure × Breathing Frequency",
+          "End-Diastolic Volume × Total Peripheral Resistance"
+        ]
       },
       {
         id: "map",
         term: "Mean Arterial Pressure (MAP)",
         system: "Cardiovascular",
-        definition: "The average arterial blood pressure across an entire cardiac cycle, estimated as MAP = DBP + [0.33 × (SBP − DBP)].",
-        context: "Weighted toward DBP (not a simple 50/50 average) because the heart spends roughly two-thirds of the resting cardiac cycle in diastole."
+        definition: "The time-weighted average pressure driving blood into tissues over a full cardiac cycle: MAP = DBP + [0.33 × (SBP − DBP)].",
+        context: "Weighted closer to DBP because at rest the heart spends ~2/3 of each cycle in diastole and ~1/3 in systole.",
+        question: "A client has a resting blood pressure of 120/80 mmHg. Why is their Mean Arterial Pressure ~93 mmHg rather than 100 mmHg?",
+        answer: "At rest, the heart spends roughly two-thirds of the cardiac cycle in diastole, weighting average pressure toward DBP",
+        distractors: [
+          "One-third of arterial pressure is lost across the pulmonary capillaries on every beat",
+          "Venous valves subtract 7 mmHg from the arithmetic mean of arterial pressure",
+          "Aortic baroreceptors only sample pressure during the final third of ventricular ejection"
+        ]
       },
       {
         id: "cardiac-output",
-        term: "Cardiac Output (Q̇ = SV × HR)",
+        term: "Cardiac Output (Q̇)",
         system: "Cardiovascular",
-        definition: "The total volume of blood pumped by the heart per minute, equal to Stroke Volume multiplied by Heart Rate (Q̇ = SV × HR).",
-        context: "Increases from ~5 L/min at rest to ~25+ L/min during heavy exercise."
+        definition: "The total volume of blood pumped out of the left ventricle per minute, calculated as Stroke Volume × Heart Rate (Q̇ = SV × HR); ~5 L/min at rest to 25+ L/min in heavy exercise.",
+        context: "Primary determinant of systemic oxygen delivery during dynamic aerobic exercise.",
+        question: "During moderate cycling, a client has a heart rate of 140 bpm and ejects 100 mL of blood per beat. What is their total blood flow pumped per minute?",
+        answer: "14.0 L/min",
+        distractors: [
+          "4.0 L/min",
+          "7.0 L/min",
+          "24.0 L/min"
+        ]
       },
       {
         id: "stroke-volume",
-        term: "Stroke Volume (SV = EDV − ESV)",
+        term: "Stroke Volume (SV)",
         system: "Cardiovascular",
-        definition: "The volume of blood ejected from the left ventricle per heartbeat, calculated by subtracting End-Systolic Volume from End-Diastolic Volume.",
-        context: "Increased maximal SV is the primary central adaptation responsible for higher V̇O₂max after endurance training."
+        definition: "The volume of blood (mL/beat) ejected by the left ventricle during a single contraction, equal to End-Diastolic Volume minus End-Systolic Volume (SV = EDV − ESV).",
+        context: "Typically rises with aerobic intensity up to ~40%–60% of V̇O₂max before plateauing in untrained-to-moderately-trained adults.",
+        question: "If a client's left ventricle contains 135 mL of blood at the end of filling and 55 mL remains in the chamber right after ejection, how much blood was pumped on that beat?",
+        answer: "80 mL/beat",
+        distractors: [
+          "190 mL/beat",
+          "55 mL/beat",
+          "135 mL/beat"
+        ]
       },
       {
         id: "edv-esv",
-        term: "End-Diastolic Volume (EDV) & End-Systolic Volume (ESV)",
+        term: "End-Diastolic Volume (EDV) vs. End-Systolic Volume (ESV)",
         system: "Cardiovascular",
-        definition: "EDV is the volume of blood inside the ventricles after diastolic filling; ESV is the volume of blood remaining in the ventricles after systolic contraction.",
-        context: "Increasing EDV (preload) or decreasing ESV (stronger ejection) increases Stroke Volume."
+        definition: "EDV is the ventricular blood volume at the end of filling; ESV is the residual blood volume left in the ventricle immediately after ejection.",
+        context: "Higher venous return raises EDV, whereas stronger sympathetic contractility lowers ESV—both boosting Stroke Volume.",
+        question: "Which combination of ventricular volume changes during aerobic exercise produces the greatest increase in blood ejected per heartbeat?",
+        answer: "An increase in end-diastolic filling volume coupled with a decrease in end-systolic leftover volume",
+        distractors: [
+          "A decrease in end-diastolic filling volume coupled with an increase in end-systolic leftover volume",
+          "Equal reductions in both end-diastolic volume and venous return",
+          "Keeping end-diastolic volume equal to end-systolic volume throughout systole"
+        ]
       },
       {
         id: "frank-starling",
-        term: "Frank-Starling Principle",
+        term: "Frank-Starling Mechanism",
         system: "Cardiovascular",
-        definition: "The length–tension relationship of cardiac muscle stating that the more the left ventricle is stretched during filling (preload), the more forcefully it contracts and ejects blood.",
-        context: "Explains how increased venous return during exercise automatically boosts Stroke Volume."
+        definition: "Intrinsic property of myocardium whereby greater ventricular stretch during diastolic filling (higher EDV) aligns sarcomeres optimally and produces a more forceful systolic contraction.",
+        context: "Automatically matches cardiac output to increases in venous return during dynamic exercise.",
+        question: "When active leg muscles squeeze more venous blood back into the heart during running, the ventricular walls stretch further and automatically contract more forcefully. Which physiological law describes this?",
+        answer: "The Frank-Starling mechanism",
+        distractors: [
+          "Wolff's law of mechanical remodeling",
+          "The Bohr oxyhemoglobin shift",
+          "Henneman's size principle of recruitment"
+        ]
       },
       {
         id: "preload",
-        term: "Preload",
+        term: "Ventricular Preload",
         system: "Cardiovascular",
-        definition: "The stretch placed on the ventricular myocardium at the end of diastole (directly represented by End-Diastolic Volume), governed by ventricular volume and venous return.",
-        context: "Enhanced during exercise by the skeletal muscle pump and sympathetic venoconstriction."
+        definition: "The degree of myocardial fiber stretch at the conclusion of ventricular filling (directly reflected by End-Diastolic Volume and driven by venous return).",
+        context: "Boosted during aerobic exercise by the skeletal muscle pump, respiratory pump, and venoconstriction.",
+        question: "What hemodynamic term describes the end-diastolic stretch placed on ventricular muscle fibers just prior to contraction?",
+        answer: "Preload",
+        distractors: [
+          "Afterload",
+          "Pulse pressure",
+          "Total peripheral resistance"
+        ]
+      },
+      {
+        id: "afterload",
+        term: "Ventricular Afterload",
+        system: "Cardiovascular",
+        definition: "The resistance (primarily aortic and systemic arterial pressure) that the left ventricle must overcome to open the aortic valve and eject blood during systole.",
+        context: "Spikes dramatically during heavy isometric straining or the Valsalva maneuver, increasing cardiac work.",
+        question: "What hemodynamic term refers to the arterial pressure resistance against which the left ventricle must push to eject blood?",
+        answer: "Afterload",
+        distractors: [
+          "Preload",
+          "Venous capacitance",
+          "Functional residual capacity"
+        ]
+      },
+      {
+        id: "valsalva-cardiovascular",
+        term: "Valsalva Maneuver Hemodynamics",
+        system: "Cardiovascular",
+        definition: "Forceful expiratory effort against a closed glottis, spiking intrathoracic pressure, transiently collapsing thoracic veins, reducing venous return, and acutely spiking blood pressure.",
+        context: "Clients—especially those with hypertension or cardiovascular disease—should exhale during the concentric sticking point rather than holding their breath.",
+        question: "When a client holds their breath and strains against a closed glottis during a heavy lift, how does elevated intrathoracic pressure acutely affect blood flow?",
+        answer: "It compresses thoracic veins, impeding venous return to the heart while causing sharp swings in blood pressure",
+        distractors: [
+          "It dilates the venae cavae, doubling stroke volume and lowering systolic blood pressure",
+          "It opens the glottis wider to hyper-oxygenate arterial blood above 25 mL O₂/100 mL",
+          "It selectively shuts off sympathetic nervous output to working skeletal muscles"
+        ]
       },
 
-      // --- RESPIRATORY SYSTEM & VO2 (20 Terms) ---
+      // --- RESPIRATORY SYSTEM & VO2 (20 Items) ---
       {
         id: "nasal-cavity-functions",
-        term: "Three Functions of the Nasal Cavities",
+        term: "Conditioning of Inspired Air (Nasal Cavities)",
         system: "Respiratory",
-        definition: "As inspired air enters through the nose, the nasal cavities warm, humidify, and purify the incoming air before it reaches the lower airways.",
-        context: "Humidifying inspired air adds water vapor, lowering inspired PO₂ from 159 mmHg at the mouth to ~100 mmHg in the alveoli."
+        definition: "As air enters the upper respiratory tract, the nasal passages warm it to body temperature, humidify it with water vapor, and filter/purify airborne particulates.",
+        context: "Added water vapor pressure lowers inspired oxygen partial pressure from ~159 mmHg in dry ambient air to ~100 mmHg in the alveoli.",
+        question: "What three conditioning roles do the upper nasal passages perform on ambient air before it reaches the delicate lower airways?",
+        answer: "Warming, humidifying, and filtering/purifying incoming air",
+        distractors: [
+          "Cooling, dehydrating, and pressurizing incoming air above 200 mmHg",
+          "Extracting oxygen into capillaries, storing residual air, and neutralizing nitrogen",
+          "Secreting surfactant, constricting alveoli, and absorbing carbon monoxide"
+        ]
       },
       {
         id: "conducting-airways-23-generations",
-        term: "23 Generations of the Airway Tree",
+        term: "Conducting vs. Respiratory Zones of the Airway Tree",
         system: "Respiratory",
-        definition: "The branching pathway from the trachea into left and right bronchi and smaller bronchioles (~23 successive divisions) terminating in the alveoli.",
-        context: "The first ~16 generations conduct air; the final respiratory bronchioles and alveoli perform gas exchange."
+        definition: "From the trachea through bronchi and bronchioles, the airways branch roughly 23 times: the first ~16 generations conduct air, while the terminal generations exchange gases.",
+        context: "Anatomical dead space exists in the conducting airways where no gas exchange with blood occurs.",
+        question: "Roughly how many branching divisions occur from the trachea down to the terminal air sacs, and where does actual gas exchange with blood begin?",
+        answer: "~23 total generations; the first ~16 only conduct air, while terminal respiratory bronchioles and alveoli exchange gas",
+        distractors: [
+          "~5 total generations; gas exchange occurs equally along the trachea, bronchi, and bronchioles",
+          "~50 total generations; gas exchange occurs exclusively in the primary left and right bronchi",
+          "~12 total generations; the upper 10 exchange gas while the lowest 2 store dead-space air"
+        ]
       },
       {
         id: "alveoli",
-        term: "Alveoli (Alveolus)",
+        term: "Alveoli",
         system: "Respiratory",
-        definition: "Microscopic, thin-walled air sacs at the terminal end of the respiratory tree surrounded by dense capillary networks where pulmonary gas exchange occurs.",
-        context: "Provides an enormous surface area for rapid diffusion of O₂ and CO₂ across the respiratory membrane."
+        definition: "Millions of microscopic, thin-walled terminal air sacs wrapped in dense pulmonary capillary beds, forming the massive surface area where O₂ and CO₂ diffuse.",
+        context: "Single-cell-thick alveolar-capillary membranes minimize diffusion distance for rapid equilibration.",
+        question: "Which microscopic anatomical structures provide the vast, ultra-thin respiratory membrane where oxygen enters pulmonary blood and carbon dioxide exits?",
+        answer: "Alveoli",
+        distractors: [
+          "Cartilaginous tracheal rings",
+          "Pleural mediastinal sacs",
+          "Primary mainstem bronchi"
+        ]
       },
       {
         id: "inspiration-mechanics",
-        term: "Mechanics of Inspiration (Rest vs. Exercise)",
+        term: "Mechanics of Inspiration (Rest vs. Heavy Exercise)",
         system: "Respiratory",
-        definition: "An active process driven by contraction of the diaphragm and external intercostal muscles, expanding thoracic volume to lower lung pressure below atmospheric pressure.",
-        context: "During heavy exercise, accessory muscles (scalenes, sternocleidomastoid, pectoralis minor) assist to expand the chest further."
+        definition: "Always an active muscular process: diaphragm flattens and external intercostals lift the ribs to expand thoracic volume and drop intrapulmonary pressure below atmospheric pressure; scalenes, sternocleidomastoid, and pectoralis minor assist in heavy exercise.",
+        context: "Air flows inward down the pressure gradient whenever intrapulmonary pressure drops below ambient barometric pressure.",
+        question: "Why is inhalation considered an active energy-requiring process even at quiet rest, and which additional muscles join in during exhausting aerobic exercise?",
+        answer: "The diaphragm and external intercostals must contract at rest; scalenes, sternocleidomastoid, and pectoralis minor assist in heavy exercise",
+        distractors: [
+          "Elastic recoil pulls air in passively at rest; rectus abdominis and internal obliques pull air in during exercise",
+          "Smooth muscle in the alveoli actively pumps air inward; trapezius and latissimus dorsi take over at maximal effort",
+          "Internal intercostals expand the chest at rest; the diaphragm only activates above 85% V̇O₂max"
+        ]
       },
       {
         id: "expiration-mechanics",
-        term: "Mechanics of Expiration (Rest vs. Exercise)",
+        term: "Mechanics of Expiration (Rest vs. Heavy Exercise)",
         system: "Respiratory",
-        definition: "Passive elastic recoil of the lungs and thorax at rest, becoming an active process during exercise via contraction of the internal intercostal and abdominal muscles.",
-        context: "Active expiration speeds up air expulsion so higher breathing frequencies can be sustained during intense workouts."
+        definition: "At rest, exhalation is passive via elastic recoil of lung tissue and relaxation of inspiratory muscles; during heavy exercise, internal intercostals and abdominal muscles actively contract to force air out faster.",
+        context: "Active exhalation shortens breath duration so high ventilation rates can be maintained.",
+        question: "How does the muscular mechanism of breathing out change as a client transitions from quiet sitting to high-intensity interval sprints?",
+        answer: "Shifts from passive elastic lung recoil at rest to active contraction of internal intercostals and abdominal muscles",
+        distractors: [
+          "Shifts from active diaphragmatic contraction at rest to purely passive rib-cage relaxation during sprints",
+          "Remains 100% passive at all intensities because human lungs lack expiratory musculature",
+          "Relies on contraction of the sternocleidomastoid and scalenes to compress the abdominal cavity"
+        ]
+      },
+      {
+        id: "minute-ventilation",
+        term: "Minute Ventilation (V̇E)",
+        system: "Respiratory",
+        definition: "The total volume of air moved into or out of the lungs per minute, calculated as Tidal Volume × Breathing Frequency (V̇E = TV × f).",
+        context: "Rises from ~6–10 L/min at rest to over 100–150+ L/min during maximal exercise via increases in both depth (TV) and rate (f).",
+        question: "During steady-state jogging, a client breathes 30 times per minute with an average breath depth of 2.2 liters. What is their pulmonary minute ventilation?",
+        answer: "66 L/min",
+        distractors: [
+          "13.6 L/min",
+          "32.2 L/min",
+          "132 L/min"
+        ]
       },
       {
         id: "spirometry",
         term: "Spirometry",
         system: "Respiratory",
-        definition: "The most common pulmonary function test, measuring the volume and flow speed of inhaled and exhaled air to evaluate static lung volumes and diagnose disorders like asthma or COPD.",
-        context: "Compares client breathing volumes against normative values based on age, height, sex, and ethnicity."
+        definition: "A standard clinical pulmonary function test that measures inhaled/exhaled lung volumes and airflow velocity to screen for obstructive or restrictive lung conditions (e.g., asthma, COPD).",
+        context: "Evaluates client scores against predicted norms adjusted for age, height, sex, and ethnicity—note it cannot directly measure Residual Volume.",
+        question: "Which clinical assessment measures forced airflow rates and mobilized lung volumes to help diagnose conditions such as asthma or COPD?",
+        answer: "Spirometry",
+        distractors: [
+          "12-lead electrocardiography",
+          "Pulse oximetry plethysmography",
+          "Sphygmomanometry"
+        ]
       },
       {
         id: "tidal-volume",
         term: "Tidal Volume (TV)",
         system: "Respiratory",
-        definition: "The volume of air inhaled and exhaled during a single normal, unforced breath at rest.",
-        context: "Increases substantially during exercise as breathing becomes deeper."
+        definition: "The volume of air (~0.5 L at rest) inspired or expired during a single normal, unforced breath.",
+        context: "At low-to-moderate exercise intensities, ventilation increases primarily through deeper Tidal Volume before breathing rate spikes sharply.",
+        question: "What static lung volume term describes the ~500 mL of air moved in and out during a single quiet, unforced breath at rest?",
+        answer: "Tidal Volume (TV)",
+        distractors: [
+          "Vital Capacity (VC)",
+          "Residual Volume (RV)",
+          "Functional Residual Capacity (FRC)"
+        ]
       },
       {
         id: "vital-capacity",
         term: "Vital Capacity (VC)",
         system: "Respiratory",
-        definition: "The maximum volume of air that can be forcefully exhaled from the lungs following a maximal inhalation.",
-        context: "Equals Total Lung Capacity minus Residual Volume (VC = TLC − RV)."
+        definition: "The maximum volume of air that can be forcefully expelled from the lungs after taking the deepest possible inhalation (VC = TLC − RV).",
+        context: "Represents the total exchangeable air volume of the lungs.",
+        question: "A client inhales as deeply as humanly possible and then exhales every last bit of air they possibly can into a mouthpiece. Which lung capacity was just measured?",
+        answer: "Vital Capacity (VC)",
+        distractors: [
+          "Total Lung Capacity (TLC)",
+          "Functional Residual Capacity (FRC)",
+          "Residual Volume (RV)"
+        ]
       },
       {
         id: "total-lung-capacity",
         term: "Total Lung Capacity (TLC)",
         system: "Respiratory",
-        definition: "The entire volume of gas contained within a maximally inflated pulmonary system, equal to Vital Capacity plus Residual Volume.",
-        context: "Remains largely unchanged by aerobic training, though vital capacity may increase slightly."
+        definition: "The total volume of gas contained in the lungs at the peak of a maximal inhalation, equal to Vital Capacity plus Residual Volume (TLC = VC + RV).",
+        context: "Largely determined by body size/genetics and shows minimal change with endurance training.",
+        question: "Which equation accurately represents the entire volume of gas inside the lungs at the peak of a maximal inhalation?",
+        answer: "Vital Capacity + Residual Volume",
+        distractors: [
+          "Tidal Volume × Respiratory Rate",
+          "Vital Capacity − Functional Residual Capacity",
+          "Tidal Volume + Residual Volume"
+        ]
       },
       {
         id: "residual-volume",
         term: "Residual Volume (RV)",
         system: "Respiratory",
-        definition: "The volume of air remaining inside the lungs even after a person consciously exhales as forcefully and completely as possible.",
-        context: "Prevents the alveoli from collapsing completely between breaths and keeps pulmonary blood aerated."
+        definition: "The ~1.0–1.5 L of air that remains trapped inside the lungs even after the most forceful maximal exhalation possible.",
+        context: "Prevents alveolar collapse (atelectasis) and allows continuous gas exchange with blood between breaths.",
+        question: "Even after a client exhales as forcefully and completely as possible, roughly 1 liter or more of air remains in the lungs. What is this volume called, and why is it vital?",
+        answer: "Residual Volume; it prevents the alveoli from collapsing and keeps blood aerated between breaths",
+        distractors: [
+          "Anatomical Dead Space; it stores pure oxygen exclusively for sprint emergencies",
+          "Functional Residual Capacity; it increases to zero during maximal exercise",
+          "Expiratory Reserve Volume; it can be expelled only during a Valsalva maneuver"
+        ]
       },
       {
         id: "functional-residual-capacity",
         term: "Functional Residual Capacity (FRC)",
         system: "Respiratory",
-        definition: "The volume of air remaining in the lungs after a normal, passive exhalation at rest.",
-        context: "Serves as a buffer that prevents wild swings in blood O₂ and CO₂ levels between breaths."
+        definition: "The volume of air remaining in the lungs at the end of a normal, passive resting exhalation (Expiratory Reserve Volume + Residual Volume).",
+        context: "Stabilizes alveolar PO₂ and PCO₂ between breaths.",
+        question: "How does Functional Residual Capacity (FRC) differ from Residual Volume (RV)?",
+        answer: "FRC is the air left after a normal passive exhalation, whereas RV is the air left after a maximal forced exhalation",
+        distractors: [
+          "FRC is measured after a maximal inhalation, whereas RV is measured during sprint exercise",
+          "FRC equals Total Lung Capacity plus Tidal Volume, whereas RV equals zero at rest",
+          "FRC only includes air in the trachea, whereas RV only includes air in the nasal cavity"
+        ]
       },
       {
         id: "diffusion",
-        term: "Gas Diffusion & Concentration Gradients",
+        term: "Pulmonary & Tissue Gas Diffusion",
         system: "Respiratory",
-        definition: "The passive movement of gas molecules (O₂ and CO₂) across a membrane from an area of higher partial pressure (concentration) to an area of lower partial pressure.",
-        context: "Drives gas exchange at both the alveolar–capillary membrane and the systemic capillary–muscle membrane."
+        definition: "Passive movement of O₂ and CO₂ molecules across capillary membranes down their respective partial pressure gradients without requiring cellular ATP.",
+        context: "CO₂ diffuses ~20 times more readily across membranes than O₂, so even a small PCO₂ gradient (~46 vs. 40 mmHg) clears CO₂ rapidly.",
+        question: "What physical force drives oxygen from the alveoli into pulmonary blood and from systemic capillaries into skeletal muscle mitochondria?",
+        answer: "Passive diffusion from regions of higher partial pressure to regions of lower partial pressure",
+        distractors: [
+          "ATP-powered oxygen pumps embedded in the endothelial capillary wall",
+          "Osmotic water pull generated by plasma albumin concentration",
+          "Positive mechanical pressure created by closure of the epiglottis"
+        ]
       },
       {
         id: "alveolar-gas-gradients",
-        term: "Alveolar vs. Venous Partial Pressures (100 vs. 40 mmHg)",
+        term: "Alveolar vs. Venous Gas Pressures",
         system: "Respiratory",
-        definition: "Alveolar air has a PO₂ of ~100 mmHg (down from 159 mmHg inspired) and PCO₂ of ~40 mmHg, whereas incoming venous blood has a PO₂ of ~40 mmHg and PCO₂ of ~46 mmHg.",
-        context: "This 60 mmHg PO₂ gradient rapidly loads oxygen into pulmonary capillaries while CO₂ diffuses out into the alveoli."
+        definition: "Alveolar air maintains PO₂ ≈ 100 mmHg and PCO₂ ≈ 40 mmHg, whereas mixed venous blood arriving at the lungs has PO₂ ≈ 40 mmHg and PCO₂ ≈ 46 mmHg.",
+        context: "Creates a ~60 mmHg driving gradient for O₂ uptake into blood and a ~6 mmHg gradient for CO₂ elimination into alveoli.",
+        question: "Mixed venous blood entering the pulmonary capillaries from the right ventricle typically has which partial pressures compared to alveolar air?",
+        answer: "Venous PO₂ is ~40 mmHg (vs. ~100 mmHg alveolar) and venous PCO₂ is ~46 mmHg (vs. ~40 mmHg alveolar)",
+        distractors: [
+          "Venous PO₂ is ~100 mmHg (vs. ~159 mmHg alveolar) and venous PCO₂ is ~20 mmHg (vs. ~40 mmHg alveolar)",
+          "Venous PO₂ and PCO₂ are both 0 mmHg until blood reaches the left atrium",
+          "Venous PO₂ is ~74 mmHg and venous PCO₂ is ~100 mmHg at quiet rest"
+        ]
       },
       {
         id: "oxygen-uptake-vo2",
-        term: "Oxygen Uptake (V̇O₂) vs. Oxygen Consumption",
+        term: "Absolute vs. Relative Oxygen Uptake (V̇O₂)",
         system: "Respiratory",
-        definition: "V̇O₂ is the volume of oxygen taken up and used by the body's tissues per minute, typically measured at the mouth via a metabolic cart (whereas consumption refers to direct tissue measurement).",
-        context: "Can be expressed in absolute terms (mL O₂/min or L/min) or relative to body mass (mL·kg⁻¹·min⁻¹)."
+        definition: "Absolute V̇O₂ (L/min) measures total whole-body oxygen use per minute; Relative V̇O₂ (mL·kg⁻¹·min⁻¹) divides oxygen use by body mass in kilograms.",
+        context: "Relative V̇O₂ allows fair cardiorespiratory fitness comparisons between clients of different body weights in weight-bearing activities.",
+        question: "Why do personal trainers typically express a client's aerobic fitness in mL·kg⁻¹·min⁻¹ rather than L/min when comparing running endurance between two individuals?",
+        answer: "Dividing by body mass normalizes oxygen uptake for body size during weight-bearing movement",
+        distractors: [
+          "L/min only measures anaerobic glycolysis and ignores mitochondrial respiration",
+          "Relative units eliminate the influence of heart rate and stroke volume",
+          "Metabolic carts cannot calculate absolute liters of oxygen per minute"
+        ]
       },
       {
         id: "fick-equation",
-        term: "Fick Equation (V̇O₂ = Q̇ × a–v̄O₂ difference)",
+        term: "Fick Equation",
         system: "Respiratory",
-        definition: "The fundamental physiological equation defining oxygen uptake as the product of cardiac output and arteriovenous oxygen difference: V̇O₂ = (HR × SV) × a–v̄O₂.",
-        context: "Links central cardiovascular oxygen delivery (Q̇) with peripheral muscular oxygen extraction (a–v̄O₂)."
+        definition: "States that whole-body oxygen uptake equals Cardiac Output multiplied by the arteriovenous oxygen difference: V̇O₂ = Q̇ × (a–v̄O₂) = HR × SV × (a–v̄O₂).",
+        context: "Integrates central oxygen delivery (HR × SV) and peripheral oxygen extraction (a–v̄O₂).",
+        question: "According to the fundamental equation linking cardiovascular delivery and muscular oxygen extraction, which three physiological variables multiply together to determine V̇O₂?",
+        answer: "Heart Rate × Stroke Volume × Arteriovenous O₂ Difference",
+        distractors: [
+          "Tidal Volume × Breathing Frequency × Systolic Blood Pressure",
+          "Mean Arterial Pressure × Vital Capacity × Hemoglobin pH",
+          "End-Systolic Volume × Total Peripheral Resistance × Alveolar PO₂"
+        ]
       },
       {
         id: "a-vo2-difference",
         term: "Arteriovenous Oxygen Difference (a–v̄O₂ diff)",
         system: "Respiratory",
-        definition: "The difference between arterial oxygen content (~20 mL O₂/100 mL) and venous oxygen content, representing how much oxygen active tissues extract from the blood.",
-        context: "Rises from ~6 mL/100 mL at rest to ~10 mL at moderate intensity and ~16 mL during high-intensity exercise."
+        definition: "The difference in oxygen content between arterial blood (~20 mL O₂/100 mL) and mixed venous blood, rising from ~5–6 mL/100 mL at rest to ~15–16 mL/100 mL at maximal exercise.",
+        context: "Reflects peripheral oxygen extraction by mitochondria inside working skeletal muscle.",
+        question: "At rest, mixed venous blood returning to the heart still contains ~14–15 mL O₂ per 100 mL, whereas during maximal exercise it drops to ~4–5 mL O₂ per 100 mL. What does this widening gap represent?",
+        answer: "A nearly threefold increase in the arteriovenous oxygen difference due to greater O₂ extraction by working muscles",
+        distractors: [
+          "Failure of the lungs to oxygenate arterial blood during high-intensity exercise",
+          "Destruction of red blood cells inside compressed skeletal muscle capillaries",
+          "A leftward shift of the oxyhemoglobin curve inside hot muscle tissue"
+        ]
       },
       {
         id: "vo2max",
         term: "Maximal Oxygen Uptake (V̇O₂max)",
         system: "Respiratory",
-        definition: "The highest rate at which oxygen can be taken up, transported, and utilized by the body during maximal aerobic exercise (V̇O₂max = Q̇max × maximal a–v̄O₂).",
-        context: "The gold-standard measure of cardiorespiratory fitness; higher V̇O₂max strongly correlates with lower cardiovascular disease and mortality risk."
+        definition: "The physiological ceiling of oxygen uptake, transport, and utilization achieved during dynamic large-muscle exercise despite further increases in workload.",
+        context: "Widely regarded as the single best laboratory indicator of cardiorespiratory endurance.",
+        question: "During an incremental treadmill test, workload is increased by another stage, yet the client's oxygen uptake plateaus and no longer rises. What benchmark has been reached?",
+        answer: "Maximal oxygen uptake (V̇O₂max)—the ceiling of oxygen transport and utilization",
+        distractors: [
+          "Resting metabolic equivalent (1 MET) steady state",
+          "Functional residual ventilatory threshold",
+          "Parasympathetic vagal escape point"
+        ]
       },
       {
         id: "gxt",
         term: "Graded Exercise Test (GXT)",
         system: "Respiratory",
-        definition: "An incremental aerobic exercise test (e.g., on a treadmill or cycle ergometer) using a metabolic cart to directly measure V̇O₂max and monitor ECG/blood pressure responses.",
-        context: "Workloads increase in stages until volitional exhaustion or clinical termination criteria are reached."
+        definition: "A multi-stage protocol on a treadmill or ergometer with progressively increasing intensity used to directly measure V̇O₂max or screen clinical ECG/hemodynamic responses.",
+        context: "Continues until volitional exhaustion, a V̇O₂ plateau, or clinical safety stop criteria.",
+        question: "Which testing protocol uses stepwise increases in speed or grade—often paired with expired gas analysis and 12-lead ECG—to directly determine aerobic capacity?",
+        answer: "A Graded Exercise Test (GXT)",
+        distractors: [
+          "Static resting spirometry",
+          "1RM maximal strength testing",
+          "Orthostatic tilt-table blood pressure screening"
+        ]
       },
       {
         id: "vo2-norms",
-        term: "V̇O₂ Resting & Maximal Norms (3.5 vs. 35–45 vs. 80+)",
+        term: "Resting MET & V̇O₂max Normative Benchmarks",
         system: "Respiratory",
-        definition: "Resting V̇O₂ averages ~3.5 mL·kg⁻¹·min⁻¹ (1 MET); average adult V̇O₂max is ~35–45 mL·kg⁻¹·min⁻¹; clinical cardiopulmonary patients may be ≤20, and elite endurance athletes reach ≥80.",
-        context: "Knowing these benchmarks helps trainers interpret aerobic fitness test results accurately."
+        definition: "1 MET (quiet sitting rest) equals ~3.5 mL·kg⁻¹·min⁻¹; deconditioned/clinical cardiac patients may be ≤20, average healthy adults score ~35–45, and elite endurance athletes exceed 80 mL·kg⁻¹·min⁻¹.",
+        context: "Essential reference numbers for interpreting aerobic assessments on the NSCA-CPT exam.",
+        question: "Approximately what relative oxygen uptake defines 1 MET at quiet rest, and what V̇O₂max range is typical for an average healthy young adult?",
+        answer: "3.5 mL·kg⁻¹·min⁻¹ at rest (1 MET); ~35–45 mL·kg⁻¹·min⁻¹ for an average healthy adult",
+        distractors: [
+          "1.0 mL·kg⁻¹·min⁻¹ at rest (1 MET); ~15–20 mL·kg⁻¹·min⁻¹ for an average healthy adult",
+          "7.4 mL·kg⁻¹·min⁻¹ at rest (1 MET); ~60–70 mL·kg⁻¹·min⁻¹ for an average healthy adult",
+          "20.8 mL·kg⁻¹·min⁻¹ at rest (1 MET); ~80–95 mL·kg⁻¹·min⁻¹ for an average healthy adult"
+        ]
       },
       {
         id: "vo2max-training-adaptations",
-        term: "Aerobic Training Adaptations for V̇O₂max (+10–15%)",
+        term: "Central & Peripheral V̇O₂max Adaptations",
         system: "Respiratory",
-        definition: "Endurance training typically improves V̇O₂max by ~10%–15% via increased maximal Stroke Volume (central) and increased muscle capillary and mitochondrial density (peripheral).",
-        context: "Maximal heart rate does NOT typically increase with training; less-fit beginners achieve the largest percentage gains."
+        definition: "Chronic aerobic training typically increases V̇O₂max by ~10%–15% via higher maximal Stroke Volume (central) and greater capillary and mitochondrial density (peripheral), while HRmax stays unchanged or dips slightly.",
+        context: "Previously sedentary clients experience the largest percentage improvements in V̇O₂max.",
+        question: "After 16 weeks of structured aerobic endurance training, which physiological adaptations primarily account for a client's 12% improvement in V̇O₂max?",
+        answer: "Increased maximal stroke volume (central) and increased muscle capillary & mitochondrial density (peripheral), with no increase in HRmax",
+        distractors: [
+          "A 15% increase in maximal heart rate paired with a doubling of total lung capacity",
+          "Higher resting heart rate and reduced arteriovenous oxygen extraction in working muscles",
+          "Decreased end-diastolic ventricular volume and lower hemoglobin oxygen-carrying capacity"
+        ]
       }
     ];
 
@@ -1202,16 +1636,40 @@
       const selectedTerms = shuffled.slice(0, count);
 
       quizQuestions = selectedTerms.map(target => {
+        if (target.question && target.answer && Array.isArray(target.distractors)) {
+          const choiceObjects = [
+            { key: 'correct', label: target.answer, isCorrect: true },
+            ...target.distractors.map((d, idx) => ({
+              key: `d${idx}`,
+              label: d,
+              isCorrect: false
+            }))
+          ];
+          return {
+            target,
+            prompt: target.question,
+            options: shuffleArray(choiceObjects)
+          };
+        }
+
         const sameSystem = VOCAB_DATA.filter(v => v.id !== target.id && v.system === target.system);
         const otherSystems = VOCAB_DATA.filter(v => v.id !== target.id && v.system !== target.system);
-        const distractors = [
+        const fallbackDistractors = [
           ...shuffleArray(sameSystem).slice(0, 3),
           ...shuffleArray(otherSystems)
         ].slice(0, 3);
 
-        const options = shuffleArray([target, ...distractors]);
+        const options = shuffleArray([
+          { key: 'correct', label: target.term, isCorrect: true },
+          ...fallbackDistractors.map((d, idx) => ({
+            key: `d${idx}`,
+            label: d.term,
+            isCorrect: false
+          }))
+        ]);
         return {
           target,
+          prompt: target.definition,
           options
         };
       });
@@ -1243,7 +1701,8 @@
       document.getElementById('q-progress-bar').style.width = `${((currentQIndex + 1) / total) * 100}%`;
 
       document.getElementById('q-system-badge').textContent = `${q.target.system} System`;
-      document.getElementById('q-prompt').textContent = q.target.definition;
+      document.getElementById('q-type-label').textContent = 'NSCA-CPT Exam Question';
+      document.getElementById('q-prompt').textContent = q.prompt;
 
       const fb = document.getElementById('q-feedback');
       fb.classList.add('hidden');
@@ -1256,25 +1715,25 @@
       q.options.forEach((opt, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.dataset.id = opt.id;
-        btn.onclick = () => selectAnswer(opt.id);
-        btn.className = 'option-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 hover:border-nsca-500 hover:bg-nsca-500/5 transition-all flex items-center gap-3.5 group';
+        btn.dataset.key = opt.key;
+        btn.onclick = () => selectAnswer(opt.key);
+        btn.className = 'option-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 hover:border-nsca-500 hover:bg-nsca-500/5 transition-all flex items-center gap-3.5 group cursor-pointer';
         btn.innerHTML = `
           <span class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 group-hover:border-nsca-500 flex items-center justify-center text-xs font-bold shrink-0">
             ${letters[idx]}
           </span>
-          <span class="font-semibold text-sm sm:text-base">${opt.term}</span>
+          <span class="font-semibold text-sm sm:text-base">${opt.label}</span>
         `;
         optionsContainer.appendChild(btn);
       });
     }
 
-    function selectAnswer(selectedId) {
+    function selectAnswer(selectedKey) {
       if (answeredCurrent) return;
       answeredCurrent = true;
 
       const q = quizQuestions[currentQIndex];
-      const isCorrect = selectedId === q.target.id;
+      const isCorrect = selectedKey === 'correct';
 
       systemStats[q.target.system].total++;
       if (isCorrect) {
@@ -1291,11 +1750,11 @@
 
       document.querySelectorAll('.option-btn').forEach(btn => {
         btn.disabled = true;
-        const id = btn.dataset.id;
-        if (id === q.target.id) {
+        const key = btn.dataset.key;
+        if (key === 'correct') {
           btn.classList.remove('border-slate-200', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/50');
           btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300');
-        } else if (id === selectedId && !isCorrect) {
+        } else if (key === selectedKey && !isCorrect) {
           btn.classList.remove('border-slate-200', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/50');
           btn.classList.add('border-rose-500', 'bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
         } else {
@@ -1314,10 +1773,10 @@
         fbTitle.className = 'font-bold text-base text-emerald-600 dark:text-emerald-400';
       } else {
         fb.classList.add('border-rose-500/40', 'bg-rose-500/10');
-        fbTitle.textContent = `Not quite — Correct answer: ${q.target.term}`;
+        fbTitle.textContent = `Not quite — Concept: ${q.target.term}`;
         fbTitle.className = 'font-bold text-base text-rose-600 dark:text-rose-400';
       }
-      fbText.textContent = q.target.context;
+      fbText.textContent = `${q.target.definition} ${q.target.context}`;
 
       updateQuizMasterToggleBtn();
 
@@ -1460,13 +1919,14 @@
         missedList.innerHTML = '';
         missedQuestions.forEach(item => {
           const div = document.createElement('div');
-          div.className = 'p-3.5 rounded-xl bg-rose-500/5 border border-rose-500/20 text-sm';
+          div.className = 'p-3.5 rounded-xl bg-rose-500/5 border border-rose-500/20 text-sm space-y-1';
           div.innerHTML = `
             <div class="flex items-center justify-between gap-2">
               <span class="font-bold text-rose-600 dark:text-rose-400">${item.term}</span>
               <span class="text-xs px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.system}</span>
             </div>
-            <p class="text-slate-600 dark:text-slate-300 mt-1 text-xs sm:text-sm">${item.definition}</p>
+            ${item.answer ? `<p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Answer: ${item.answer}</p>` : ''}
+            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm">${item.definition}</p>
           `;
           missedList.appendChild(div);
         });
