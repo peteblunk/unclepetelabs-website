@@ -16,11 +16,6 @@ export const metadata: Metadata = {
 };
 
 export default async function FlashcardMixerPage() {
-  const authenticated = await isStudySessionAuthenticated();
-  if (!authenticated) {
-    redirect('/study');
-  }
-
   const [decks, allDocs] = await Promise.all([
     loadAllChapterFlashcardDecks(),
     listStudyDocuments(),

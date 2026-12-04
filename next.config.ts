@@ -3,6 +3,8 @@ import type {NextConfig} from 'next';
 const nextConfig: NextConfig = {
   /* config options here */
   outputFileTracingIncludes: {
+    '/akh/study-guides': ['./study/**/*'],
+    '/educational-platforms': ['./study/**/*'],
     '/study': ['./study/**/*'],
     '/study/flashcards': ['./study/**/*'],
     '/study/spiral': ['./study/**/*'],

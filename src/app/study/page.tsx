@@ -12,18 +12,18 @@ import {
 } from '@/lib/study-vault/study-catalog';
 
 export const metadata: Metadata = {
-  title: 'Per-Ankh Study Vault | Uncle Pete Labs',
-  robots: {
-    index: false,
-    follow: false,
-  },
+  title: 'NSCA-CPT Mastery Vault | Per-medjat | Uncle Pete Labs',
+  description:
+    'Per-medjat NSCA-CPT Certification Mastery Vault — 18-week schedule, 85% progression gates, cumulative spiral review, and 3D flashcards.',
 };
 
 export default async function StudyVaultPage() {
-  const authenticated = await isStudySessionAuthenticated();
+  const authenticated = true;
   const pinLength = getConfiguredPinLength();
-  const documents = authenticated ? await listStudyDocuments() : [];
-  const chapterLabs = authenticated ? await listAllChapterLabEntries() : [];
+  const [documents, chapterLabs] = await Promise.all([
+    listStudyDocuments(),
+    listAllChapterLabEntries(),
+  ]);
 
   return (
     <div className="min-h-screen bg-[#04070d] text-white flex flex-col relative overflow-x-hidden">

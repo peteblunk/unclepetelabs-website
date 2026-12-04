@@ -24,11 +24,6 @@ export default async function ChapterLabPage({
   params,
   searchParams,
 }: ChapterLabPageProps) {
-  const authenticated = await isStudySessionAuthenticated();
-  if (!authenticated) {
-    redirect('/study');
-  }
-
   const [{ chapterId }, resolvedSearch] = await Promise.all([params, searchParams]);
   const decodedId = decodeURIComponent(chapterId).toLowerCase();
   const blueprint = getChapterLabBlueprint(decodedId);

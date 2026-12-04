@@ -21,11 +21,6 @@ interface SpiralReviewPageProps {
 }
 
 export default async function SpiralReviewPage({ searchParams }: SpiralReviewPageProps) {
-  const authenticated = await isStudySessionAuthenticated();
-  if (!authenticated) {
-    redirect('/study');
-  }
-
   const [{ units, decks }, allDocs, resolvedSearch] = await Promise.all([
     loadCurriculumOutlineAndDecks(),
     listStudyDocuments(),

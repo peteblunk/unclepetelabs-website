@@ -5,10 +5,10 @@
 - **Hosting & CI/CD:** GitHub (`peteblunk/unclepetelabs-website`) with automatic Vercel production (`master`) and preview branch deployments.
 - **Architecture Standards:** Rule of Ptah Part VI (logic separated into hooks/services away from `.tsx` view bodies) and shared global CSS classes (`src/app/globals.css`) with zero inline `style` attributes.
 - **Core Modules Live:**
-  - Public Landing Experience (`Hero`, `About`, `Services`, `FAQ`, `Contact`, `Creations` subpages)
-  - `Project Akh` Suite (`/akh`, `/akh/bond-project` Per-hedj US Treasury telemetry, `/akh/international`, `/akh/per-ankh` knowledge base)
-  - `USGS` Stream & Reservoir Live Data view (`/usgs`)
-  - **Per-Ankh Study Vault (`/study`)**: Server-verified `httpOnly` HMAC session PIN gate (`0510`), Master Study Schedule, Ch. 1–2 Mastery Labs, Multi-Chapter Flashcard Mixer (`/study/flashcards`), and Cumulative Spiral Review & 85% Pre-Chapter Unlock Lab (`/study/spiral`).
+  - **Public Landing Experience** (`Hero`, `About`, `Services`, `FAQ`, `Contact`, `Educational Platforms` portfolio case study, and always-visible Cyber-Egyptian desktop/mobile Hamburger drawer)
+  - **`Project Akh` Dual-Chamber Suite (`/akh`)**:
+    - **Chamber 01 — `Per-hedj`** (`/akh/bond-project`, `/akh/international`, `/akh/per-ankh` bond lexicon)
+    - **Chamber 02 — `Per-medjat: Custom Study Guides`** (`/akh/study-guides` multi-curriculum catalog + live NSCA-CPT Mastery Vault at `/study`, `/study/spiral`, `/study/flashcards`)
 
 ## 2. Active & Upcoming Prioritized Worklist
 - [x] Clone `peteblunk/unclepetelabs-website`, establish living `ROADMAP.md`, and build server-checked Cyber PIN auth (`/api/study/auth` + `/api/study/doc/[slug]`) with 3-click Scarab Easter Egg trigger.

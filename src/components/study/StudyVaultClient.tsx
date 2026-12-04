@@ -120,10 +120,10 @@ export default function StudyVaultClient({
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-[#33ff33] uppercase tracking-[0.2em] mb-2">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>RESTRICTED SCRIBE ARCHIVE // ALL 26 UNITS WIRED</span>
+            <span>PROJECT AKH // PER-MEDJAT // ALL 26 UNITS WIRED</span>
           </div>
           <h1 className="font-headline text-3xl sm:text-4xl font-bold tracking-wider text-[#00ffff]">
-            PER-ANKH STUDY VAULT
+            NSCA-CPT STUDY VAULT
           </h1>
           <p className="font-mono text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl">
             Master Study Schedule &amp; 26 Chapter Mastery Labs ({liveCount} live, {stagedLabs.length}{' '}
@@ -133,23 +133,20 @@ export default function StudyVaultClient({
           </p>
         </div>
 
-        <div className="flex items-center gap-3 font-mono">
+        <div className="flex flex-wrap items-center gap-3 font-mono">
+          <Link
+            href="/akh/study-guides"
+            className="cyber-keypad-btn px-3.5 py-2 rounded-sm text-xs uppercase tracking-widest text-[#ffaa00] border-[#ffaa00]/45 flex items-center gap-1.5"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            PER-MEDJAT GUIDES
+          </Link>
           <Link
             href="/"
             className="cyber-keypad-btn px-3.5 py-2 rounded-sm text-xs uppercase tracking-widest flex items-center gap-1.5"
           >
-            <ChevronLeft className="h-3.5 w-3.5" />
             MAIN SITE
           </Link>
-          <button
-            type="button"
-            disabled={locking}
-            onClick={handleLockVault}
-            className="cyber-keypad-btn px-3.5 py-2 rounded-sm text-xs uppercase tracking-widest text-[#ffaa00] border-[#ffaa00]/40 flex items-center gap-1.5"
-          >
-            <Lock className="h-3.5 w-3.5" />
-            {locking ? 'SEALING...' : 'LOCK VAULT'}
-          </button>
         </div>
       </div>
 

@@ -26,11 +26,6 @@ export default async function StudyDocumentViewerPage({
   params,
   searchParams,
 }: StudyViewerPageProps) {
-  const authenticated = await isStudySessionAuthenticated();
-  if (!authenticated) {
-    redirect('/study');
-  }
-
   const [{ slug }, resolvedSearch] = await Promise.all([params, searchParams]);
   const decodedSlug = decodeURIComponent(slug);
   const resolved = await resolveStudyDocumentFile(decodedSlug);
