@@ -7,13 +7,7 @@ interface RouteContext {
   params: Promise<{ slug: string }>;
 }
 
-export async function GET(request: Request, context: RouteContext) {
-  const authenticated = await isStudySessionAuthenticated();
-  if (!authenticated) {
-    const redirectUrl = new URL('/study', request.url);
-    return NextResponse.redirect(redirectUrl, { status: 302 });
-  }
-
+export async function GET(_request: Request, context: RouteContext) {
   const { slug } = await context.params;
   const resolved = await resolveStudyDocumentFile(slug);
 
