@@ -904,13 +904,12 @@
 
     const CHAPTER_QUIZZES = {};
     DEFAULT_CURRICULUM.forEach(ch => {
-      const isCh1 = ch.id === 'ch1';
-      const isCh2 = ch.id === 'ch2';
       const standaloneMap = {
         ch1: 'nsca_cpt_chapter_1_vocabulary_quiz_flashcards.html',
-        ch2: 'nsca_cpt_chapter_2_vocabulary_quiz_flashcards.html'
+        ch2: 'nsca_cpt_chapter_2_vocabulary_quiz_flashcards.html',
+        ch3: 'nsca_cpt_chapter_3_bioenergetics_study_suite.html'
       };
-      const countMap = { ch1: 71, ch2: 58 };
+      const countMap = { ch1: 71, ch2: 59, ch3: 50 };
       const slug = standaloneMap[ch.id] || null;
 
       CHAPTER_QUIZZES[ch.id] = {
@@ -918,7 +917,7 @@
         chapterLabel: ch.number,
         label: `${ch.number} Quiz & Flashcards`,
         requiredPct: 85,
-        hasQuestions: isCh1 || isCh2,
+        hasQuestions: Boolean(slug),
         questionCount: countMap[ch.id] || 0,
         standaloneSlug: slug,
         viewerHref: slug ? `/study/${slug}` : `/study/lab/${ch.id}`

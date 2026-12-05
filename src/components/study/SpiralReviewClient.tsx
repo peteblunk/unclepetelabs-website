@@ -341,7 +341,7 @@ export default function SpiralReviewClient({
                       key={d.chapterId}
                       className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200"
                     >
-                      {d.numberLabel}: {d.cards.length} items
+                      {d.numberLabel}: {(d.quizItems ?? d.cards).length} items
                     </span>
                   ))}
                 </div>
@@ -475,7 +475,7 @@ export default function SpiralReviewClient({
                         key={d.chapterId}
                         className="px-3 py-1.5 rounded-xl bg-slate-900 border border-teal-500/30 text-xs font-bold text-teal-300"
                       >
-                        ✓ {d.numberLabel}: {d.title} ({d.cards.length})
+                        ✓ {d.numberLabel}: {d.title} ({(d.quizItems ?? d.cards).length})
                       </span>
                     ))}
                   </div>

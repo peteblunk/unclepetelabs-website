@@ -32,7 +32,7 @@ export default async function SpiralReviewPage({ searchParams }: SpiralReviewPag
     ? decodeURIComponent(resolvedSearch.target).toLowerCase()
     : undefined;
 
-  const totalItems = decks.reduce((acc, d) => acc + d.cards.length, 0);
+  const totalItems = decks.reduce((acc, d) => acc + (d.quizItems ?? d.cards).length, 0);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#04070d]">

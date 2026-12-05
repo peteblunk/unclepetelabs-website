@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSCA-CPT Ch. 3 Study Suite | Bioenergetics &amp; Metabolism</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            nsca: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+              950: '#042f2e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    @keyframes popIn {
+      0% { transform: scale(0.97); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-nsca-500 to-nsca-700 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-nsca-700/20">
+          CH 3
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">NSCA-CPT Bioenergetics Suite</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-nsca-500/15 text-nsca-600 dark:text-nsca-400 border border-nsca-500/30">
+              3rd Ed.
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">ATP, Phosphagen, Glycolysis, Oxidative &amp; O&#8322; Kinetics</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Theme Toggle -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="goToStudySchedule()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+          &larr; Study Schedule
+        </button>
+
+        <button type="button" onclick="goToSpiralReview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-500/10 hover:bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30 transition-colors cursor-pointer">
+          &#8635; Spiral &amp; Gate
+        </button>
+
+        <button type="button" onclick="goToFlashcardMixer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer">
+          &#8644; Mix Chapters
+        </button>
+
+        <nav class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="tablist">
+          <button id="tab-quiz" onclick="switchMode('quiz')" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-nsca-600 text-white shadow-sm">
+            Exam-Style Quiz
+          </button>
+          <button id="tab-flashcards" onclick="switchMode('flashcards')" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            Flashcards
+          </button>
+          <button id="tab-reference" onclick="switchMode('reference')" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            Reference &amp; Tables
+          </button>
+        </nav>
+
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-nsca-500 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Dual Mastery Overview Bar + 85% Pass Gate Strip -->
+    <div class="mb-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-semibold uppercase tracking-wider text-slate-400">Exam Bank Mastery</span>
+            <span id="quiz-mastered-badge" class="font-bold text-nsca-600 dark:text-nsca-400">0 / 50 Mastered (0%)</span>
+          </div>
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+            <div id="quiz-mastery-bar" class="bg-gradient-to-r from-nsca-500 to-emerald-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1.5 gap-2">
+            <span class="font-semibold uppercase tracking-wider text-slate-400">Flashcard Deck Mastery</span>
+            <div class="flex items-center gap-2">
+              <span id="fc-mastered-badge" class="font-bold text-teal-600 dark:text-teal-400">0 / 60 Mastered (0%)</span>
+              <span id="fc-review-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">&#9733; 0 Extra Review</span>
+            </div>
+          </div>
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+            <div id="fc-mastery-bar" class="bg-gradient-to-r from-teal-500 to-cyan-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="gate-status-banner" class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="gate-status-text" class="font-semibold text-slate-600 dark:text-slate-300">
+          Chapter 3 Mastery Gate: Score <strong class="text-nsca-600 dark:text-nsca-400">85%+</strong> on an Exam Quiz to complete Ch. 3 &amp; unlock Ch. 4&rsquo;s Cumulative Gate (unlimited retakes).
+        </span>
+        <span id="gate-status-pill" class="px-2.5 py-1 rounded-full font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+          85%+ Required
+        </span>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: EXAM-STYLE QUIZ ==================== -->
+    <section id="view-quiz" class="space-y-6">
+
+      <!-- Quiz Setup -->
+      <div id="quiz-setup" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm animate-pop">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h2 class="text-xl font-bold">Configure Chapter 3 Exam-Style Quiz</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Scenario-driven, non-cued questions modeled after NSCA-CPT item-writing standards.</p>
+          </div>
+          <span id="available-q-pill" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            50 Questions Available
+          </span>
+        </div>
+
+        <!-- Sub-Topic Filter -->
+        <div class="mb-6">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+            1. Select Bioenergetics Sub-Topic
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="setQuizTopic('All')" data-topic="All" class="topic-btn p-3.5 rounded-xl border text-left transition-all border-nsca-500 bg-nsca-500/10 text-nsca-600 dark:text-nsca-400 font-semibold text-sm">
+              <div>All Topics</div>
+              <div class="text-xs opacity-75 font-normal mt-0.5" id="qcount-All">50 questions</div>
+            </button>
+            <button type="button" onclick="setQuizTopic('Foundations & ATP')" data-topic="Foundations & ATP" class="topic-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+              <div class="font-semibold">Foundations &amp; ATP</div>
+              <div class="text-xs text-slate-500 mt-0.5" id="qcount-Foundations & ATP">8 questions</div>
+            </button>
+            <button type="button" onclick="setQuizTopic('Phosphagen System')" data-topic="Phosphagen System" class="topic-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+              <div class="font-semibold">Phosphagen System</div>
+              <div class="text-xs text-slate-500 mt-0.5" id="qcount-Phosphagen System">8 questions</div>
+            </button>
+            <button type="button" onclick="setQuizTopic('Glycolysis & Lactate')" data-topic="Glycolysis & Lactate" class="topic-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+              <div class="font-semibold">Glycolysis &amp; Lactate</div>
+              <div class="text-xs text-slate-500 mt-0.5" id="qcount-Glycolysis & Lactate">12 questions</div>
+            </button>
+            <button type="button" onclick="setQuizTopic('Oxidative System & Substrates')" data-topic="Oxidative System & Substrates" class="topic-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+              <div class="font-semibold">Oxidative &amp; Substrates</div>
+              <div class="text-xs text-slate-500 mt-0.5" id="qcount-Oxidative System & Substrates">12 questions</div>
+            </button>
+            <button type="button" onclick="setQuizTopic('Practical Application & O2 Kinetics')" data-topic="Practical Application & O2 Kinetics" class="topic-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+              <div class="font-semibold">Practical &amp; O&#8322; Kinetics</div>
+              <div class="text-xs text-slate-500 mt-0.5" id="qcount-Practical Application & O2 Kinetics">10 questions</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Length & Unmastered Toggle -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+              2. Quiz Length
+            </label>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" onclick="setQuizLength(10)" data-len="10" class="len-btn p-3 rounded-xl border border-nsca-500 bg-nsca-500/10 text-nsca-600 dark:text-nsca-400 font-semibold text-sm text-center transition-all">
+                10
+              </button>
+              <button type="button" onclick="setQuizLength(20)" data-len="20" class="len-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-sm text-center transition-all">
+                20
+              </button>
+              <button type="button" onclick="setQuizLength(35)" data-len="35" class="len-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-sm text-center transition-all">
+                35
+              </button>
+              <button type="button" onclick="setQuizLength('ALL')" data-len="ALL" class="len-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-sm text-center transition-all">
+                All 50
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+              3. Question Filter
+            </label>
+            <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+              <div>
+                <div class="text-sm font-semibold">Unmastered Only</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Skip questions already marked mastered</div>
+              </div>
+              <button id="unmastered-toggle-btn" type="button" role="switch" aria-checked="false" onclick="toggleUnmasteredOnly()" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 dark:bg-slate-700 transition-colors duration-200 ease-in-out focus:outline-none">
+                <span id="unmastered-toggle-knob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="startQuiz()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-nsca-600 to-nsca-700 hover:from-nsca-500 hover:to-nsca-600 text-white font-bold text-base shadow-lg shadow-nsca-700/25 transition-all active:scale-[0.99]">
+          Start Chapter 3 Exam Quiz &rarr;
+        </button>
+      </div>
+
+      <!-- Active Quiz Card -->
+      <div id="quiz-active" class="hidden space-y-5">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="quitQuiz()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 transition-colors">
+              &larr; Exit
+            </button>
+            <span id="q-counter" class="text-sm font-bold">Question 1 of 10</span>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs sm:text-sm font-semibold">
+            <span class="text-emerald-600 dark:text-emerald-400">Score: <span id="q-score">0</span></span>
+            <span class="text-amber-600 dark:text-amber-400">Streak: <span id="q-streak">0</span>&#128293;</span>
+          </div>
+        </div>
+
+        <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+          <div id="q-progress-bar" class="bg-nsca-500 h-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <div id="question-card" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm animate-pop">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span id="q-topic-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-nsca-500/15 text-nsca-600 dark:text-nsca-400">
+              Phosphagen System
+            </span>
+            <span id="q-id-label" class="text-xs text-slate-400 font-mono">Q-01</span>
+          </div>
+
+          <p id="q-stem" class="text-base sm:text-lg font-semibold leading-relaxed text-slate-900 dark:text-white mb-6">
+            Loading question...
+          </p>
+
+          <div id="q-options" class="space-y-3"></div>
+
+          <!-- Detailed Rationale Banner -->
+          <div id="q-feedback" class="hidden mt-6 p-4 sm:p-5 rounded-xl border text-sm leading-relaxed space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="q-feedback-title" class="font-bold text-base">Correct!</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="q-review-toggle" type="button" onclick="toggleCurrentQuestionExtraReview()" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer">
+                  + Extra Review
+                </button>
+                <button id="q-master-toggle" type="button" onclick="toggleCurrentQuestionMastered()" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer">
+                  + Mark Mastered
+                </button>
+              </div>
+            </div>
+            <p id="q-feedback-rationale" class="text-slate-700 dark:text-slate-200"></p>
+            <p id="q-feedback-distractors" class="text-xs text-slate-600 dark:text-slate-400 pt-1 border-t border-slate-200/60 dark:border-slate-700/60"></p>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button id="q-next-btn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-6 py-3 rounded-xl bg-nsca-600 hover:bg-nsca-500 text-white font-bold text-sm shadow-md transition-all">
+              Next Question &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Results Summary -->
+      <div id="quiz-summary" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm animate-pop space-y-6">
+        <div class="text-center max-w-lg mx-auto space-y-2">
+          <div id="summary-badge" class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-nsca-500/15 text-nsca-600 dark:text-nsca-400 text-3xl font-extrabold mb-1 border border-nsca-500/30">
+            90%
+          </div>
+          <h2 id="summary-title" class="text-2xl font-extrabold">Exam Practice Complete!</h2>
+          <p id="summary-subtitle" class="text-sm text-slate-500 dark:text-slate-400">You answered 9 out of 10 correctly.</p>
+          <div id="summary-gate-banner" class="mt-3 p-3.5 rounded-xl border text-xs sm:text-sm font-semibold"></div>
+        </div>
+
+        <!-- Domain Breakdown -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Performance by Sub-Topic</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="summary-breakdown"></div>
+        </div>
+
+        <!-- Missed Questions Review -->
+        <div id="missed-section" class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-rose-500">Missed Questions &amp; Rationales</h3>
+          <div id="missed-list" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
+          <button id="continue-schedule-btn" type="button" onclick="goToStudySchedule()" class="hidden flex-1 py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+            &#10003; Passed! Return to Schedule &amp; Move On &rarr;
+          </button>
+          <button id="retry-missed-btn" type="button" onclick="retryMissedQuestions()" class="hidden flex-1 py-3 px-5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition-all cursor-pointer">
+            Retry Missed Questions (<span id="missed-count-btn">0</span>)
+          </button>
+          <button type="button" onclick="resetQuizToSetup()" class="flex-1 py-3 px-5 rounded-xl bg-nsca-600 hover:bg-nsca-500 text-white font-bold text-sm transition-all cursor-pointer">
+            Retake / New Quiz (Unlimited)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ACTIVE RECALL FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden space-y-6">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="fc-category-filter" onchange="filterFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
+            <option value="All">All Categories (60)</option>
+            <option value="Foundations & ATP">Foundations &amp; ATP (8)</option>
+            <option value="Phosphagen System">Phosphagen System (8)</option>
+            <option value="Glycolysis & Lactate">Glycolysis &amp; Lactate (16)</option>
+            <option value="Oxidative System">Oxidative System (12)</option>
+            <option value="Rankings & Substrates">Rankings &amp; Substrates (9)</option>
+            <option value="O2 Kinetics & Specificity">O&#8322; Kinetics &amp; Specificity (7)</option>
+          </select>
+
+          <select id="fc-status-filter" onchange="filterFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
+            <option value="all">All Cards</option>
+            <option value="needs_work">Needs Work (Unmastered + Extra Review)</option>
+            <option value="extra_review">&#9733; Marked for Extra Review Only</option>
+            <option value="unmastered">Unmastered Only</option>
+            <option value="mastered">&#10003; Mastered Only</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="goToFlashcardMixer()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer">
+            &#8644; Mix All Chapters
+          </button>
+          <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+            &#128256; Shuffle
+          </button>
+          <span id="fc-counter" class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 px-2">1 / 60</span>
+        </div>
+      </div>
+
+      <div id="fc-empty-state" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center">
+        <p class="text-lg font-bold mb-2">No flashcards match this filter!</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Reset the status filter to keep studying.</p>
+        <button onclick="document.getElementById('fc-status-filter').value='all'; filterFlashcards();" class="px-4 py-2 rounded-xl bg-nsca-600 text-white text-sm font-semibold">
+          Show All Cards
+        </button>
+      </div>
+
+      <!-- 3D Flip Stage -->
+      <div id="fc-stage" class="perspective-1000">
+        <div id="fc-card" onclick="flipCard()" class="relative w-full min-h-[340px] sm:min-h-[380px] cursor-pointer transition-transform duration-500 transform-style-3d">
+          
+          <!-- Front -->
+          <div class="absolute inset-0 backface-hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-nsca-500/60 p-6 sm:p-10 flex flex-col justify-between shadow-lg transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-front-cat" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-nsca-500/15 text-nsca-600 dark:text-nsca-400">
+                Phosphagen System
+              </span>
+              <span id="fc-front-status" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
+                Needs Review
+              </span>
+            </div>
+
+            <div class="text-center my-auto py-6">
+              <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-3">Bioenergetics Concept / Enzyme / Rule</div>
+              <h3 id="fc-term" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">
+                Creatine Kinase
+              </h3>
+            </div>
+
+            <div class="text-center text-xs text-slate-400 font-medium">
+              Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">Space</kbd> to flip &bull; <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">&larr;</kbd>/<kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">&rarr;</kbd> to navigate
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-slate-900 text-white border-2 border-nsca-500 p-6 sm:p-10 flex flex-col justify-between shadow-xl">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-back-term" class="text-sm font-bold text-nsca-400">Creatine Kinase</span>
+              <span id="fc-back-cat" class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Phosphagen System</span>
+            </div>
+
+            <div class="my-auto py-4 space-y-4">
+              <p id="fc-definition" class="text-base sm:text-lg font-medium leading-relaxed text-slate-100"></p>
+              <div class="p-3.5 rounded-xl bg-nsca-950/70 border border-nsca-700/40 text-xs sm:text-sm text-nsca-200 leading-relaxed">
+                <span class="font-bold text-nsca-400">Training &amp; Exam Application:</span>
+                <span id="fc-context"></span>
+              </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-400">
+              Press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono">Space</kbd> to flip back
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="fc-controls" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button onclick="prevCard()" class="py-3.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500 font-bold text-sm transition-all cursor-pointer">
+          &larr; Prev
+        </button>
+
+        <button id="fc-review-btn" onclick="toggleFlashcardExtraReview()" class="py-3.5 px-4 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+          &#9733; Extra Review
+        </button>
+
+        <button id="fc-master-btn" onclick="toggleFlashcardMastered()" class="py-3.5 px-4 rounded-xl bg-emerald-600/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+          &#10003; Mark Mastered
+        </button>
+
+        <button onclick="nextCard()" class="py-3.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500 font-bold text-sm transition-all cursor-pointer">
+          Next &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: REFERENCE & TABLES ==================== -->
+    <section id="view-reference" class="hidden space-y-6">
+
+      <!-- Quick-Glance Reference Matrices -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- Matrix 1: Rate vs Capacity (Table 3.3) -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-nsca-600 dark:text-nsca-400">Table 3.3 &bull; Rate vs. Capacity Matrix</h3>
+            <span class="text-xs text-slate-400">1 = Highest, 5 = Lowest</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-400">
+                  <th class="py-2 pr-2 font-semibold">Energy Pathway</th>
+                  <th class="py-2 px-2 font-semibold text-center">ATP Rate</th>
+                  <th class="py-2 pl-2 font-semibold text-center">ATP Capacity</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                <tr>
+                  <td class="py-2 pr-2 font-semibold">Phosphagen</td>
+                  <td class="py-2 px-2 text-center font-bold text-emerald-500">1 (Fastest)</td>
+                  <td class="py-2 pl-2 text-center font-bold text-rose-400">5 (Least)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-semibold">Fast Glycolysis</td>
+                  <td class="py-2 px-2 text-center font-semibold">2</td>
+                  <td class="py-2 pl-2 text-center font-semibold">4</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-semibold">Slow Glycolysis</td>
+                  <td class="py-2 px-2 text-center font-semibold">3</td>
+                  <td class="py-2 pl-2 text-center font-semibold">3</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-semibold">Carbohydrate Oxidation</td>
+                  <td class="py-2 px-2 text-center font-semibold">4</td>
+                  <td class="py-2 pl-2 text-center font-semibold">2</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-semibold">Fat &amp; Protein Oxidation</td>
+                  <td class="py-2 px-2 text-center font-bold text-rose-400">5 (Slowest)</td>
+                  <td class="py-2 pl-2 text-center font-bold text-emerald-500">1 (Greatest)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Matrix 2: Event Duration & Primary System (Table 3.4) -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-nsca-600 dark:text-nsca-400">Table 3.4 &bull; Event Duration &amp; System</h3>
+            <span class="text-xs text-slate-400">Maximal Effort</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-400">
+                  <th class="py-2 pr-2 font-semibold">Duration</th>
+                  <th class="py-2 px-2 font-semibold">Intensity</th>
+                  <th class="py-2 pl-2 font-semibold">Primary System(s)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                <tr>
+                  <td class="py-2 pr-2 font-mono text-xs font-bold">0 – 6 s</td>
+                  <td class="py-2 px-2">Very intense</td>
+                  <td class="py-2 pl-2 font-semibold text-nsca-600 dark:text-nsca-400">Phosphagen</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-mono text-xs font-bold">6 – 30 s</td>
+                  <td class="py-2 px-2">Intense</td>
+                  <td class="py-2 pl-2 font-semibold">Phosphagen &amp; fast glycolysis</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-mono text-xs font-bold">30 s – 2 min</td>
+                  <td class="py-2 px-2">Heavy</td>
+                  <td class="py-2 pl-2 font-semibold">Fast glycolysis</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-mono text-xs font-bold">2 – 3 min</td>
+                  <td class="py-2 px-2">Moderate</td>
+                  <td class="py-2 pl-2 font-semibold">Fast glycolysis &amp; oxidative</td>
+                </tr>
+                <tr>
+                  <td class="py-2 pr-2 font-mono text-xs font-bold">&gt; 3 min</td>
+                  <td class="py-2 px-2">Light</td>
+                  <td class="py-2 pl-2 font-semibold text-teal-600 dark:text-teal-400">Oxidative system</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matrix 3: Key Enzymes & ATP Yields Summary Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-nsca-600 dark:text-nsca-400 mb-3">Rate-Limiting Enzymes &amp; Net ATP Yield Cheat Sheet</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+            <div class="font-bold text-nsca-600 dark:text-nsca-400 mb-1">Phosphagen Enzymes</div>
+            <p class="text-slate-600 dark:text-slate-300"><strong>Myosin ATPase:</strong> Catabolic breakdown of ATP &rarr; ADP + P&#7522; + energy.<br><strong>Creatine Kinase:</strong> Anabolic resynthesis of ATP from CP + ADP (inhibited by high ATP).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+            <div class="font-bold text-nsca-600 dark:text-nsca-400 mb-1">Glycolysis Rate-Limiter &amp; Yield</div>
+            <p class="text-slate-600 dark:text-slate-300"><strong>PFK (Phosphofructokinase):</strong> Converts fructose-6-P &rarr; fructose-1,6-bisphosphate.<br><strong>Net Yield:</strong> <strong>2 ATP</strong> (blood glucose) vs. <strong>3 ATP</strong> (muscle glycogen).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+            <div class="font-bold text-nsca-600 dark:text-nsca-400 mb-1">Krebs Rate-Limiter &amp; Oxidative Yield</div>
+            <p class="text-slate-600 dark:text-slate-300"><strong>Isocitrate Dehydrogenase:</strong> Isocitrate &rarr; &alpha;-ketoglutarate.<br><strong>Net Yield:</strong> <strong>38 ATP</strong>/glucose (or 36); <strong>463 ATP</strong> per 18-C triglyceride (22 glycerol + 3&times;147).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Searchable Glossary Filter -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <input id="ref-search" type="text" oninput="renderReference()" placeholder="Search all 60 terms, enzymes, thresholds, or cues (e.g., PFK, Cori, crossover, EPOC, 463)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+
+        <select id="ref-cat-filter" onchange="renderReference()" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
+          <option value="All">All Categories (60)</option>
+          <option value="Foundations & ATP">Foundations &amp; ATP</option>
+          <option value="Phosphagen System">Phosphagen System</option>
+          <option value="Glycolysis & Lactate">Glycolysis &amp; Lactate</option>
+          <option value="Oxidative System">Oxidative System</option>
+          <option value="Rankings & Substrates">Rankings &amp; Substrates</option>
+          <option value="O2 Kinetics & Specificity">O&#8322; Kinetics &amp; Specificity</option>
+        </select>
+      </div>
+
+      <div id="ref-list" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+    NSCA's Essentials of Personal Training (3rd Ed.) &bull; Chapter 3 Bioenergetics Suite &bull; Saved under <code class="font-mono">nsca_ch3_bioenergetics_mastery_v1</code>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. EXAM-STYLE QUESTION BANK (50 PSYCHOMETRICALLY CLEAN QUESTIONS)
+    // Rules enforced:
+    // - Zero answer/cognate leakage inside stems
+    // - Parallel, homogeneous 4-option sets of balanced length
+    // - No "all of the above", "none of the above", or absolute traps
+    // =========================================================================
+    const QUIZ_BANK = [
+      // --- FOUNDATIONS & ATP (8 Questions) ---
+      {
+        id: "Q01",
+        topic: "Foundations & ATP",
+        stem: "Which structural combination forms the nucleoside portion of an adenosine triphosphate molecule?",
+        options: [
+          "Adenine joined to a five-carbon ribose sugar",
+          "Guanine joined to a six-carbon glucose ring",
+          "Adenine joined to three inorganic phosphate groups",
+          "Ribose joined to two terminal phosphate bonds"
+        ],
+        correct: 0,
+        rationale: "Adenosine consists of adenine (a nitrogen-containing base) bonded to ribose (a five-carbon pentose sugar). Attaching three phosphate groups creates adenosine triphosphate (ATP).",
+        distractorNote: "Guanine forms GTP rather than ATP; the three phosphate groups make up the triphosphate tail rather than the adenosine core."
+      },
+      {
+        id: "Q02",
+        topic: "Foundations & ATP",
+        stem: "During the synthesis of muscle contractile proteins from dietary amino acids, how are cellular energy transformations coupled?",
+        options: [
+          "Energy liberated from exergonic cleavage of macronutrient bonds drives endergonic assembly via ATP",
+          "Mechanical tension generated by crossbridges directly synthesizes peptide bonds without chemical intermediates",
+          "Endergonic breakdown of dietary triglycerides releases heat that spontaneously links amino acids together",
+          "Inorganic phosphate groups bind directly to free amino acids to form intact polypeptide chains"
+        ],
+        correct: 0,
+        rationale: "Exergonic (catabolic) breakdown of food molecules releases chemical energy captured in ATP, which serves as the intermediate molecule driving endergonic (anabolic) synthesis reactions.",
+        distractorNote: "Muscle contraction consumes ATP rather than synthesizing protein, and triglyceride breakdown releases chemical energy that must first be transferred through ATP."
+      },
+      {
+        id: "Q03",
+        topic: "Foundations & ATP",
+        stem: "Why is adenosine triphosphate classified biochemically as a high-energy compound?",
+        options: [
+          "Substantial potential energy is stored within the chemical bonds linking its two terminal phosphate groups",
+          "Its nitrogenous base ring undergoes rapid oxidation whenever skeletal muscle fibers depolarize",
+          "Large intracellular reserves of the molecule accumulate inside the sarcoplasm during prolonged rest",
+          "Each pentose sugar ring releases four free electrons when cleaved by sarcoplasmic enzymes"
+        ],
+        correct: 0,
+        rationale: "ATP stores large amounts of energy in the chemical bonds of its two outer (terminal) phosphate groups; cleaving those bonds liberates free energy for cellular work.",
+        distractorNote: "Muscle cells actually store only very limited amounts of ATP, requiring continuous resynthesis during exercise."
+      },
+      {
+        id: "Q04",
+        topic: "Foundations & ATP",
+        stem: "Which cellular process describes the sum of all degradative energy-releasing reactions and synthetic energy-requiring reactions within the body?",
+        options: [
+          "Metabolism",
+          "Bioenergetics",
+          "Glycogenolysis",
+          "Phosphorylation"
+        ],
+        correct: 0,
+        rationale: "Metabolism encompasses the total of all catabolic (breaking down) and anabolic (building up) chemical reactions occurring in the body.",
+        distractorNote: "Bioenergetics refers specifically to the flow and conversion of energy in biological systems, while glycogenolysis and phosphorylation are single pathways."
+      },
+      {
+        id: "Q05",
+        topic: "Foundations & ATP",
+        stem: "Which chemical product remains immediately after two phosphate groups are sequentially cleaved from an intact ATP molecule?",
+        options: [
+          "Adenosine monophosphate",
+          "Adenosine diphosphate",
+          "Creatine phosphate",
+          "Guanine triphosphate"
+        ],
+        correct: 0,
+        rationale: "Removing one phosphate group from ATP yields adenosine diphosphate (ADP); removing a second phosphate group yields adenosine monophosphate (AMP).",
+        distractorNote: "ADP results from removing only one phosphate group, whereas creatine phosphate and GTP are distinct high-energy compounds."
+      },
+      {
+        id: "Q06",
+        topic: "Foundations & ATP",
+        stem: "During the initial 2 seconds of an easy 5K jog, which statement accurately describes ATP supply in the active leg muscles?",
+        options: [
+          "Stored phosphagens supply the immediate ATP before oxidative pathways reach steady output",
+          "Mitochondrial beta oxidation provides nearly all required ATP from plasma free fatty acids",
+          "Hepatic gluconeogenesis converts circulating lactate into glucose to power the first strides",
+          "Electron transport chain cytochromes accelerate immediately to match oxygen demand at onset"
+        ],
+        correct: 0,
+        rationale: "The phosphagen system is active at the start of all types of exercise regardless of intensity—including the opening seconds of a light jog—because aerobic pathways take time to ramp up.",
+        distractorNote: "Oxidative pathways (including beta oxidation and the ETC) exhibit a lag at exercise onset, creating an initial oxygen deficit."
+      },
+      {
+        id: "Q07",
+        topic: "Foundations & ATP",
+        stem: "Which pair of reactions correctly contrasts macromolecule degradation with macromolecule synthesis?",
+        options: [
+          "Degrading glycogen to glucose is catabolic; assembling amino acids into protein is anabolic",
+          "Degrading glycogen to glucose is anabolic; assembling amino acids into protein is catabolic",
+          "Hydrolyzing triglycerides into fatty acids is anabolic; forming ATP from ADP is catabolic",
+          "Synthesizing muscle glycogen from glucose is catabolic; splitting ATP into ADP is anabolic"
+        ],
+        correct: 0,
+        rationale: "Catabolic reactions break large molecules into smaller ones while releasing energy (e.g., glycogen to glucose), whereas anabolic reactions build larger molecules using energy (e.g., amino acids to protein).",
+        distractorNote: "The other pairings reverse catabolic and anabolic definitions."
+      },
+      {
+        id: "Q08",
+        topic: "Foundations & ATP",
+        stem: "How do the three human energy systems interact during a 45-minute recreational cycling session?",
+        options: [
+          "All three pathways operate simultaneously, with relative contribution dictated primarily by exercise intensity",
+          "Each pathway operates in strict isolation, switching off completely once a set time threshold expires",
+          "Only aerobic mitochondrial pathways remain active once exercise duration exceeds three continuous minutes",
+          "Anaerobic pathways remain completely dormant unless blood oxygen saturation drops below resting norms"
+        ],
+        correct: 0,
+        rationale: "All three energy systems are active at any given time; the degree to which each contributes depends primarily on exercise intensity and secondarily on duration.",
+        distractorNote: "Energy systems function along an overlapping continuum rather than turning on and off like mutually exclusive switches."
+      },
+
+      // --- PHOSPHAGEN SYSTEM (8 Questions) ---
+      {
+        id: "Q09",
+        topic: "Phosphagen System",
+        stem: "Which catalyst accelerates the cleavage of ATP into ADP and inorganic phosphate to power crossbridge cycling?",
+        options: [
+          "Myosin adenosine triphosphatase",
+          "Creatine kinase",
+          "Phosphofructokinase",
+          "Lactate dehydrogenase"
+        ],
+        correct: 0,
+        rationale: "Myosin ATPase catalyzes the catabolic hydrolysis of ATP into ADP + Pi, releasing the free energy needed for myosin crossbridge power strokes.",
+        distractorNote: "Creatine kinase resynthesizes ATP from creatine phosphate and ADP; PFK regulates glycolysis; LDH converts pyruvate to lactate."
+      },
+      {
+        id: "Q10",
+        topic: "Phosphagen System",
+        stem: "Which enzymatic reaction represents an anabolic step within immediate anaerobic energy transfer?",
+        options: [
+          "Creatine kinase transferring a phosphate group from creatine phosphate to ADP to form ATP",
+          "Myosin ATPase cleaving a terminal phosphate group from ATP to yield ADP and free energy",
+          "Phosphorylase cleaving a glucose subunit off an intramuscular glycogen polymer",
+          "Hormone-sensitive lipase hydrolyzing stored adipocyte triglycerides into free fatty acids"
+        ],
+        correct: 0,
+        rationale: "Creatine kinase increases the rate of ATP synthesis (an anabolic reaction) by donating a phosphate group from creatine phosphate to combine with ADP.",
+        distractorNote: "ATP hydrolysis, glycogenolysis, and lipolysis are all catabolic breakdown reactions."
+      },
+      {
+        id: "Q11",
+        topic: "Phosphagen System",
+        stem: "When a lifter finishes a heavy 3-repetition squat set and rests quietly, what intracellular change downregulates creatine kinase activity?",
+        options: [
+          "Rising sarcoplasmic concentrations of regenerated ATP",
+          "Accumulating intramuscular concentrations of free AMP",
+          "Increasing sarcoplasmic concentrations of inorganic phosphate",
+          "Elevating intracellular concentrations of free creatine"
+        ],
+        correct: 0,
+        rationale: "When exercise stops or intensity drops enough for glycolysis and oxidative pathways to replenish ATP, rising cellular ATP concentrations inhibit creatine kinase activity.",
+        distractorNote: "ADP, AMP, and Pi signal energy depletion and stimulate energy-producing pathways rather than inhibiting creatine kinase."
+      },
+      {
+        id: "Q12",
+        topic: "Phosphagen System",
+        stem: "A shot-putter performs a single maximal throw lasting approximately 3 seconds. Which metabolic pathway serves as the predominant energy source?",
+        options: [
+          "Phosphagen system",
+          "Fast glycolysis",
+          "Slow glycolysis",
+          "Carbohydrate oxidation"
+        ],
+        correct: 0,
+        rationale: "Very intense, maximal-power efforts lasting 0 to 6 seconds (such as a shot-put throw, vertical jump, or 1RM lift) rely primarily on the phosphagen system.",
+        distractorNote: "Fast glycolysis becomes predominant in heavy efforts lasting 30 seconds to 2 minutes, while oxidative pathways dominate beyond 3 minutes."
+      },
+      {
+        id: "Q13",
+        topic: "Phosphagen System",
+        stem: "Which characteristic explains why the immediate anaerobic system cannot sustain maximal sprinting beyond roughly 6 to 10 seconds?",
+        options: [
+          "Intramuscular stores of ATP and creatine phosphate are extremely small despite rapid turnover",
+          "Mitochondrial oxygen delivery ceases entirely when motor unit firing rates reach maximum",
+          "Accumulated blood lactate directly denatures myosin ATPase within the first few strides",
+          "Hepatic glycogen release requires at least two minutes of neural stimulation to initiate"
+        ],
+        correct: 0,
+        rationale: "The phosphagen system ranks #1 in rate of ATP production (fastest) but #5 in total capacity (smallest reserve) because muscles store very limited ATP and creatine phosphate.",
+        distractorNote: "Lactate does not denature myosin ATPase, and liver glycogen is not the limiting factor in a 6-second sprint."
+      },
+      {
+        id: "Q14",
+        topic: "Phosphagen System",
+        stem: "Which whole-food group naturally provides the highest dietary concentrations of creatine?",
+        options: [
+          "Red meat, seafood, and milk",
+          "Whole grains, legumes, and oats",
+          "Leafy vegetables, citrus fruits, and nuts",
+          "Olive oil, avocados, and flaxseeds"
+        ],
+        correct: 0,
+        rationale: "Creatine is a naturally occurring organic compound found primarily in animal-derived foods such as red meat, seafood, and milk.",
+        distractorNote: "Plant-based grains, produce, and oils contain negligible amounts of creatine."
+      },
+      {
+        id: "Q15",
+        topic: "Phosphagen System",
+        stem: "Why does the immediate anaerobic pathway operate independently of oxygen availability?",
+        options: [
+          "Its two coupled enzymatic reactions rely solely on stored intracellular phosphagens without electron transport",
+          "Myoglobin stores inside Type IIx fibers supply sufficient oxygen to bypass pulmonary ventilation",
+          "Creatine phosphate directly reduces carbon dioxide into water inside the sarcoplasmic reticulum",
+          "Anaerobic cytochromes on the sarcolemma accept hydrogen ions in place of molecular oxygen"
+        ],
+        correct: 0,
+        rationale: "The phosphagen system requires only stored ATP, creatine phosphate, myosin ATPase, and creatine kinase in the sarcoplasm—no oxygen is involved in either reaction.",
+        distractorNote: "Type IIx fibers actually have low myoglobin content, and cytochromes exist inside mitochondria rather than on the sarcolemma."
+      },
+      {
+        id: "Q16",
+        topic: "Phosphagen System",
+        stem: "During a maximal 15-second cycling sprint, which combination of energy pathways supplies the majority of required ATP?",
+        options: [
+          "Phosphagen system and fast glycolysis",
+          "Slow glycolysis and triglyceride oxidation",
+          "Hepatic gluconeogenesis and protein oxidation",
+          "Oxidative phosphorylation and beta oxidation"
+        ],
+        correct: 0,
+        rationale: "According to Table 3.4, intense events lasting 6 to 30 seconds rely primarily on a combination of the phosphagen system and fast glycolysis.",
+        distractorNote: "Slow glycolysis, triglyceride oxidation, and beta oxidation are far too slow to meet the power output of a 15-second maximal sprint."
+      },
+
+      // --- GLYCOLYSIS & LACTATE (12 Questions) ---
+      {
+        id: "Q17",
+        topic: "Glycolysis & Lactate",
+        stem: "Why does the anaerobic breakdown of one glucosyl unit from muscle glycogen yield 3 net ATP rather than 2 net ATP?",
+        options: [
+          "Entering as glucose-1-phosphate bypasses the initial ATP-consuming hexokinase phosphorylation step",
+          "Glycogen phosphorylase generates an extra GTP molecule during polymer cleavage in the sarcoplasm",
+          "Muscle glycogen contains pre-attached inorganic phosphates on every third carbon atom",
+          "Blood glucose requires two separate mitochondrial shuttle crossings before cleavage begins"
+        ],
+        correct: 0,
+        rationale: "Phosphorylating free blood glucose via hexokinase consumes 1 ATP, whereas breaking down muscle glycogen via phosphorylase bypasses that step—yielding 3 net ATP instead of 2.",
+        distractorNote: "Glycolysis occurs in the sarcoplasm (not mitochondria) and produces ATP via substrate-level phosphorylation rather than GTP."
+      },
+      {
+        id: "Q18",
+        topic: "Glycolysis & Lactate",
+        stem: "Which anatomical compartment within a skeletal muscle fiber houses all enzymes responsible for carbohydrate breakdown to pyruvate?",
+        options: [
+          "Sarcoplasm",
+          "Mitochondrial matrix",
+          "Sarcoplasmic reticulum",
+          "Transverse tubules"
+        ],
+        correct: 0,
+        rationale: "All glycolytic enzymes are located in the fluid cytoplasm of the muscle cell, known as the sarcoplasm.",
+        distractorNote: "The mitochondrial matrix houses Krebs cycle enzymes, while the sarcoplasmic reticulum stores calcium and T-tubules conduct action potentials."
+      },
+      {
+        id: "Q19",
+        topic: "Glycolysis & Lactate",
+        stem: "What metabolic condition determines whether pyruvate enters the mitochondria or is reduced to lactate?",
+        options: [
+          "Cellular energy demand relative to oxygen availability and oxidative phosphorylation capacity",
+          "Total dietary protein intake during the preceding 24-hour recovery window",
+          "Availability of plasma free fatty acids diffusing across the sarcolemma",
+          "Resting concentration of hepatic glycogen stored prior to exercise onset"
+        ],
+        correct: 0,
+        rationale: "When energy demand exceeds the rate at which oxidative phosphorylation can process pyruvate and NADH, an energetic bottleneck occurs and lactate dehydrogenase converts pyruvate to lactate.",
+        distractorNote: "Glycolysis fate is governed by immediate cellular energy demand and mitochondrial capacity rather than dietary protein or free fatty acids."
+      },
+      {
+        id: "Q20",
+        topic: "Glycolysis & Lactate",
+        stem: "Which enzyme catalyzes the rate-limiting step of glycolysis?",
+        options: [
+          "Phosphofructokinase",
+          "Hexokinase",
+          "Isocitrate dehydrogenase",
+          "Lactate dehydrogenase"
+        ],
+        correct: 0,
+        rationale: "Phosphofructokinase (PFK) controls the conversion of fructose-6-phosphate to fructose-1,6-bisphosphate, which is the slowest (rate-limiting) step of glycolysis.",
+        distractorNote: "Hexokinase phosphorylates incoming blood glucose; isocitrate dehydrogenase is the rate-limiting enzyme of the Krebs cycle; LDH forms lactate."
+      },
+      {
+        id: "Q21",
+        topic: "Glycolysis & Lactate",
+        stem: "Which combination of intracellular signals strongly accelerates glycolytic flux during high-intensity exercise?",
+        options: [
+          "Elevated AMP, ADP, inorganic phosphate, and ammonia",
+          "Elevated ATP, creatine phosphate, citrate, and free fatty acids",
+          "Markedly lowered sarcoplasmic pH combined with high GTP",
+          "Elevated resting insulin paired with depleted sarcoplasmic calcium"
+        ],
+        correct: 0,
+        rationale: "Glycolysis is stimulated during intense muscular activity by ADP, Pi, ammonia (from AMP or amino acid deamination), a slight drop in pH, and strongly by AMP.",
+        distractorNote: "High ATP, CP, citrate, free fatty acids, and markedly lowered pH all inhibit glycolysis."
+      },
+      {
+        id: "Q22",
+        topic: "Glycolysis & Lactate",
+        stem: "Which factor is directly responsible for the acute muscular fatigue and burning sensation experienced during high-intensity anaerobic exercise?",
+        options: [
+          "Decreased intracellular pH caused by accumulating hydrogen ions",
+          "Direct structural toxicity of the basic lactate anion on actin filaments",
+          "Complete depletion of extracellular sodium within the synaptic cleft",
+          "Excessive accumulation of molecular oxygen inside Type IIx fibers"
+        ],
+        correct: 0,
+        rationale: "Muscular fatigue during intense exercise results from decreased tissue pH (acidity) caused by accumulating H+ ions—not from lactate itself, which is actually a base (conjugate base of lactic acid).",
+        distractorNote: "Lactate has one fewer H+ ion than lactic acid and serves as an important fuel and gluconeogenic precursor rather than a fatigue toxin."
+      },
+      {
+        id: "Q23",
+        topic: "Glycolysis & Lactate",
+        stem: "How does the Cori cycle contribute to metabolic recovery during and after high-intensity exercise?",
+        options: [
+          "Circulating lactate travels to the liver and is converted back into glucose via gluconeogenesis",
+          "Intramuscular pyruvate is converted into triglycerides inside adipose tissue mitochondria",
+          "Free fatty acids are transported from skeletal muscle to the kidneys to synthesize creatine",
+          "Hepatic amino acids are oxidized directly into lactate to buffer arterial blood pH"
+        ],
+        correct: 0,
+        rationale: "In the Cori cycle, lactate produced in active muscle enters the bloodstream, travels to the liver, and is converted back into glucose via gluconeogenesis.",
+        distractorNote: "The Cori cycle specifically recycles lactate into glucose in the liver, not triglycerides or creatine."
+      },
+      {
+        id: "Q24",
+        topic: "Glycolysis & Lactate",
+        stem: "Besides hepatic gluconeogenesis, how else can skeletal muscle clear lactate produced during vigorous exercise?",
+        options: [
+          "Oxidation within the fiber of origin or transport to neighboring oxidative muscle fibers",
+          "Excretion directly through eccrine sweat glands onto the skin surface",
+          "Conversion into phosphocreatine inside the sarcoplasmic reticulum",
+          "Incorporation into myosin heavy chains during eccentric remodeling"
+        ],
+        correct: 0,
+        rationale: "Lactate can be cleared by direct oxidation inside the muscle fiber where it was produced, transported in blood to other muscle fibers for oxidation, or sent to the liver via the Cori cycle.",
+        distractorNote: "Sweat glands do not meaningfully clear systemic blood lactate, nor is lactate converted into phosphocreatine or myosin."
+      },
+      {
+        id: "Q25",
+        topic: "Glycolysis & Lactate",
+        stem: "What is the typical resting blood lactate concentration range in a healthy individual?",
+        options: [
+          "0.5 to 2.2 mmol/L",
+          "4.0 to 6.5 mmol/L",
+          "8.0 to 12.0 mmol/L",
+          "15.0 to 20.0 mmol/L"
+        ],
+        correct: 0,
+        rationale: "Normal resting blood and muscle lactate concentration is very low, reported in the range of 0.5 to 2.2 mmol/L.",
+        distractorNote: "Values around 4.0 mmol/L correspond to the onset of blood lactate accumulation (OBLA) during incremental exercise rather than rest."
+      },
+      {
+        id: "Q26",
+        topic: "Glycolysis & Lactate",
+        stem: "Following several months of training at or slightly above the lactate threshold, what physiological adaptation occurs during incremental exercise?",
+        options: [
+          "Blood lactate accumulation is delayed until a higher percentage of maximal oxygen uptake",
+          "The lactate threshold shifts leftward to occur at a lower absolute running speed",
+          "Mitochondrial density decreases so fast glycolysis can initiate earlier in the bout",
+          "Resting blood lactate rises permanently to buffer against sudden hydrogen ion release"
+        ],
+        correct: 0,
+        rationale: "Training near or above LT/OBLA increases mitochondrial content and aerobic ATP production, shifting the LT/OBLA curve rightward so lactate accumulates later at a higher exercise intensity.",
+        distractorNote: "A rightward shift (higher intensity before lactate spikes) improves endurance performance; mitochondrial density increases rather than decreases."
+      },
+      {
+        id: "Q27",
+        topic: "Glycolysis & Lactate",
+        stem: "Which event relies predominantly on fast carbohydrate breakdown lasting between 30 seconds and 2 minutes?",
+        options: [
+          "An all-out 600- to 800-meter track run",
+          "A single maximal vertical jump test",
+          "A 10-mile steady-state road cycling ride",
+          "A 60-minute restorative yoga session"
+        ],
+        correct: 0,
+        rationale: "According to Table 3.4, heavy maximal-effort activities lasting 30 seconds to 2 minutes (such as a 600–800 m run or sustained intense racquetball rally) rely primarily on fast glycolysis.",
+        distractorNote: "A vertical jump uses the phosphagen system (0–6 s), whereas a 10-mile bike ride and yoga rely primarily on the oxidative system (>3 min)."
+      },
+      {
+        id: "Q28",
+        topic: "Glycolysis & Lactate",
+        stem: "What are the three net end products when one molecule of blood glucose undergoes slow carbohydrate breakdown under low energy demand?",
+        options: [
+          "2 ATP, 2 pyruvate, and 2 NADH",
+          "3 ATP, 2 lactate, and 2 FADH2",
+          "38 ATP, 6 carbon dioxide, and 6 water",
+          "1 ATP, 2 acetyl-CoA, and 2 GTP"
+        ],
+        correct: 0,
+        rationale: "Under low energy demand (rest to moderate intensity), slow glycolysis of one glucose molecule yields 2 net ATP, 2 pyruvate molecules, and 2 NADH electron transporters.",
+        distractorNote: "Glycogen yields 3 net ATP; fast glycolysis ends in lactate; 38 ATP, CO2, and H2O represent complete aerobic oxidation through the Krebs cycle and ETC."
+      },
+
+      // --- OXIDATIVE SYSTEM & SUBSTRATES (12 Questions) ---
+      {
+        id: "Q29",
+        topic: "Oxidative System & Substrates",
+        stem: "How many net ATP molecules are typically yielded from the complete aerobic degradation of one blood glucose molecule?",
+        options: [
+          "38 ATP (40 gross minus 2 consumed in glycolysis)",
+          "18 ATP (20 gross minus 2 consumed in Krebs)",
+          "129 ATP (131 gross minus 2 consumed in beta oxidation)",
+          "463 ATP (465 gross minus 2 consumed in lipolysis)"
+        ],
+        correct: 0,
+        rationale: "Complete oxidation of one glucose molecule produces 40 gross ATP, minus 2 ATP invested in glycolysis, yielding 38 net ATP (or 36 depending on the mitochondrial NADH shuttle).",
+        distractorNote: "463 ATP is the total energy yield from oxidizing a typical 18-carbon triglyceride molecule, not glucose."
+      },
+      {
+        id: "Q30",
+        topic: "Oxidative System & Substrates",
+        stem: "In the mitochondrial electron transport chain, how many ATP molecules are synthesized per NADH versus per FADH2?",
+        options: [
+          "3 ATP per NADH and 2 ATP per FADH2",
+          "2 ATP per NADH and 3 ATP per FADH2",
+          "4 ATP per NADH and 1 ATP per FADH2",
+          "6 ATP per NADH and 4 ATP per FADH2"
+        ],
+        correct: 0,
+        rationale: "Because NADH and FADH2 enter the electron transport chain at different cytochrome complexes, 1 NADH yields 3 ATP while 1 FADH2 yields 2 ATP.",
+        distractorNote: "Reversing the 3:2 ratio is a classic exam trap."
+      },
+      {
+        id: "Q31",
+        topic: "Oxidative System & Substrates",
+        stem: "What molecule serves as the final electron acceptor at the end of the mitochondrial electron transport chain, combining with hydrogen to form water?",
+        options: [
+          "Oxygen",
+          "Pyruvate",
+          "Coenzyme Q",
+          "Citrate"
+        ],
+        correct: 0,
+        rationale: "As electrons pass down the cytochrome chain to establish a proton gradient for ATP synthesis, molecular oxygen acts as the final electron acceptor and forms H2O.",
+        distractorNote: "Coenzyme Q and cytochromes are intermediate electron carriers; pyruvate and citrate are carbon intermediates."
+      },
+      {
+        id: "Q32",
+        topic: "Oxidative System & Substrates",
+        stem: "Which enzyme catalyzes the rate-limiting step of the Krebs cycle?",
+        options: [
+          "Isocitrate dehydrogenase",
+          "Phosphofructokinase",
+          "Hormone-sensitive lipase",
+          "Pyruvate kinase"
+        ],
+        correct: 0,
+        rationale: "The rate-limiting reaction of the Krebs cycle is the conversion of isocitrate to alpha-ketoglutarate, catalyzed by isocitrate dehydrogenase (stimulated by ADP, inhibited by ATP).",
+        distractorNote: "PFK is the rate-limiting enzyme of glycolysis; hormone-sensitive lipase mobilizes stored triglycerides."
+      },
+      {
+        id: "Q33",
+        topic: "Oxidative System & Substrates",
+        stem: "Which enzyme initiates the mobilization of stored triglycerides from adipocytes into circulating free fatty acids?",
+        options: [
+          "Hormone-sensitive lipase",
+          "Myosin ATPase",
+          "Hexokinase",
+          "Lactate dehydrogenase"
+        ],
+        correct: 0,
+        rationale: "Hormone-sensitive lipase breaks down stored triglycerides inside fat cells (and intramuscular triglyceride droplets) to release free fatty acids for oxidation.",
+        distractorNote: "Hexokinase and LDH act on carbohydrates, while myosin ATPase hydrolyzes ATP on crossbridges."
+      },
+      {
+        id: "Q34",
+        topic: "Oxidative System & Substrates",
+        stem: "Once free fatty acids enter the muscle mitochondria, which pathway cleaves them into two-carbon acetyl-CoA units and hydrogen atoms?",
+        options: [
+          "Beta oxidation",
+          "Glycogenolysis",
+          "Gluconeogenesis",
+          "Deamination"
+        ],
+        correct: 0,
+        rationale: "Inside the mitochondria, free fatty acids undergo beta oxidation to produce acetyl-CoA (which enters the Krebs cycle) and hydrogen atoms carried by NADH and FADH2 to the ETC.",
+        distractorNote: "Glycogenolysis breaks down glycogen; gluconeogenesis forms new glucose; deamination removes amino groups from amino acids."
+      },
+      {
+        id: "Q35",
+        topic: "Oxidative System & Substrates",
+        stem: "Approximately how many total ATP molecules are generated from the complete aerobic oxidation of one 18-carbon triglyceride molecule?",
+        options: [
+          "463 ATP",
+          "147 ATP",
+          "38 ATP",
+          "22 ATP"
+        ],
+        correct: 0,
+        rationale: "An 18-carbon triglyceride yields 22 ATP from its glycerol backbone plus 147 ATP from each of its three 18-carbon fatty acid chains (22 + 441 = 463 ATP).",
+        distractorNote: "22 ATP is from glycerol alone, 147 ATP is from a single fatty acid chain, and 38 ATP is from one glucose molecule."
+      },
+      {
+        id: "Q36",
+        topic: "Oxidative System & Substrates",
+        stem: "Under which physiological conditions does protein become a meaningful contributor to exercise energy metabolism?",
+        options: [
+          "Long-term starvation and steady-state endurance bouts exceeding 90 minutes",
+          "Maximal 1-repetition strength testing and 10-second sprint intervals",
+          "Seated resting recovery immediately following a 20-minute resistance session",
+          "Short-duration plyometric bounding drills performed in a fed state"
+        ],
+        correct: 0,
+        rationale: "Protein is normally not metabolized significantly for energy except during long-term starvation and prolonged steady-state exercise lasting greater than 90 minutes.",
+        distractorNote: "Short strength, sprint, and plyometric efforts rely on phosphagens and carbohydrates rather than amino acid oxidation."
+      },
+      {
+        id: "Q37",
+        topic: "Oxidative System & Substrates",
+        stem: "Before amino acids can enter oxidative energy pathways, what nitrogenous waste by-product is removed and excreted?",
+        options: [
+          "Urea",
+          "Lactate",
+          "Glycerol",
+          "Acetone"
+        ],
+        correct: 0,
+        rationale: "Amino acids undergo deamination to remove their nitrogen-containing amino group (excreted as urea) before their carbon skeletons enter pathways as pyruvate, acetyl-CoA, or Krebs intermediates.",
+        distractorNote: "Lactate is a carbohydrate metabolite and glycerol is the backbone of triglycerides."
+      },
+      {
+        id: "Q38",
+        topic: "Oxidative System & Substrates",
+        stem: "What is the approximate resting fuel utilization ratio in a healthy individual at rest?",
+        options: [
+          "70% fats and 30% carbohydrates",
+          "70% carbohydrates and 30% fats",
+          "50% proteins and 50% carbohydrates",
+          "90% carbohydrates and 10% proteins"
+        ],
+        correct: 0,
+        rationale: "At rest, the oxidative system supplies ATP using approximately 70% fats and 30% carbohydrates.",
+        distractorNote: "Carbohydrate dominance occurs during moderate-to-high-intensity exercise, not at rest."
+      },
+      {
+        id: "Q39",
+        topic: "Oxidative System & Substrates",
+        stem: "According to the crossover concept, above what relative aerobic exercise intensity does glycogen become the preferred fuel over fat?",
+        options: [
+          "60% to 75% of maximal oxygen uptake",
+          "20% to 35% of maximal oxygen uptake",
+          "40% to 50% of maximal oxygen uptake",
+          "90% to 100% of maximal oxygen uptake"
+        ],
+        correct: 0,
+        rationale: "While fat oxidation predominates at rest and light exercise, the crossover concept states that glycogen becomes the preferred fuel source at intensities above ~60% to 75% of VO2max.",
+        distractorNote: "By 90%–100% VO2max, nearly 100% of energy comes from carbohydrates, whereas the crossover point itself occurs between 60% and 75%."
+      },
+      {
+        id: "Q40",
+        topic: "Oxidative System & Substrates",
+        stem: "How are total body glycogen reserves distributed between skeletal muscle and the liver in a typical adult?",
+        options: [
+          "300 to 400 g in total skeletal muscle and 70 to 100 g in the liver",
+          "70 to 100 g in total skeletal muscle and 300 to 400 g in the liver",
+          "1,000 to 1,200 g in total skeletal muscle and 500 g in the liver",
+          "50 to 75 g in total skeletal muscle and 50 to 75 g in the liver"
+        ],
+        correct: 0,
+        rationale: "Total body glycogen storage is limited to roughly 500 g (~2,000 kcal), consisting of ~300–400 g in skeletal muscle and ~70–100 g in the liver.",
+        distractorNote: "Skeletal muscle holds roughly four times more total glycogen than the liver."
+      },
+
+      // --- PRACTICAL APPLICATION & O2 KINETICS (10 Questions) ---
+      {
+        id: "Q41",
+        topic: "Practical Application & O2 Kinetics",
+        stem: "Which ranking orders the five metabolic pathways from fastest rate of ATP production (1) to slowest rate (5)?",
+        options: [
+          "Phosphagen, fast glycolysis, slow glycolysis, carbohydrate oxidation, fat and protein oxidation",
+          "Fat and protein oxidation, carbohydrate oxidation, slow glycolysis, fast glycolysis, phosphagen",
+          "Fast glycolysis, phosphagen, carbohydrate oxidation, slow glycolysis, fat and protein oxidation",
+          "Phosphagen, carbohydrate oxidation, fast glycolysis, fat and protein oxidation, slow glycolysis"
+        ],
+        correct: 0,
+        rationale: "Table 3.3 ranks ATP production rate from 1 (fastest) to 5 (slowest) as: (1) Phosphagen, (2) Fast glycolysis, (3) Slow glycolysis, (4) Oxidation of carbohydrate, (5) Oxidation of fat and protein.",
+        distractorNote: "Capacity of ATP production follows the exact inverse order (1 = fat/protein oxidation down to 5 = phosphagen)."
+      },
+      {
+        id: "Q42",
+        topic: "Practical Application & O2 Kinetics",
+        stem: "Which metabolic pathway possesses the greatest total capacity for ATP production over prolonged durations?",
+        options: [
+          "Oxidation of fat and protein",
+          "Oxidation of carbohydrate",
+          "Slow anaerobic glycolysis",
+          "Phosphagen hydrolysis"
+        ],
+        correct: 0,
+        rationale: "Because body fat stores contain tens of thousands of kilocalories and each triglyceride yields ~463 ATP, oxidation of fat and protein ranks #1 in total ATP capacity.",
+        distractorNote: "Carbohydrate oxidation ranks #2 because body glycogen is capped at ~500 g (~2,000 kcal), while phosphagen ranks #5."
+      },
+      {
+        id: "Q43",
+        topic: "Practical Application & O2 Kinetics",
+        stem: "What physiological phenomenon is represented by the gap between required oxygen uptake and actual oxygen consumption during the first minutes of submaximal exercise?",
+        options: [
+          "Oxygen deficit",
+          "Excess postexercise oxygen consumption",
+          "Steady-state equilibrium",
+          "Maximal oxygen uptake plateau"
+        ],
+        correct: 0,
+        rationale: "At exercise onset, aerobic systems require several minutes to reach steady state; the anaerobic energy contribution filling that initial gap is termed the oxygen deficit.",
+        distractorNote: "EPOC (oxygen debt) occurs after exercise ends to restore homeostasis, whereas steady state occurs once O2 uptake matches O2 demand."
+      },
+      {
+        id: "Q44",
+        topic: "Practical Application & O2 Kinetics",
+        stem: "Following an intense workout, oxygen consumption remains elevated above resting baseline to replenish phosphagens, clear lactate, and restore homeostasis. What is this recovery phase called?",
+        options: [
+          "Excess postexercise oxygen consumption",
+          "Initial anaerobic oxygen deficit",
+          "Metabolic crossover threshold",
+          "Steady-state respiratory exchange"
+        ],
+        correct: 0,
+        rationale: "Excess postexercise oxygen consumption (EPOC), historically called oxygen debt, is the elevated post-workout O2 uptake above resting values used to restore the body to its pre-exercise state.",
+        distractorNote: "Oxygen deficit occurs at the start of exercise rather than during post-exercise recovery."
+      },
+      {
+        id: "Q45",
+        topic: "Practical Application & O2 Kinetics",
+        stem: "During a steady-state treadmill walk at a constant speed and grade, how does oxygen uptake behave after the initial 3 to 4 minutes?",
+        options: [
+          "It plateaus at a constant level where aerobic ATP supply matches cellular energy demand",
+          "It rises linearly every minute until maximal heart rate forces exercise termination",
+          "It drops back to resting baseline as beta oxidation replaces mitochondrial respiration",
+          "It oscillates rapidly between anaerobic deficit and postexercise recovery every 30 seconds"
+        ],
+        correct: 0,
+        rationale: "During low-to-moderate intensity exercise at a constant power output, oxygen uptake rises for the first few minutes until reaching a steady state where O2 consumption equals O2 demand.",
+        distractorNote: "Continuous upward drift without plateau occurs only during heavy, non-steady-state exercise above the lactate threshold."
+      },
+      {
+        id: "Q46",
+        topic: "Practical Application & O2 Kinetics",
+        stem: "In exercise bioenergetics, how is mechanical power defined?",
+        options: [
+          "The amount of physical work performed per unit of time",
+          "The total volume of oxygen consumed during a 24-hour period",
+          "The percentage of muscle glycogen depleted during a single set",
+          "The resting concentration of creatine phosphate per kilogram of muscle"
+        ],
+        correct: 0,
+        rationale: "Power is defined as the amount of physical work performed for a particular duration of time (Work / Time), and serves to quantify exercise intensity.",
+        distractorNote: "Total oxygen consumed, glycogen depletion, and resting phosphagen levels measure energy expenditure or substrate stores rather than mechanical power."
+      },
+      {
+        id: "Q47",
+        topic: "Practical Application & O2 Kinetics",
+        stem: "A client training for a recreational softball league wants to sprint faster from home plate to first base (~4 seconds). Which programming strategy best applies metabolic specificity?",
+        options: [
+          "Short maximal-effort sprints and lower-body power sets interspersed with long rest periods",
+          "Continuous 45-minute moderate treadmill jogging at 65% of maximal oxygen uptake",
+          "High-repetition circuit training with 15-second rest intervals to maximize blood lactate",
+          "Fasted low-intensity cycling bouts exceeding 90 minutes to upregulate beta oxidation"
+        ],
+        correct: 0,
+        rationale: "Sprinting to first base is a very short (~4 s), maximal-power effort governed by the phosphagen system; training requires brief maximal sprints/power work with long rest intervals for full ATP/CP resynthesis.",
+        distractorNote: "Continuous jogging, short-rest circuits, and >90-minute fasted rides target oxidative or glycolytic endurance rather than phosphagen power."
+      },
+      {
+        id: "Q48",
+        topic: "Practical Application & O2 Kinetics",
+        stem: "Why does a personal trainer prescribe longer rest intervals (e.g., 3–5 minutes) between heavy 3-repetition strength sets when maximal power output is the goal?",
+        options: [
+          "To allow more complete resynthesis of intramuscular ATP and creatine phosphate",
+          "To ensure complete hepatic gluconeogenesis of all circulating blood lactate",
+          "To shift substrate preference toward mitochondrial beta oxidation on the next set",
+          "To prevent excess postexercise oxygen consumption from elevating heart rate"
+        ],
+        correct: 0,
+        rationale: "Longer rest intervals between high-intensity sets allow sufficient time for the aerobic system to replenish depleted ATP and creatine phosphate stores via creatine kinase.",
+        distractorNote: "Heavy 3RM sets rely on phosphagens rather than beta oxidation, and full lactate clearance via the Cori cycle takes much longer than 3–5 minutes."
+      },
+      {
+        id: "Q49",
+        topic: "Practical Application & O2 Kinetics",
+        stem: "How long can complete muscle glycogen resynthesis require following an exhaustive workout—and what factor delays it even further?",
+        options: [
+          "Up to 24 hours, with delayed replenishment when exercise involves extensive eccentric muscle damage",
+          "Approximately 15 minutes, with delayed replenishment when carbohydrate intake is high",
+          "Exactly 48 hours, with delayed replenishment when rest intervals exceed three minutes",
+          "Less than 5 minutes, with delayed replenishment when oxygen uptake reaches steady state"
+        ],
+        correct: 0,
+        rationale: "Although glycogen repletion begins rapidly, complete resynthesis can take up to 24 hours—and takes even longer if the workout included a high eccentric component causing muscle damage.",
+        distractorNote: "Only phosphagen stores (ATP/CP) replenish within several minutes; full muscle glycogen restoration requires hours and adequate carbohydrate intake."
+      },
+      {
+        id: "Q50",
+        topic: "Practical Application & O2 Kinetics",
+        stem: "During a 2-hour moderate-intensity mountain hike, how does skeletal muscle fuel utilization change as exercise duration progresses past 90 minutes?",
+        options: [
+          "Contribution from liver glycogen, free fatty acids, and amino acids progressively increases as muscle glycogen declines",
+          "Reliance on intramuscular creatine phosphate increases to compensate for falling blood glucose",
+          "Fast anaerobic glycolysis supplies nearly 100% of ATP once fat stores become depleted",
+          "Protein oxidation ceases completely so that dietary amino acids can repair connective tissue"
+        ],
+        correct: 0,
+        rationale: "During prolonged submaximal steady-state work, liver glycogen contributes more as muscle glycogen drops, and fuel preference gradually shifts back toward fats and protein (>90 min).",
+        distractorNote: "Body fat stores are vast and do not deplete in 2 hours, while creatine phosphate is for immediate high-intensity bursts."
+      }
+    ];
+
+    // =========================================================================
+    // 2. ACTIVE RECALL FLASHCARD DECK (60 COMPREHENSIVE CARDS)
+    // =========================================================================
+    const FLASHCARD_DECK = [
+      // --- FOUNDATIONS & ATP (8 Cards) ---
+      {
+        id: "FC01",
+        category: "Foundations & ATP",
+        term: "Bioenergetics",
+        definition: "The flow of energy in a biological system; primarily concerns converting chemical energy from macronutrients (carbohydrates, fats, proteins) into biologically usable energy for mechanical work.",
+        context: "Understanding energy flow allows trainers to match exercise intensity and rest intervals to specific client goals."
+      },
+      {
+        id: "FC02",
+        category: "Foundations & ATP",
+        term: "Catabolic Reaction",
+        definition: "A degradative metabolic process that breaks down large molecules into smaller molecules and is generally accompanied by the release of energy (e.g., glycogen to glucose, or ATP to ADP + Pi).",
+        context: "Energy released from catabolic reactions is captured in ATP to drive cellular work and anabolic tissue growth."
+      },
+      {
+        id: "FC03",
+        category: "Foundations & ATP",
+        term: "Anabolic Reaction",
+        definition: "A synthetic metabolic process that builds larger molecules from smaller molecules using energy supplied by catabolic reactions via ATP (e.g., amino acids forming muscle proteins).",
+        context: "Post-workout muscle hypertrophy relies on anabolic protein synthesis fueled by ATP."
+      },
+      {
+        id: "FC04",
+        category: "Foundations & ATP",
+        term: "Metabolism",
+        definition: "The total sum of all catabolic (energy-releasing) and anabolic (energy-requiring) chemical reactions occurring within the human body.",
+        context: "Governed by enzyme activity, hormone signaling, and cellular energy status (ATP/ADP/AMP ratios)."
+      },
+      {
+        id: "FC05",
+        category: "Foundations & ATP",
+        term: "Adenosine Triphosphate (ATP) Structure",
+        definition: "A high-energy intermediate molecule composed of adenine (a nitrogenous base) + ribose (a 5-carbon pentose sugar)—together called adenosine—bonded to three phosphate groups.",
+        context: "Stores large amounts of energy in the chemical bonds of its two terminal phosphate groups; muscle stores only tiny quantities."
+      },
+      {
+        id: "FC06",
+        category: "Foundations & ATP",
+        term: "ADP & AMP",
+        definition: "Adenosine diphosphate (ADP) is formed when one phosphate group is cleaved from ATP; adenosine monophosphate (AMP) is formed when a second phosphate group is removed.",
+        context: "Rising ADP and AMP signal low cellular energy and strongly stimulate glycolysis and oxidative phosphorylation."
+      },
+      {
+        id: "FC07",
+        category: "Foundations & ATP",
+        term: "Energy System Continuum Rule",
+        definition: "All three energy systems (phosphagen, glycolytic, oxidative) are active at all times during exercise; relative contribution is determined primarily by intensity and secondarily by duration.",
+        context: "Never view energy systems as mutually exclusive switches—even an easy 5K jog begins with the phosphagen system."
+      },
+      {
+        id: "FC08",
+        category: "Foundations & ATP",
+        term: "Intensity vs. Mechanical Power",
+        definition: "Exercise intensity is a level of muscular activity quantified in terms of power output, where mechanical power is the amount of physical work performed per unit of time (Work / Time).",
+        context: "Higher power outputs require faster ATP-producing pathways (phosphagen and fast glycolysis)."
+      },
+
+      // --- PHOSPHAGEN SYSTEM (8 Cards) ---
+      {
+        id: "FC09",
+        category: "Phosphagen System",
+        term: "Phosphagen System Overview",
+        definition: "An anaerobic energy pathway relying on stored intramuscular ATP and creatine phosphate (CP) to supply immediate energy for very high-intensity, short-duration activities (0–6 seconds).",
+        context: "Active at the onset of all exercise regardless of intensity, and dominates 1RM lifts, vertical jumps, and 40-yard dashes."
+      },
+      {
+        id: "FC10",
+        category: "Phosphagen System",
+        term: "Myosin ATPase (Phosphagen Role)",
+        definition: "The enzyme on the myosin head that catalyzes the catabolic hydrolysis of ATP into ADP + Pi, releasing free energy to power crossbridge cycling.",
+        context: "Faster myosin ATPase isoforms in Type II fibers allow higher crossbridge cycling rates and greater power output."
+      },
+      {
+        id: "FC11",
+        category: "Phosphagen System",
+        term: "Creatine Kinase",
+        definition: "The enzyme that catalyzes the anabolic resynthesis of ATP by transferring a high-energy phosphate group from creatine phosphate (CP) to ADP.",
+        context: "Allows near-instantaneous ATP buffering during maximal bursts until intramuscular CP stores are depleted."
+      },
+      {
+        id: "FC12",
+        category: "Phosphagen System",
+        term: "Creatine Kinase Feedback Inhibition",
+        definition: "When exercise stops or drops to a low intensity where glycolysis/oxidative systems replenish ATP, rising cellular ATP concentrations inhibit creatine kinase activity.",
+        context: "During recovery, aerobic ATP production reverses the reaction to rebuild creatine phosphate stores."
+      },
+      {
+        id: "FC13",
+        category: "Phosphagen System",
+        term: "Creatine Phosphate (CP / Phosphocreatine)",
+        definition: "A high-energy phosphorylated compound stored inside skeletal muscle sarcoplasm that donates its phosphate group to ADP via creatine kinase to rapidly regenerate ATP.",
+        context: "Stored in roughly 3–5 times greater concentration than ATP, yet still depletes within seconds of all-out effort."
+      },
+      {
+        id: "FC14",
+        category: "Phosphagen System",
+        term: "Dietary Creatine Sources",
+        definition: "A naturally occurring organic compound synthesized in the body and obtained exogenously primarily from red meat, milk, and seafood.",
+        context: "One of the most widely researched nutritional ergogenic aids for augmenting intramuscular phosphocreatine pools."
+      },
+      {
+        id: "FC15",
+        category: "Phosphagen System",
+        term: "Phosphagen Rate vs. Capacity",
+        definition: "Ranks #1 (fastest) in rate of ATP production among all pathways, but #5 (lowest) in total capacity due to small intramuscular ATP and CP stores.",
+        context: "Explains why maximal power cannot be sustained beyond ~6–10 seconds without significant drop-off."
+      },
+      {
+        id: "FC16",
+        category: "Phosphagen System",
+        term: "Rest Interval Rule for Phosphagen Recovery",
+        definition: "Prescribing long rest periods (e.g., 3–5 minutes) between maximal strength or sprint bouts allows aerobic metabolism to resynthesize depleted ATP and creatine phosphate.",
+        context: "Short rest periods force subsequent sets to shift toward glycolysis, reducing peak power output."
+      },
+
+      // --- GLYCOLYSIS & LACTATE (16 Cards) ---
+      {
+        id: "FC17",
+        category: "Glycolysis & Lactate",
+        term: "Glycolysis",
+        definition: "The anaerobic breakdown of carbohydrates—either muscle glycogen or blood glucose—within the sarcoplasm to produce ATP, NADH, and pyruvate (or lactate).",
+        context: "Supplements the phosphagen system initially and becomes the primary ATP source for heavy efforts lasting ~30 seconds to 2 minutes."
+      },
+      {
+        id: "FC18",
+        category: "Glycolysis & Lactate",
+        term: "Sarcoplasmic Location of Glycolysis",
+        definition: "All enzymes governing glycolysis reside in the fluid cytoplasm of the muscle fiber (the sarcoplasm), outside the mitochondria.",
+        context: "Allows glycolysis to generate ATP rapidly without waiting for mitochondrial oxygen delivery."
+      },
+      {
+        id: "FC19",
+        category: "Glycolysis & Lactate",
+        term: "Slow (Aerobic) Glycolysis",
+        definition: "Glycolysis occurring under low-to-moderate energy demand where pyruvate is not converted to lactate, but instead enters the mitochondria to enter the Krebs cycle.",
+        context: "Technically still an anaerobic pathway itself; 'aerobic' describes the mitochondrial fate of its pyruvate and NADH end products."
+      },
+      {
+        id: "FC20",
+        category: "Glycolysis & Lactate",
+        term: "Fast (Anaerobic) Glycolysis",
+        definition: "Glycolysis occurring during intense muscular work when mitochondrial oxidative phosphorylation cannot keep pace, causing pyruvate to be converted into lactate.",
+        context: "Provides rapid ATP for high-intensity efforts (30 s – 2 min) while regenerating NAD+ so glycolysis can continue."
+      },
+      {
+        id: "FC21",
+        category: "Glycolysis & Lactate",
+        term: "Differentiating Factor: Slow vs. Fast Glycolysis",
+        definition: "Whether the resulting pyruvate molecule is converted into lactate (fast glycolysis) or remains as pyruvate and enters the mitochondria (slow glycolysis).",
+        context: "Controlled by cellular energy demand relative to oxygen availability and mitochondrial capacity."
+      },
+      {
+        id: "FC22",
+        category: "Glycolysis & Lactate",
+        term: "Net ATP Yield: Blood Glucose vs. Muscle Glycogen",
+        definition: "Glycolysis produces 2 net ATP from 1 molecule of blood glucose, but 3 net ATP from 1 glucosyl unit of muscle glycogen because the initial ATP-consuming phosphorylation step is bypassed.",
+        context: "Makes intramuscular glycogen a slightly more efficient rapid fuel than blood glucose."
+      },
+      {
+        id: "FC23",
+        category: "Glycolysis & Lactate",
+        term: "Hexokinase & Glycogen Phosphorylase",
+        definition: "Hexokinase phosphorylates blood glucose entering the cell (consuming 1 ATP); phosphorylase cleaves glucose-1-phosphate from stored muscle glycogen (costing 0 ATP).",
+        context: "If phosphorylase fails to break down glycogen fast enough once free glucose is depleted, glycolysis slows down."
+      },
+      {
+        id: "FC24",
+        category: "Glycolysis & Lactate",
+        term: "Phosphofructokinase (PFK)",
+        definition: "The rate-limiting enzyme of glycolysis, catalyzing the conversion of fructose-6-phosphate to fructose-1,6-bisphosphate.",
+        context: "PFK activity is the primary regulator of glycolytic speed and is stimulated by phosphagen system activation."
+      },
+      {
+        id: "FC25",
+        category: "Glycolysis & Lactate",
+        term: "Glycolysis Stimulators vs. Inhibitors",
+        definition: "Stimulated by ADP, Pi, ammonia, a slight drop in pH, and strongly by AMP. Inhibited by markedly lowered pH, elevated ATP, creatine phosphate, citrate, and free fatty acids.",
+        context: "High resting ATP, CP, and citrate signal energy abundance and keep glycolysis throttled at rest."
+      },
+      {
+        id: "FC26",
+        category: "Glycolysis & Lactate",
+        term: "Lactate Dehydrogenase (LDH)",
+        definition: "The sarcoplasmic enzyme that catalyzes the conversion of pyruvate into lactate during fast glycolysis when mitochondrial oxidation bottlenecks.",
+        context: "Oxidizes NADH back to NAD+ in the process, preventing glycolytic arrest during intense exercise."
+      },
+      {
+        id: "FC27",
+        category: "Glycolysis & Lactate",
+        term: "Lactate vs. Lactic Acid",
+        definition: "Lactate is the conjugate base of lactic acid, meaning it contains one fewer hydrogen ion (H+) than lactic acid; lactate itself does not cause muscular fatigue.",
+        context: "At physiological pH, lactic acid dissociates almost completely into lactate (a base) and H+ ions."
+      },
+      {
+        id: "FC28",
+        category: "Glycolysis & Lactate",
+        term: "True Cause of Anaerobic Muscular Fatigue",
+        definition: "Decreased intracellular tissue pH (increased acidity) resulting from the accumulation of hydrogen ions (H+) and metabolic by-products—not lactate itself.",
+        context: "Low pH inhibits PFK and interferes with calcium binding to troponin, reducing force output."
+      },
+      {
+        id: "FC29",
+        category: "Glycolysis & Lactate",
+        term: "Three Pathways of Lactate Clearance",
+        definition: "(1) Direct oxidation within the muscle fiber where it was produced, (2) blood transport to other muscle fibers for oxidation, and (3) blood transport to the liver for gluconeogenesis.",
+        context: "Light active cool-downs accelerate blood flow and muscular oxidation of lactate."
+      },
+      {
+        id: "FC30",
+        category: "Glycolysis & Lactate",
+        term: "The Cori Cycle",
+        definition: "The metabolic loop in which lactate produced by active skeletal muscle travels via the bloodstream to the liver, where it is converted back into glucose via gluconeogenesis.",
+        context: "Helps maintain blood glucose homeostasis during prolonged or repeated high-intensity exercise."
+      },
+      {
+        id: "FC31",
+        category: "Glycolysis & Lactate",
+        term: "Resting Blood Lactate Concentration",
+        definition: "The normal baseline concentration of lactate in human blood and muscle at rest is 0.5 to 2.2 mmol/L.",
+        context: "Rises exponentially once exercise intensity crosses the lactate threshold (LT) and OBLA."
+      },
+      {
+        id: "FC32",
+        category: "Glycolysis & Lactate",
+        term: "Lactate Threshold (LT) & OBLA Training Shift",
+        definition: "Training near or above LT/OBLA increases mitochondrial content, shifting the lactate curve rightward so blood lactate accumulates later at a higher percentage of VO2max.",
+        context: "Allows endurance athletes to sustain faster race paces without fatiguing acidosis."
+      },
+
+      // --- OXIDATIVE SYSTEM (12 Cards) ---
+      {
+        id: "FC33",
+        category: "Oxidative System",
+        term: "Oxidative (Aerobic) System Overview",
+        definition: "An oxygen-dependent mitochondrial energy pathway serving as the primary source of ATP at rest and during low-to-moderate intensity activities (>3 minutes).",
+        context: "Powers walking, distance running, swimming laps, yoga, and post-set recovery."
+      },
+      {
+        id: "FC34",
+        category: "Oxidative System",
+        term: "Oxidative Phosphorylation",
+        definition: "The synthesis of ATP from ADP + Pi inside the mitochondria driven by energy released as electrons from NADH and FADH2 pass down the electron transport chain to oxygen.",
+        context: "Produces the vast majority of aerobic ATP (~34 of the 38 net ATP from one glucose molecule)."
+      },
+      {
+        id: "FC35",
+        category: "Oxidative System",
+        term: "Complete Glucose Oxidation Net ATP Yield",
+        definition: "Approximately 38 net ATP per glucose molecule (40 gross ATP across slow glycolysis, two Krebs cycle turns, and the ETC, minus 2 ATP consumed in glycolysis; or 36 depending on shuttle).",
+        context: "Yields ~19 times more ATP per glucose than fast glycolysis, though at a much slower rate."
+      },
+      {
+        id: "FC36",
+        category: "Oxidative System",
+        term: "NADH vs. FADH2 ATP Yield",
+        definition: "In the electron transport chain, each NADH molecule generates 3 ATP, whereas each FADH2 molecule generates 2 ATP because they enter at different sites.",
+        context: "10 NADH (30 ATP) + 2 FADH2 (4 ATP) + 4 substrate-level ATP = 38 net ATP per glucose."
+      },
+      {
+        id: "FC37",
+        category: "Oxidative System",
+        term: "Electron Transport Chain (ETC) & Cytochromes",
+        definition: "A series of mitochondrial inner-membrane electron carriers (including CoQ and cytochromes b, c1, c, a, a3) that pump protons to drive ATP synthesis, with oxygen as the final electron acceptor forming H2O.",
+        context: "Inhibited by high ATP and stimulated by rising ADP."
+      },
+      {
+        id: "FC38",
+        category: "Oxidative System",
+        term: "Isocitrate Dehydrogenase (Krebs Rate-Limiter)",
+        definition: "The rate-limiting enzyme of the Krebs cycle, converting isocitrate to alpha-ketoglutarate; stimulated by ADP and inhibited by ATP.",
+        context: "Krebs cycle rate also slows if NAD+/FAD2+ are scarce or if GTP buildup raises succinyl-CoA to inhibit citrate formation."
+      },
+      {
+        id: "FC39",
+        category: "Oxidative System",
+        term: "Hormone-Sensitive Lipase",
+        definition: "The enzyme inside adipocytes and skeletal muscle cells that breaks down stored triglycerides into free fatty acids and glycerol for energy metabolism.",
+        context: "Activated by exercise-induced catecholamines (epinephrine/norepinephrine) and suppressed by high insulin."
+      },
+      {
+        id: "FC40",
+        category: "Oxidative System",
+        term: "Beta Oxidation",
+        definition: "The mitochondrial pathway that sequentially cleaves free fatty acids into two-carbon acetyl-CoA molecules (which enter the Krebs cycle) and hydrogen atoms (carried by NADH and FADH2 to the ETC).",
+        context: "Requires oxygen and intact Krebs cycle intermediates to process acetyl-CoA."
+      },
+      {
+        id: "FC41",
+        category: "Oxidative System",
+        term: "18-Carbon Triglyceride ATP Yield",
+        definition: "Complete aerobic oxidation of one typical 18-carbon triglyceride yields 463 ATP: 22 ATP from its glycerol backbone plus 441 ATP from its three fatty acids (3 × 147 ATP).",
+        context: "Demonstrates why fat is the body's most energy-dense fuel reserve."
+      },
+      {
+        id: "FC42",
+        category: "Oxidative System",
+        term: "Protein Oxidation & Deamination",
+        definition: "Amino acids are not a major fuel except during starvation or prolonged steady-state exercise (>90 min); they undergo deamination (excreting urea) to enter as pyruvate, acetyl-CoA, or Krebs intermediates.",
+        context: "Adequate carbohydrate availability spares skeletal muscle protein from catabolic oxidation during long workouts."
+      },
+      {
+        id: "FC43",
+        category: "Oxidative System",
+        term: "Common Metabolic Intermediate (Acetyl-CoA)",
+        definition: "Carbohydrates (via pyruvate), fats (via beta oxidation), and proteins (via deaminated amino acids) all converge into acetyl-CoA to enter the Krebs cycle.",
+        context: "Serves as the central metabolic crossroads of aerobic energy production (Figure 3.7)."
+      },
+      {
+        id: "FC44",
+        category: "Oxidative System",
+        term: "Resting Substrate Mix",
+        definition: "At rest, approximately 70% of ATP is derived from fat oxidation and 30% from carbohydrate oxidation.",
+        context: "Because resting ATP demand is low, slow beta oxidation easily meets energy requirements."
+      },
+
+      // --- RANKINGS & SUBSTRATES (9 Cards) ---
+      {
+        id: "FC45",
+        category: "Rankings & Substrates",
+        term: "Rate of ATP Production Ranking (1 = Fastest to 5 = Slowest)",
+        definition: "1. Phosphagen → 2. Fast glycolysis → 3. Slow glycolysis → 4. Oxidation of carbohydrate → 5. Oxidation of fat and protein.",
+        context: "High-power movements demand pathways at the top of the rate ranking."
+      },
+      {
+        id: "FC46",
+        category: "Rankings & Substrates",
+        term: "Capacity of ATP Production Ranking (1 = Greatest to 5 = Least)",
+        definition: "1. Oxidation of fat and protein → 2. Oxidation of carbohydrate → 3. Slow glycolysis → 4. Fast glycolysis → 5. Phosphagen.",
+        context: "Exact inverse of the rate ranking—the faster a system produces ATP, the sooner its fuel runs out."
+      },
+      {
+        id: "FC47",
+        category: "Rankings & Substrates",
+        term: "Event Duration Table: 0–6 s & 6–30 s",
+        definition: "0–6 seconds (very intense) = Phosphagen system; 6–30 seconds (intense) = Phosphagen system and fast glycolysis.",
+        context: "Covers weightlifting sets, jumps, throws, and 50–200 m sprints."
+      },
+      {
+        id: "FC48",
+        category: "Rankings & Substrates",
+        term: "Event Duration Table: 30 s–2 min, 2–3 min & >3 min",
+        definition: "30 s–2 min (heavy) = Fast glycolysis; 2–3 min (moderate) = Fast glycolysis and oxidative system; >3 min (light) = Oxidative system.",
+        context: "Applies to best-effort maximal sustained durations."
+      },
+      {
+        id: "FC49",
+        category: "Rankings & Substrates",
+        term: "Body Glycogen Storage Totals",
+        definition: "Total body glycogen is limited to ~500 g (~2,000 kcal): approximately 300–400 g stored in total skeletal muscle and 70–100 g stored in the liver.",
+        context: "Both anaerobic (sprint/resistance) and aerobic training increase resting muscle glycogen concentrations."
+      },
+      {
+        id: "FC50",
+        category: "Rankings & Substrates",
+        term: "Muscle Glycogen vs. Liver Glycogen Roles",
+        definition: "Muscle glycogen is the primary carbohydrate fuel during moderate- and high-intensity exercise; liver glycogen maintains blood glucose and becomes increasingly important during low-intensity, long-duration exercise.",
+        context: "Muscle glycogen lacks the enzyme needed to release free glucose back into the bloodstream—it fuels only the fiber where it is stored."
+      },
+      {
+        id: "FC51",
+        category: "Rankings & Substrates",
+        term: "The Crossover Concept",
+        definition: "While fat oxidation predominates at rest and light intensity, glycogen becomes the preferred fuel source at exercise intensities above ~60% to 75% of VO2max.",
+        context: "Driven by increased sympathetic output, fast-twitch fiber recruitment, and accelerated muscle glycogenolysis."
+      },
+      {
+        id: "FC52",
+        category: "Rankings & Substrates",
+        term: "Substrate Shift in High-Intensity vs. Prolonged Steady-State",
+        definition: "During high-intensity aerobic exercise, nearly 100% of energy comes from carbohydrates; during prolonged submaximal steady-state work, fuel gradually shifts back toward fats and protein.",
+        context: "Depletion of muscle glycogen forces pace to slow down to match the slower ATP rate of fat oxidation ('hitting the wall')."
+      },
+      {
+        id: "FC53",
+        category: "Rankings & Substrates",
+        term: "Muscle Glycogen Repletion Timeline",
+        definition: "Complete muscle glycogen resynthesis can take up to 24 hours after exhaustive exercise, and requires even longer if the bout involved extensive eccentric muscle damage.",
+        context: "Important when scheduling back-to-back high-volume training days or eccentric-heavy sessions."
+      },
+
+      // --- O2 KINETICS & SPECIFICITY (7 Cards) ---
+      {
+        id: "FC54",
+        category: "O2 Kinetics & Specificity",
+        term: "Steady-State Oxygen Uptake",
+        definition: "The plateau reached after the first few minutes of constant-power, low-to-moderate intensity exercise where aerobic oxygen consumption equals cellular oxygen demand.",
+        context: "Indicates that aerobic ATP production is fully meeting the energy cost of the activity without progressive lactate buildup."
+      },
+      {
+        id: "FC55",
+        category: "O2 Kinetics & Specificity",
+        term: "Oxygen Deficit",
+        definition: "The anaerobic energy contribution (from phosphagens and fast glycolysis) supplying ATP at the start of an exercise bout before oxygen uptake reaches steady state.",
+        context: "In high-intensity exercise above VO2max (e.g., 80%+ max power), required VO2 exceeds attainable VO2 and oxygen deficit persists throughout the bout."
+      },
+      {
+        id: "FC56",
+        category: "O2 Kinetics & Specificity",
+        term: "Excess Postexercise Oxygen Consumption (EPOC)",
+        definition: "Also termed oxygen debt; postexercise oxygen uptake elevated above resting baseline used to restore the body to its pre-exercise physiological condition.",
+        context: "Supports ATP/CP resynthesis, lactate clearance, myoglobin/hemoglobin reoxygenation, and elevated post-workout body temperature/HR."
+      },
+      {
+        id: "FC57",
+        category: "O2 Kinetics & Specificity",
+        term: "Inverse Intensity–Duration Law",
+        definition: "The higher the exercise intensity, the shorter the sustainable duration and the greater the reliance on fast, low-capacity anaerobic systems; the lower the intensity, the longer the duration and the greater the reliance on slow, high-capacity oxidative systems.",
+        context: "The foundational rule for analyzing any sport or gym exercise."
+      },
+      {
+        id: "FC58",
+        category: "O2 Kinetics & Specificity",
+        term: "Intermittent Metabolic Profile of Training",
+        definition: "Most sports (football, tennis, cardio kickboxing) and resistance workouts consist of high-intensity bouts exceeding maximal aerobic power interspersed with rest periods.",
+        context: "Rest period length dictates whether subsequent intervals stress phosphagen power or glycolytic endurance."
+      },
+      {
+        id: "FC59",
+        category: "O2 Kinetics & Specificity",
+        term: "Metabolic Specificity of Training",
+        definition: "Selecting specific exercise intensities, durations, and rest intervals to selectively overload and adapt the targeted energy system(s) required for a client's goal.",
+        context: "Example: Short sprints + long rest for a softball base-runner (phosphagen) vs. extended steady cardio for an Alpine hiker (oxidative)."
+      },
+      {
+        id: "FC60",
+        category: "O2 Kinetics & Specificity",
+        term: "Glycolytic Training Adaptation",
+        definition: "Challenging the glycolytic system with repeated moderate-to-high intensity bouts alters lactate production/clearance and improves the lactate threshold (LT).",
+        context: "Demonstrates that all three energy systems adapt specifically to the metabolic stress imposed upon them."
+      }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE (Synced with Study Vault, Mixer, Spiral & Schedule)
+    // =========================================================================
+    const CHAPTER_ID = 'ch3';
+    const PASS_THRESHOLD_PCT = 85;
+    const STORAGE_KEY = 'nsca_ch3_bioenergetics_mastery_v1';
+    const SHARED_MASTERY_KEY = 'nsca_ch3_vocab_mastery_v1';
+    const SHARED_REVIEW_KEY = 'nsca_ch3_vocab_review_v1';
+    const QUIZ_GATES_KEY = 'nsca_cpt_quiz_gates_v1';
+    const SCHEDULE_TRACKER_KEY = 'nsca_cpt_tracker_v2';
+    const SPIRAL_MISSED_KEY = 'nsca_spiral_missed_v1';
+    const THEME_KEY = 'nsca_ch1_theme_v1';
+
+    let masteredQSet = new Set();
+    let masteredFCSet = new Set();
+    let extraReviewSet = new Set();
+    let currentMode = 'quiz';
+
+    // Quiz runtime state
+    let quizConfig = {
+      topic: 'All',
+      length: 10,
+      unmasteredOnly: false
+    };
+    let activeQuestions = [];
+    let isRetryMissedRun = false;
+    let currentQIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let missedList = [];
+    let topicBreakdown = {};
+    let currentAnswered = false;
+
+    // Flashcard runtime state
+    let filteredDeck = [...FLASHCARD_DECK];
+    let fcIdx = 0;
+    let isFlipped = false;
+
+    function getTodayLocalIso() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function navigateVault(path) {
+      try {
+        if (window.top && window.top !== window) {
+          window.top.location.href = path;
+          return;
+        }
+      } catch (e) {}
+      window.location.href = path;
+    }
+
+    function goToStudySchedule() {
+      navigateVault('/study/nsca_cpt_study_schedule_progress_tracker.html');
+    }
+
+    function goToFlashcardMixer() {
+      navigateVault('/study/flashcards');
+    }
+
+    function goToSpiralReview() {
+      navigateVault('/study/spiral');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadTheme();
+      loadState();
+      updateTopicCounts();
+      updateMasteryBars();
+      updateGateBanner();
+      filterFlashcards();
+      renderReference();
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedMode = params.get('mode');
+      if (requestedMode === 'flashcards') {
+        switchMode('flashcards');
+      } else if (requestedMode === 'glossary' || requestedMode === 'reference') {
+        switchMode('reference');
+      } else if (requestedMode === 'quiz') {
+        switchMode('quiz');
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (
+        e.key === SHARED_MASTERY_KEY ||
+        e.key === SHARED_REVIEW_KEY ||
+        e.key === QUIZ_GATES_KEY ||
+        e.key === STORAGE_KEY
+      ) {
+        loadState();
+        updateMasteryBars();
+        updateGateBanner();
+        if (currentMode === 'flashcards') renderFlashcard();
+        if (currentMode === 'reference') renderReference();
+      }
+    });
+
+    function loadTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    }
+
+    function loadState() {
+      const qIds = new Set(QUIZ_BANK.map(q => q.id));
+      const fcIds = new Set(FLASHCARD_DECK.map(c => c.id));
+      masteredQSet = new Set();
+      masteredFCSet = new Set();
+      extraReviewSet = new Set();
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.masteredQuestions)) {
+            parsed.masteredQuestions.forEach(id => { if (qIds.has(id)) masteredQSet.add(id); });
+          }
+          if (parsed && Array.isArray(parsed.masteredCards)) {
+            parsed.masteredCards.forEach(id => { if (fcIds.has(id)) masteredFCSet.add(id); });
+          }
+        }
+      } catch (e) {}
+
+      // Merge shared mastery key used by Multi-Chapter Mixer & Spiral Lab
+      try {
+        const rawShared = localStorage.getItem(SHARED_MASTERY_KEY);
+        if (rawShared) {
+          const arr = JSON.parse(rawShared);
+          if (Array.isArray(arr)) {
+            arr.forEach(id => {
+              if (fcIds.has(id)) masteredFCSet.add(id);
+              if (qIds.has(id)) masteredQSet.add(id);
+            });
+          }
+        }
+      } catch (e) {}
+
+      // Load shared ★ Extra Review flags
+      try {
+        const rawRev = localStorage.getItem(SHARED_REVIEW_KEY);
+        if (rawRev) {
+          const arr = JSON.parse(rawRev);
+          if (Array.isArray(arr)) {
+            arr.forEach(id => {
+              if (fcIds.has(id) || qIds.has(id)) extraReviewSet.add(id);
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          masteredQuestions: [...masteredQSet],
+          masteredCards: [...masteredFCSet]
+        }));
+        localStorage.setItem(
+          SHARED_MASTERY_KEY,
+          JSON.stringify([...new Set([...masteredFCSet, ...masteredQSet])])
+        );
+        localStorage.setItem(
+          SHARED_REVIEW_KEY,
+          JSON.stringify([...extraReviewSet])
+        );
+      } catch (e) {
+        console.warn('Failed to save mastery state:', e);
+      }
+      updateMasteryBars();
+    }
+
+    function updateMasteryBars() {
+      const qTotal = QUIZ_BANK.length;
+      const qCount = masteredQSet.size;
+      const qPct = Math.round((qCount / qTotal) * 100);
+      document.getElementById('quiz-mastered-badge').textContent = `${qCount} / ${qTotal} Mastered (${qPct}%)`;
+      document.getElementById('quiz-mastery-bar').style.width = `${qPct}%`;
+
+      const fcTotal = FLASHCARD_DECK.length;
+      const fcCount = masteredFCSet.size;
+      const fcPct = Math.round((fcCount / fcTotal) * 100);
+      document.getElementById('fc-mastered-badge').textContent = `${fcCount} / ${fcTotal} Mastered (${fcPct}%)`;
+      document.getElementById('fc-mastery-bar').style.width = `${fcPct}%`;
+
+      const revCount = FLASHCARD_DECK.filter(c => extraReviewSet.has(c.id)).length;
+      const revBadge = document.getElementById('fc-review-badge');
+      if (revBadge) {
+        revBadge.innerHTML = `&#9733; ${revCount} Extra Review`;
+      }
+    }
+
+    function getQuizGateRecord() {
+      const fallback = { passed: false, bestScorePct: 0, lastScorePct: null, attempts: 0, passedAt: '' };
+      try {
+        const raw = localStorage.getItem(QUIZ_GATES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed[CHAPTER_ID]) {
+            return { ...fallback, ...parsed[CHAPTER_ID] };
+          }
+        }
+      } catch (e) {}
+      return fallback;
+    }
+
+    function updateGateBanner() {
+      const gate = getQuizGateRecord();
+      const textEl = document.getElementById('gate-status-text');
+      const pillEl = document.getElementById('gate-status-pill');
+      if (!textEl || !pillEl) return;
+
+      if (gate.passed) {
+        textEl.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-bold">&#10003; Chapter 3 Mastery Gate Passed!</span> Best Score: <strong>${gate.bestScorePct}%</strong> across ${gate.attempts} attempt${gate.attempts === 1 ? '' : 's'}. Ch. 4&rsquo;s Cumulative Unlock Quiz is now ready!`;
+        pillEl.innerHTML = `&#10003; Passed (${gate.bestScorePct}%)`;
+        pillEl.className = 'px-2.5 py-1 rounded-full font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
+      } else if (gate.attempts > 0) {
+        textEl.innerHTML = `Current Best: <strong>${gate.bestScorePct}%</strong> (${gate.attempts} attempt${gate.attempts === 1 ? '' : 's'}). Score <strong class="text-nsca-600 dark:text-nsca-400">${PASS_THRESHOLD_PCT}%+</strong> to complete Ch. 3 &amp; unlock Ch. 4&rsquo;s Cumulative Gate.`;
+        pillEl.textContent = `Best: ${gate.bestScorePct}% • Need ${PASS_THRESHOLD_PCT}%+`;
+        pillEl.className = 'px-2.5 py-1 rounded-full font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30';
+      }
+    }
+
+    function syncChapterPassToSchedule(passedAtIso) {
+      try {
+        const raw = localStorage.getItem(SCHEDULE_TRACKER_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.chapters)) return;
+        const ch = parsed.chapters.find(c => c.id === CHAPTER_ID);
+        if (!ch) return;
+
+        ch.completed = true;
+        ch.manuallyUnchecked = false;
+        if (!ch.actualDate) {
+          ch.actualDate = passedAtIso;
+        }
+        if (Array.isArray(ch.subtopics)) {
+          ch.subtopicsChecked = ch.subtopics.map(() => true);
+          const prevDates = Array.isArray(ch.subtopicsDates) ? ch.subtopicsDates : [];
+          ch.subtopicsDates = ch.subtopics.map((_, idx) => prevDates[idx] || passedAtIso);
+        }
+        localStorage.setItem(SCHEDULE_TRACKER_KEY, JSON.stringify(parsed));
+      } catch (e) {}
+    }
+
+    function recordOfficialQuizAttempt(pct) {
+      const todayIso = getTodayLocalIso();
+      const prev = getQuizGateRecord();
+      const passedNow = pct >= PASS_THRESHOLD_PCT;
+      const passed = Boolean(prev.passed) || passedNow;
+      const passedAt = passed ? (prev.passedAt || todayIso) : '';
+
+      const updated = {
+        passed,
+        bestScorePct: Math.max(prev.bestScorePct || 0, pct),
+        lastScorePct: pct,
+        attempts: (prev.attempts || 0) + 1,
+        passedAt
+      };
+
+      try {
+        const raw = localStorage.getItem(QUIZ_GATES_KEY);
+        const allGates = raw ? JSON.parse(raw) : {};
+        allGates[CHAPTER_ID] = updated;
+        localStorage.setItem(QUIZ_GATES_KEY, JSON.stringify(allGates));
+      } catch (e) {}
+
+      if (passedNow) {
+        syncChapterPassToSchedule(passedAt);
+      }
+
+      updateGateBanner();
+      return updated;
+    }
+
+    function syncSpiralMissedQuestion(questionId, wasCorrect) {
+      try {
+        const uid = `${CHAPTER_ID}::${questionId}`;
+        const raw = localStorage.getItem(SPIRAL_MISSED_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(arr)) return;
+        const set = new Set(arr);
+        if (wasCorrect) {
+          if (set.delete(uid)) {
+            localStorage.setItem(SPIRAL_MISSED_KEY, JSON.stringify([...set]));
+          }
+        } else if (!set.has(uid)) {
+          set.add(uid);
+          localStorage.setItem(SPIRAL_MISSED_KEY, JSON.stringify([...set]));
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // TAB SWITCHING
+    // =========================================================================
+    function switchMode(mode) {
+      currentMode = mode;
+      ['quiz', 'flashcards', 'reference'].forEach(m => {
+        const view = document.getElementById(`view-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (m === mode) {
+          view.classList.remove('hidden');
+          tab.classList.add('bg-nsca-600', 'text-white', 'shadow-sm');
+          tab.classList.remove('text-slate-600', 'dark:text-slate-300');
+        } else {
+          view.classList.add('hidden');
+          tab.classList.remove('bg-nsca-600', 'text-white', 'shadow-sm');
+          tab.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      });
+
+      if (mode === 'flashcards') filterFlashcards();
+      if (mode === 'reference') renderReference();
+    }
+
+    // =========================================================================
+    // EXAM-STYLE QUIZ LOGIC
+    // =========================================================================
+    function updateTopicCounts() {
+      const counts = {
+        'All': QUIZ_BANK.length,
+        'Foundations & ATP': 0,
+        'Phosphagen System': 0,
+        'Glycolysis & Lactate': 0,
+        'Oxidative System & Substrates': 0,
+        'Practical Application & O2 Kinetics': 0
+      };
+      QUIZ_BANK.forEach(q => { counts[q.topic]++; });
+      Object.keys(counts).forEach(t => {
+        const el = document.getElementById(`qcount-${t}`);
+        if (el) el.textContent = `${counts[t]} questions`;
+      });
+      updateAvailableQuizPill();
+    }
+
+    function getFilteredQuestions() {
+      return QUIZ_BANK.filter(q => {
+        const topicMatch = quizConfig.topic === 'All' || q.topic === quizConfig.topic;
+        const mastMatch = !quizConfig.unmasteredOnly || !masteredQSet.has(q.id);
+        return topicMatch && mastMatch;
+      });
+    }
+
+    function updateAvailableQuizPill() {
+      const pool = getFilteredQuestions();
+      document.getElementById('available-q-pill').textContent = `${pool.length} Questions Available`;
+    }
+
+    function setQuizTopic(topic) {
+      quizConfig.topic = topic;
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        if (btn.dataset.topic === topic) {
+          btn.classList.add('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800');
+        } else {
+          btn.classList.remove('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.add('border-slate-200', 'dark:border-slate-800');
+        }
+      });
+      updateAvailableQuizPill();
+    }
+
+    function setQuizLength(len) {
+      quizConfig.length = len;
+      document.querySelectorAll('.len-btn').forEach(btn => {
+        if (String(btn.dataset.len) === String(len)) {
+          btn.classList.add('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800');
+        } else {
+          btn.classList.remove('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.add('border-slate-200', 'dark:border-slate-800');
+        }
+      });
+    }
+
+    function toggleUnmasteredOnly() {
+      quizConfig.unmasteredOnly = !quizConfig.unmasteredOnly;
+      const btn = document.getElementById('unmastered-toggle-btn');
+      const knob = document.getElementById('unmastered-toggle-knob');
+      btn.setAttribute('aria-checked', String(quizConfig.unmasteredOnly));
+      if (quizConfig.unmasteredOnly) {
+        btn.classList.remove('bg-slate-300', 'dark:bg-slate-700');
+        btn.classList.add('bg-nsca-600');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+      } else {
+        btn.classList.add('bg-slate-300', 'dark:bg-slate-700');
+        btn.classList.remove('bg-nsca-600');
+        knob.classList.add('translate-x-0');
+        knob.classList.remove('translate-x-5');
+      }
+      updateAvailableQuizPill();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(customQuestions = null) {
+      isRetryMissedRun = Array.isArray(customQuestions) && customQuestions.length > 0;
+      let pool = customQuestions || getFilteredQuestions();
+      if (pool.length === 0) {
+        pool = QUIZ_BANK.filter(q => quizConfig.topic === 'All' || q.topic === quizConfig.topic);
+      }
+
+      const shuffled = shuffleArray(pool);
+      const count = isRetryMissedRun
+        ? shuffled.length
+        : (quizConfig.length === 'ALL' ? shuffled.length : Math.min(quizConfig.length, shuffled.length));
+
+      activeQuestions = shuffled.slice(0, count).map(item => {
+        const correctText = item.options[item.correct];
+        const shuffledOpts = shuffleArray(item.options);
+        return {
+          ...item,
+          shuffledOptions: shuffledOpts,
+          shuffledCorrectIndex: shuffledOpts.indexOf(correctText)
+        };
+      });
+
+      currentQIdx = 0;
+      score = 0;
+      streak = 0;
+      missedList = [];
+      topicBreakdown = {};
+
+      document.getElementById('quiz-setup').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      currentAnswered = false;
+      const q = activeQuestions[currentQIdx];
+      const total = activeQuestions.length;
+
+      document.getElementById('q-counter').textContent = `Question ${currentQIdx + 1} of ${total}`;
+      document.getElementById('q-score').textContent = score;
+      document.getElementById('q-streak').textContent = streak;
+      document.getElementById('q-progress-bar').style.width = `${((currentQIdx + 1) / total) * 100}%`;
+
+      document.getElementById('q-topic-badge').textContent = q.topic;
+      document.getElementById('q-id-label').textContent = q.id;
+      document.getElementById('q-stem').textContent = q.stem;
+
+      document.getElementById('q-feedback').classList.add('hidden');
+      document.getElementById('q-next-btn').classList.add('hidden');
+
+      const optionsEl = document.getElementById('q-options');
+      optionsEl.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.shuffledOptions.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.idx = idx;
+        btn.onclick = () => selectOption(idx);
+        btn.className = 'opt-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 hover:border-nsca-500 hover:bg-nsca-500/5 transition-all flex items-start gap-3.5 group cursor-pointer';
+        btn.innerHTML = `
+          <span class="w-7 h-7 mt-0.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 group-hover:border-nsca-500 flex items-center justify-center text-xs font-bold shrink-0">
+            ${letters[idx]}
+          </span>
+          <span class="font-medium text-sm sm:text-base leading-snug">${optText}</span>
+        `;
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(chosenIdx) {
+      if (currentAnswered) return;
+      currentAnswered = true;
+
+      const q = activeQuestions[currentQIdx];
+      const isCorrect = chosenIdx === q.shuffledCorrectIndex;
+
+      if (!topicBreakdown[q.topic]) {
+        topicBreakdown[q.topic] = { correct: 0, total: 0 };
+      }
+      topicBreakdown[q.topic].total++;
+
+      if (isCorrect) {
+        score++;
+        streak++;
+        topicBreakdown[q.topic].correct++;
+        syncSpiralMissedQuestion(q.id, true);
+      } else {
+        streak = 0;
+        missedList.push(q);
+        syncSpiralMissedQuestion(q.id, false);
+      }
+
+      document.getElementById('q-score').textContent = score;
+      document.getElementById('q-streak').textContent = streak;
+
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.disabled = true;
+        const idx = Number(btn.dataset.idx);
+        if (idx === q.shuffledCorrectIndex) {
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/50');
+          btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300');
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/50');
+          btn.classList.add('border-rose-500', 'bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const fb = document.getElementById('q-feedback');
+      const fbTitle = document.getElementById('q-feedback-title');
+      const fbRationale = document.getElementById('q-feedback-rationale');
+      const fbDistractors = document.getElementById('q-feedback-distractors');
+
+      fb.classList.remove('hidden', 'border-emerald-500/40', 'bg-emerald-500/10', 'border-rose-500/40', 'bg-rose-500/10');
+      if (isCorrect) {
+        fb.classList.add('border-emerald-500/40', 'bg-emerald-500/10');
+        fbTitle.textContent = 'Correct!';
+        fbTitle.className = 'font-bold text-base text-emerald-600 dark:text-emerald-400';
+      } else {
+        fb.classList.add('border-rose-500/40', 'bg-rose-500/10');
+        fbTitle.textContent = 'Incorrect';
+        fbTitle.className = 'font-bold text-base text-rose-600 dark:text-rose-400';
+      }
+
+      fbRationale.innerHTML = `<strong class="font-semibold">Rationale:</strong> ${q.rationale}`;
+      fbDistractors.innerHTML = `<strong class="font-semibold">Why distractors fail:</strong> ${q.distractorNote}`;
+
+      updateQuizActionButtons();
+
+      const nextBtn = document.getElementById('q-next-btn');
+      nextBtn.textContent = currentQIdx < activeQuestions.length - 1 ? 'Next Question \u2192' : 'View Exam Summary \u2192';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function updateQuizActionButtons() {
+      const q = activeQuestions[currentQIdx];
+      const masterBtn = document.getElementById('q-master-toggle');
+      const revBtn = document.getElementById('q-review-toggle');
+      const isMast = masteredQSet.has(q.id);
+      const isRev = extraReviewSet.has(q.id);
+
+      if (isMast) {
+        masterBtn.textContent = '\u2713 Mastered';
+        masterBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-emerald-500/40 bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 cursor-pointer';
+      } else {
+        masterBtn.textContent = '+ Mark Mastered';
+        masterBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-nsca-500 text-slate-600 dark:text-slate-300 cursor-pointer';
+      }
+
+      if (revBtn) {
+        if (isRev) {
+          revBtn.textContent = '\u2605 Extra Review';
+          revBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-amber-500/50 bg-amber-500/20 text-amber-600 dark:text-amber-300 cursor-pointer';
+        } else {
+          revBtn.textContent = '+ Extra Review';
+          revBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-slate-600 dark:text-slate-300 cursor-pointer';
+        }
+      }
+    }
+
+    function toggleCurrentQuestionMastered() {
+      const q = activeQuestions[currentQIdx];
+      if (masteredQSet.has(q.id)) {
+        masteredQSet.delete(q.id);
+      } else {
+        masteredQSet.add(q.id);
+        extraReviewSet.delete(q.id);
+      }
+      saveState();
+      updateQuizActionButtons();
+    }
+
+    function toggleCurrentQuestionExtraReview() {
+      const q = activeQuestions[currentQIdx];
+      if (extraReviewSet.has(q.id)) {
+        extraReviewSet.delete(q.id);
+      } else {
+        extraReviewSet.add(q.id);
+        masteredQSet.delete(q.id);
+      }
+      saveState();
+      updateQuizActionButtons();
+    }
+
+    function nextQuestion() {
+      if (currentQIdx < activeQuestions.length - 1) {
+        currentQIdx++;
+        renderQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.remove('hidden');
+
+      const total = activeQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      const neededCorrect = Math.ceil((PASS_THRESHOLD_PCT / 100) * total);
+
+      document.getElementById('summary-badge').textContent = `${pct}%`;
+      document.getElementById('summary-subtitle').textContent = `You answered ${score} out of ${total} exam questions correctly.`;
+
+      const gateBanner = document.getElementById('summary-gate-banner');
+      const continueBtn = document.getElementById('continue-schedule-btn');
+      const titleEl = document.getElementById('summary-title');
+
+      if (!isRetryMissedRun) {
+        const gateRec = recordOfficialQuizAttempt(pct);
+        if (pct >= PASS_THRESHOLD_PCT) {
+          titleEl.textContent = 'Chapter 3 Mastery Gate Passed!';
+          gateBanner.className = 'mt-3 p-3.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-semibold';
+          gateBanner.innerHTML = `&#10003; Scored <strong>${pct}%</strong> (${PASS_THRESHOLD_PCT}%+ required)! Chapter 3 is stamped complete and Chapter 4&rsquo;s Cumulative Unlock Quiz is now available.`;
+        } else {
+          titleEl.textContent = 'Keep Going — Unlimited Retakes!';
+          gateBanner.className = 'mt-3 p-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-semibold';
+          gateBanner.innerHTML = `Need <strong>${PASS_THRESHOLD_PCT}%+</strong> (${neededCorrect}/${total} correct) on an official quiz to pass Chapter 3. Best so far: <strong>${gateRec.bestScorePct}%</strong>.`;
+        }
+        if (gateRec.passed) {
+          continueBtn.classList.remove('hidden');
+        } else {
+          continueBtn.classList.add('hidden');
+        }
+      } else {
+        titleEl.textContent = 'Missed-Question Drill Complete!';
+        gateBanner.className = 'mt-3 p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-semibold';
+        gateBanner.textContent = 'Missed-item drills sharpen retention without altering your official 85% gate attempt count.';
+        if (getQuizGateRecord().passed) {
+          continueBtn.classList.remove('hidden');
+        } else {
+          continueBtn.classList.add('hidden');
+        }
+      }
+
+      const breakdownEl = document.getElementById('summary-breakdown');
+      breakdownEl.innerHTML = '';
+      Object.keys(topicBreakdown).forEach(topic => {
+        const st = topicBreakdown[topic];
+        const tPct = Math.round((st.correct / st.total) * 100);
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800';
+        card.innerHTML = `
+          <div class="text-xs font-semibold text-slate-400 truncate" title="${topic}">${topic}</div>
+          <div class="text-xl font-extrabold mt-1 text-nsca-600 dark:text-nsca-400">${tPct}%</div>
+          <div class="text-xs text-slate-500 mt-0.5">${st.correct} / ${st.total} correct</div>
+        `;
+        breakdownEl.appendChild(card);
+      });
+
+      const missedSection = document.getElementById('missed-section');
+      const missedListEl = document.getElementById('missed-list');
+      const retryBtn = document.getElementById('retry-missed-btn');
+
+      if (missedList.length === 0) {
+        missedSection.classList.add('hidden');
+        retryBtn.classList.add('hidden');
+      } else {
+        missedSection.classList.remove('hidden');
+        retryBtn.classList.remove('hidden');
+        document.getElementById('missed-count-btn').textContent = missedList.length;
+        missedListEl.innerHTML = '';
+
+        missedList.forEach(item => {
+          const correctOpt = item.options[item.correct];
+          const div = document.createElement('div');
+          div.className = 'p-4 rounded-xl bg-rose-500/5 border border-rose-500/20 text-sm space-y-1.5';
+          div.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold text-rose-500">${item.id} &bull; ${item.topic}</span>
+            </div>
+            <p class="font-semibold text-slate-900 dark:text-slate-100">${item.stem}</p>
+            <p class="text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 font-semibold">&#10003; Correct: ${correctOpt}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400">${item.rationale}</p>
+          `;
+          missedListEl.appendChild(div);
+        });
+      }
+    }
+
+    function retryMissedQuestions() {
+      if (missedList.length > 0) {
+        startQuiz([...missedList]);
+      }
+    }
+
+    function quitQuiz() {
+      resetQuizToSetup();
+    }
+
+    function resetQuizToSetup() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.add('hidden');
+      document.getElementById('quiz-setup').classList.remove('hidden');
+      updateAvailableQuizPill();
+    }
+
+    // =========================================================================
+    // ACTIVE RECALL FLASHCARDS LOGIC (WITH ★ EXTRA REVIEW)
+    // =========================================================================
+    function filterFlashcards() {
+      const cat = document.getElementById('fc-category-filter').value;
+      const status = document.getElementById('fc-status-filter').value;
+
+      filteredDeck = FLASHCARD_DECK.filter(card => {
+        const catMatch = cat === 'All' || card.category === cat;
+        const isMast = masteredFCSet.has(card.id);
+        const isRev = extraReviewSet.has(card.id);
+        let statusMatch = true;
+        if (status === 'mastered') statusMatch = isMast;
+        else if (status === 'extra_review') statusMatch = isRev;
+        else if (status === 'unmastered') statusMatch = !isMast;
+        else if (status === 'needs_work' || status === 'review') statusMatch = !isMast || isRev;
+        return catMatch && statusMatch;
+      });
+
+      fcIdx = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      filteredDeck = shuffleArray(filteredDeck);
+      fcIdx = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const emptyEl = document.getElementById('fc-empty-state');
+      const stageEl = document.getElementById('fc-stage');
+      const controlsEl = document.getElementById('fc-controls');
+      const counterEl = document.getElementById('fc-counter');
+
+      if (filteredDeck.length === 0) {
+        emptyEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        controlsEl.classList.add('hidden');
+        counterEl.textContent = '0 / 0';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+      controlsEl.classList.remove('hidden');
+
+      const card = filteredDeck[fcIdx];
+      const cardEl = document.getElementById('fc-card');
+
+      if (isFlipped) {
+        cardEl.classList.add('rotate-y-180');
+      } else {
+        cardEl.classList.remove('rotate-y-180');
+      }
+
+      counterEl.textContent = `${fcIdx + 1} / ${filteredDeck.length}`;
+      document.getElementById('fc-front-cat').textContent = card.category;
+      document.getElementById('fc-term').textContent = card.term;
+      document.getElementById('fc-back-term').textContent = card.term;
+      document.getElementById('fc-back-cat').textContent = card.category;
+      document.getElementById('fc-definition').textContent = card.definition;
+      document.getElementById('fc-context').textContent = card.context;
+
+      const isMastered = masteredFCSet.has(card.id);
+      const isExtraReview = extraReviewSet.has(card.id);
+      const statusBadge = document.getElementById('fc-front-status');
+      const masterBtn = document.getElementById('fc-master-btn');
+      const reviewBtn = document.getElementById('fc-review-btn');
+
+      if (isExtraReview) {
+        statusBadge.textContent = '\u2605 Extra Review';
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/40';
+      } else if (isMastered) {
+        statusBadge.textContent = '\u2713 Mastered';
+        statusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+      } else {
+        statusBadge.textContent = 'Needs Work';
+        statusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500';
+      }
+
+      if (reviewBtn) {
+        if (isExtraReview) {
+          reviewBtn.textContent = '\u2605 Extra Review (On)';
+          reviewBtn.className = 'py-3.5 px-4 rounded-xl bg-amber-500 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+        } else {
+          reviewBtn.textContent = '\u2605 Extra Review';
+          reviewBtn.className = 'py-3.5 px-4 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+        }
+      }
+
+      if (isMastered) {
+        masterBtn.textContent = '\u2713 Mastered (Undo)';
+        masterBtn.className = 'py-3.5 px-4 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+      } else {
+        masterBtn.textContent = '\u2713 Mark Mastered';
+        masterBtn.className = 'py-3.5 px-4 rounded-xl bg-emerald-600/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+      }
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      renderFlashcard();
+    }
+
+    function nextCard() {
+      if (filteredDeck.length === 0) return;
+      isFlipped = false;
+      fcIdx = (fcIdx + 1) % filteredDeck.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (filteredDeck.length === 0) return;
+      isFlipped = false;
+      fcIdx = (fcIdx - 1 + filteredDeck.length) % filteredDeck.length;
+      renderFlashcard();
+    }
+
+    function toggleFlashcardMastered() {
+      if (filteredDeck.length === 0) return;
+      const card = filteredDeck[fcIdx];
+      if (masteredFCSet.has(card.id)) {
+        masteredFCSet.delete(card.id);
+      } else {
+        masteredFCSet.add(card.id);
+        extraReviewSet.delete(card.id);
+      }
+      saveState();
+      renderFlashcard();
+    }
+
+    function toggleFlashcardExtraReview() {
+      if (filteredDeck.length === 0) return;
+      const card = filteredDeck[fcIdx];
+      if (extraReviewSet.has(card.id)) {
+        extraReviewSet.delete(card.id);
+      } else {
+        extraReviewSet.add(card.id);
+        masteredFCSet.delete(card.id);
+      }
+      saveState();
+      renderFlashcard();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (currentMode === 'flashcards') {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipCard();
+        } else if (e.code === 'ArrowRight') {
+          e.preventDefault();
+          nextCard();
+        } else if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          prevCard();
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          toggleFlashcardExtraReview();
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          toggleFlashcardMastered();
+        }
+      }
+    });
+
+    // =========================================================================
+    // REFERENCE & TABLES VIEW
+    // =========================================================================
+    function renderReference() {
+      const query = document.getElementById('ref-search').value.toLowerCase().trim();
+      const cat = document.getElementById('ref-cat-filter').value;
+      const listEl = document.getElementById('ref-list');
+
+      const matches = FLASHCARD_DECK.filter(item => {
+        const catMatch = cat === 'All' || item.category === cat;
+        const textMatch = !query ||
+          item.term.toLowerCase().includes(query) ||
+          item.definition.toLowerCase().includes(query) ||
+          item.context.toLowerCase().includes(query);
+        return catMatch && textMatch;
+      });
+
+      listEl.innerHTML = '';
+
+      if (matches.length === 0) {
+        listEl.innerHTML = `<div class="p-8 text-center text-sm text-slate-500 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">No matching bioenergetics terms found.</div>`;
+        return;
+      }
+
+      matches.forEach(item => {
+        const isMast = masteredFCSet.has(item.id);
+        const isRev = extraReviewSet.has(item.id);
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500/40 transition-colors';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${item.term}</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-nsca-500/15 text-nsca-600 dark:text-nsca-400">${item.category}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleRefReview('${item.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${isRev ? 'border-amber-500/50 bg-amber-500/20 text-amber-600 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:border-amber-500'}">
+                ${isRev ? '\u2605 Extra Review' : '+ Extra Review'}
+              </button>
+              <button onclick="toggleRefMaster('${item.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${isMast ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:border-nsca-500'}">
+                ${isMast ? '\u2713 Mastered' : 'Mark Mastered'}
+              </button>
+            </div>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-2">${item.definition}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"><span class="font-semibold text-nsca-600 dark:text-nsca-400">Training &amp; Exam Application:</span> ${item.context}</p>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function toggleRefMaster(id) {
+      if (masteredFCSet.has(id)) {
+        masteredFCSet.delete(id);
+      } else {
+        masteredFCSet.add(id);
+        extraReviewSet.delete(id);
+      }
+      saveState();
+      renderReference();
+    }
+
+    function toggleRefReview(id) {
+      if (extraReviewSet.has(id)) {
+        extraReviewSet.delete(id);
+      } else {
+        extraReviewSet.add(id);
+        masteredFCSet.delete(id);
+      }
+      saveState();
+      renderReference();
+    }
+  </script>
+</body>
+</html>

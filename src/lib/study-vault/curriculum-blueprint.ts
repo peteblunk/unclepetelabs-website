@@ -70,7 +70,7 @@ export const NSCA_CURRICULUM_LABS: ChapterLabBlueprint[] = [
     domains: ['Foundations'],
     priority: false,
     targetDate: '2026-12-06',
-    expectedStandaloneFilename: 'nsca_cpt_chapter_3_vocabulary_quiz_flashcards.html',
+    expectedStandaloneFilename: 'nsca_cpt_chapter_3_bioenergetics_study_suite.html',
     passThresholdPct: 85,
     sections: [
       'Essential Terminology',
