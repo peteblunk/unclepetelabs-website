@@ -34,6 +34,7 @@ export interface ChapterFlashcardDeck {
   domains: string[];
   viewerHref: string;
   cards: UnifiedFlashcardItem[];
+  quizItems: UnifiedFlashcardItem[];
 }
 
 export interface CurriculumUnitOutline {
@@ -48,8 +49,9 @@ export interface CurriculumUnitOutline {
   viewerHref: string;
 }
 
-function extractVocabArraySlice(html: string): string | null {
-  const markerMatch = html.match(/(?:const|let|var)\s+VOCAB_DATA\s*=\s*\[/);
+function extractNamedArraySlice(html: string, identifier: string): string | null {
+  const regex = new RegExp(`(?:const|let|var)\\s+${identifier}\\s*=\\s*\\[`);
+  const markerMatch = html.match(regex);
   if (!markerMatch || markerMatch.index === undefined) return null;
 
   const openBracketIdx = html.indexOf('[', markerMatch.index);
@@ -137,7 +139,6 @@ function normalizeJsArrayToJson(rawSlice: string): string {
       continue;
     }
 
-    // Strip // line comments outside strings
     if (ch === '/' && next === '/') {
       while (i < rawSlice.length && rawSlice[i] !== '\n') {
         i++;
@@ -145,7 +146,6 @@ function normalizeJsArrayToJson(rawSlice: string): string {
       continue;
     }
 
-    // Strip /* block comments */ outside strings
     if (ch === '/' && next === '*') {
       i += 2;
       while (i < rawSlice.length && !(rawSlice[i] === '*' && rawSlice[i + 1] === '/')) {
@@ -162,20 +162,13 @@ function normalizeJsArrayToJson(rawSlice: string): string {
       continue;
     }
 
-    // Quote unquoted identifier object keys after '{' or ','
     if (ch === '{' || ch === ',') {
       out += ch;
       i++;
       while (i < rawSlice.length && /\s/.test(rawSlice[i])) {
-        // Also skip comments between comma/brace and next key
-        if (rawSlice[i] === '\n' || rawSlice[i] === '\r' || rawSlice[i] === ' ' || rawSlice[i] === '\t') {
-          out += rawSlice[i];
-          i++;
-        } else {
-          break;
-        }
+        out += rawSlice[i];
+        i++;
       }
-      // Skip any // comments before the key
       while (rawSlice[i] === '/' && rawSlice[i + 1] === '/') {
         while (i < rawSlice.length && rawSlice[i] !== '\n') {
           i++;
@@ -198,7 +191,6 @@ function normalizeJsArrayToJson(rawSlice: string): string {
     i++;
   }
 
-  // Remove trailing commas outside strings (safe on structural closing brackets/braces)
   return out.replace(/,(\s*[}\]])/g, '$1');
 }
 
@@ -216,17 +208,30 @@ interface ParsedRawVocabItem {
   distractors?: string[];
 }
 
-function normalizeQuestionType(val: unknown): ExamQuestionType {
-  if (val === 'applied' || val === 'calculation' || val === 'scenario' || val === 'recall') {
-    return val;
+function inferQuestionType(
+  explicitType: unknown,
+  stem?: string
+): ExamQuestionType {
+  if (
+    explicitType === 'applied' ||
+    explicitType === 'calculation' ||
+    explicitType === 'scenario' ||
+    explicitType === 'recall'
+  ) {
+    return explicitType;
+  }
+  if (!stem) return 'recall';
+  if (/\b(client|lifter|shot-putter|athlete|trainer|hike|jog|cycling|sprint)\b/i.test(stem)) {
+    return 'scenario';
+  }
+  if (/^(why|how|following|during|when|under which)\b/i.test(stem.trim())) {
+    return 'applied';
   }
   return 'recall';
 }
 
-function parseVocabItemsFromHtml(html: string): ParsedRawVocabItem[] {
-  const rawSlice = extractVocabArraySlice(html);
+function parseVocabItemsFromSlice(rawSlice: string | null): ParsedRawVocabItem[] {
   if (!rawSlice) return [];
-
   const normalized = normalizeJsArrayToJson(rawSlice);
 
   try {
@@ -241,17 +246,19 @@ function parseVocabItemsFromHtml(html: string): ParsedRawVocabItem[] {
         const domainsRaw = Array.isArray(obj.domains)
           ? obj.domains.filter((d): d is string => typeof d === 'string' && d.trim().length > 0)
           : undefined;
+        const qText =
+          typeof obj.question === 'string' && obj.question.trim() ? obj.question.trim() : undefined;
 
         return {
           id: String(obj.id),
           term: String(obj.term),
-          system: String(obj.system ?? obj.section ?? 'General'),
+          system: String(obj.system ?? obj.category ?? obj.section ?? 'General'),
           definition: String(obj.definition ?? ''),
           context: String(obj.context ?? ''),
           domain: typeof obj.domain === 'string' ? obj.domain : undefined,
           domains: domainsRaw,
-          questionType: normalizeQuestionType(obj.questionType),
-          question: typeof obj.question === 'string' && obj.question.trim() ? obj.question.trim() : undefined,
+          questionType: inferQuestionType(obj.questionType, qText),
+          question: qText,
           answer: typeof obj.answer === 'string' && obj.answer.trim() ? obj.answer.trim() : undefined,
           distractors: distractorsRaw && distractorsRaw.length > 0 ? distractorsRaw : undefined,
         };
@@ -259,6 +266,97 @@ function parseVocabItemsFromHtml(html: string): ParsedRawVocabItem[] {
   } catch {
     return [];
   }
+}
+
+function parseQuizBankFromSlice(rawSlice: string | null): ParsedRawVocabItem[] {
+  if (!rawSlice) return [];
+  const normalized = normalizeJsArrayToJson(rawSlice);
+
+  try {
+    const parsed = JSON.parse(normalized) as Array<Record<string, unknown>>;
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (obj) =>
+          obj &&
+          typeof obj.id === 'string' &&
+          typeof obj.stem === 'string' &&
+          Array.isArray(obj.options)
+      )
+      .map((obj) => {
+        const opts = (obj.options as unknown[]).map((o) => String(o));
+        const correctIdx = typeof obj.correct === 'number' ? obj.correct : 0;
+        const correctAnswer = opts[correctIdx] ?? opts[0] ?? '';
+        const distractors = opts.filter((_, idx) => idx !== correctIdx);
+        const topic = String(obj.topic ?? 'General');
+        const stem = String(obj.stem).trim();
+        const rationale = String(obj.rationale ?? '');
+        const distractorNote =
+          typeof obj.distractorNote === 'string' && obj.distractorNote.trim()
+            ? `Why distractors fail: ${obj.distractorNote.trim()}`
+            : '';
+
+        const domainsRaw = Array.isArray(obj.domains)
+          ? obj.domains.filter((d): d is string => typeof d === 'string' && d.trim().length > 0)
+          : /Practical Application/i.test(topic)
+            ? ['Foundations', 'Domain II']
+            : undefined;
+
+        return {
+          id: String(obj.id),
+          term: `${topic} (${String(obj.id)})`,
+          system: topic,
+          definition: `Correct: ${correctAnswer}. ${rationale}`.trim(),
+          context: distractorNote,
+          domain: typeof obj.domain === 'string' ? obj.domain : undefined,
+          domains: domainsRaw,
+          questionType: inferQuestionType(obj.questionType, stem),
+          question: stem,
+          answer: correctAnswer,
+          distractors,
+        };
+      });
+  } catch {
+    return [];
+  }
+}
+
+function toUnifiedItem(
+  entry: {
+    chapterId: string;
+    order: number;
+    badge: string;
+    numberLabel: string;
+    title: string;
+    domains: string[];
+  },
+  item: ParsedRawVocabItem
+): UnifiedFlashcardItem {
+  const itemDomains =
+    item.domains && item.domains.length > 0
+      ? item.domains
+      : item.domain
+        ? [item.domain]
+        : entry.domains;
+
+  return {
+    uid: `${entry.chapterId}::${item.id}`,
+    id: item.id,
+    chapterId: entry.chapterId,
+    chapterOrder: entry.order,
+    chapterBadge: entry.badge,
+    chapterLabel: entry.numberLabel,
+    chapterTitle: entry.title,
+    domains: itemDomains,
+    questionType: item.questionType ?? 'recall',
+    term: item.term,
+    system: item.system,
+    definition: item.definition,
+    context: item.context,
+    question: item.question,
+    answer: item.answer,
+    distractors: item.distractors,
+  };
 }
 
 export async function loadCurriculumOutlineAndDecks(): Promise<{
@@ -286,18 +384,34 @@ export async function loadCurriculumOutlineAndDecks(): Promise<{
   for (const entry of entries) {
     if (!entry.hasQuestions) continue;
 
-    let rawItems: ParsedRawVocabItem[] = [];
+    let rawCards: ParsedRawVocabItem[] = [];
+    let rawQuizItems: ParsedRawVocabItem[] = [];
 
     if (entry.standaloneSlug) {
       const fullPath = path.join(studyDir, entry.standaloneSlug);
       const html = await fs.readFile(fullPath, 'utf8').catch(() => '');
       if (html) {
-        rawItems = parseVocabItemsFromHtml(html);
+        const vocabSlice = extractNamedArraySlice(html, 'VOCAB_DATA');
+        if (vocabSlice) {
+          rawCards = parseVocabItemsFromSlice(vocabSlice);
+          rawQuizItems = rawCards;
+        } else {
+          const fcSlice = extractNamedArraySlice(html, 'FLASHCARD_DECK');
+          const qbSlice = extractNamedArraySlice(html, 'QUIZ_BANK');
+          rawCards = parseVocabItemsFromSlice(fcSlice);
+          rawQuizItems = parseQuizBankFromSlice(qbSlice);
+          if (rawCards.length === 0 && rawQuizItems.length > 0) {
+            rawCards = rawQuizItems;
+          }
+          if (rawQuizItems.length === 0 && rawCards.length > 0) {
+            rawQuizItems = rawCards;
+          }
+        }
       }
     } else {
       const bp = NSCA_CURRICULUM_LABS.find((b) => b.chapterId === entry.chapterId);
       if (bp && bp.questions.length > 0) {
-        rawItems = bp.questions.map((q) => ({
+        rawCards = bp.questions.map((q) => ({
           id: q.id,
           term: q.term,
           system: q.section,
@@ -309,10 +423,11 @@ export async function loadCurriculumOutlineAndDecks(): Promise<{
           answer: q.answer,
           distractors: q.distractors,
         }));
+        rawQuizItems = rawCards;
       }
     }
 
-    if (rawItems.length === 0) continue;
+    if (rawCards.length === 0 && rawQuizItems.length === 0) continue;
 
     decks.push({
       chapterId: entry.chapterId,
@@ -322,33 +437,8 @@ export async function loadCurriculumOutlineAndDecks(): Promise<{
       title: entry.title,
       domains: entry.domains,
       viewerHref: entry.viewerHref,
-      cards: rawItems.map((item) => {
-        const itemDomains =
-          item.domains && item.domains.length > 0
-            ? item.domains
-            : item.domain
-              ? [item.domain]
-              : entry.domains;
-
-        return {
-          uid: `${entry.chapterId}::${item.id}`,
-          id: item.id,
-          chapterId: entry.chapterId,
-          chapterOrder: entry.order,
-          chapterBadge: entry.badge,
-          chapterLabel: entry.numberLabel,
-          chapterTitle: entry.title,
-          domains: itemDomains,
-          questionType: item.questionType ?? 'recall',
-          term: item.term,
-          system: item.system,
-          definition: item.definition,
-          context: item.context,
-          question: item.question,
-          answer: item.answer,
-          distractors: item.distractors,
-        };
-      }),
+      cards: rawCards.map((item) => toUnifiedItem(entry, item)),
+      quizItems: rawQuizItems.map((item) => toUnifiedItem(entry, item)),
     });
   }
 

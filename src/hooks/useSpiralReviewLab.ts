@@ -228,7 +228,15 @@ export function useSpiralReviewLab(
     return map;
   }, [decks]);
 
-  const allLiveCards = useMemo(() => decks.flatMap((d) => d.cards), [decks]);
+  const getDeckQuizPool = useCallback(
+    (d: ChapterFlashcardDeck) => (d.quizItems && d.quizItems.length > 0 ? d.quizItems : d.cards),
+    []
+  );
+
+  const allLiveCards = useMemo(
+    () => decks.flatMap((d) => getDeckQuizPool(d)),
+    [decks, getDeckQuizPool]
+  );
 
   // Eligible chapters for Cumulative Unlock Gate: any unit (order >= 2) with >=1 prior live deck
   const gateEligibleUnits = useMemo(() => {
@@ -483,8 +491,8 @@ export function useSpiralReviewLab(
 
   // Summary counts for dashboard pills
   const priorityCounts = useMemo(() => {
-    const activeCards = (mode === 'warmup' ? warmupActiveDecks : gatePriorDecks).flatMap(
-      (d) => d.cards
+    const activeCards = (mode === 'warmup' ? warmupActiveDecks : gatePriorDecks).flatMap((d) =>
+      getDeckQuizPool(d)
     );
     let missed = 0;
     let extraReview = 0;
@@ -500,14 +508,22 @@ export function useSpiralReviewLab(
       extraReview,
       unmastered,
     };
-  }, [mode, warmupActiveDecks, gatePriorDecks, missedSet, isCardExtraReview, isCardMastered]);
+  }, [
+    mode,
+    warmupActiveDecks,
+    gatePriorDecks,
+    getDeckQuizPool,
+    missedSet,
+    isCardExtraReview,
+    isCardMastered,
+  ]);
 
   const isWarmupDoneToday = warmupStats.lastCompletedDate === getTodayLocalIso();
 
   const buildStratifiedQuestions = useCallback(
     (sourceDecks: ChapterFlashcardDeck[], requestedCount: number): SpiralQuizQuestion[] => {
       if (sourceDecks.length === 0) return [];
-      const totalAvailable = sourceDecks.reduce((acc, d) => acc + d.cards.length, 0);
+      const totalAvailable = sourceDecks.reduce((acc, d) => acc + getDeckQuizPool(d).length, 0);
       const targetCount = Math.min(requestedCount, totalAvailable);
       if (targetCount === 0) return [];
 
@@ -522,8 +538,9 @@ export function useSpiralReviewLab(
 
       if (perDeckFloor > 0) {
         for (const deck of sourceDecks) {
-          const take = Math.min(perDeckFloor, deck.cards.length);
-          const picked = pickWeightedSample(deck.cards, take, getCardWeight);
+          const deckPool = getDeckQuizPool(deck);
+          const take = Math.min(perDeckFloor, deckPool.length);
+          const picked = pickWeightedSample(deckPool, take, getCardWeight);
           for (const c of picked) {
             selectedCards.push(c);
             chosenUids.add(c.uid);
@@ -533,7 +550,7 @@ export function useSpiralReviewLab(
 
       if (selectedCards.length < targetCount) {
         const remainingPool = sourceDecks
-          .flatMap((d) => d.cards)
+          .flatMap((d) => getDeckQuizPool(d))
           .filter((c) => !chosenUids.has(c.uid));
         const extraPicked = pickWeightedSample(
           remainingPool,
@@ -544,7 +561,8 @@ export function useSpiralReviewLab(
       }
 
       return shuffleArray(selectedCards).map((card) => {
-        const deckCards = deckByChapterId[card.chapterId]?.cards || [];
+        const parentDeck = deckByChapterId[card.chapterId];
+        const deckCards = parentDeck ? getDeckQuizPool(parentDeck) : [];
         return buildQuestionFromCard(
           card,
           deckCards,
@@ -553,7 +571,7 @@ export function useSpiralReviewLab(
         );
       });
     },
-    [deckByChapterId, allLiveCards, getCardWeight, getCardPriorityReason]
+    [deckByChapterId, allLiveCards, getDeckQuizPool, getCardWeight, getCardPriorityReason]
   );
 
   const startSpiralQuiz = useCallback(() => {
@@ -576,7 +594,8 @@ export function useSpiralReviewLab(
   const retrySessionMissed = useCallback(() => {
     if (sessionMissedCards.length === 0) return;
     const built = shuffleArray(sessionMissedCards).map((card) => {
-      const deckCards = deckByChapterId[card.chapterId]?.cards || [];
+      const parentDeck = deckByChapterId[card.chapterId];
+      const deckCards = parentDeck ? getDeckQuizPool(parentDeck) : [];
       return buildQuestionFromCard(card, deckCards, allLiveCards, 'missed');
     });
 

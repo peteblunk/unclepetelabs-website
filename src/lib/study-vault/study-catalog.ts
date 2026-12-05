@@ -71,7 +71,13 @@ function classifyStudyDocument(filename: string): {
     };
   }
 
-  if (isAppendix && (lower.includes('quiz') || lower.includes('flashcard') || lower.includes('vocab'))) {
+  if (
+    isAppendix &&
+    (lower.includes('quiz') ||
+      lower.includes('flashcard') ||
+      lower.includes('vocab') ||
+      lower.includes('study_suite'))
+  ) {
     return {
       category: 'quiz',
       chapterNumber: 26,
@@ -80,7 +86,12 @@ function classifyStudyDocument(filename: string): {
     };
   }
 
-  if (chapterMatch || lower.includes('quiz') || lower.includes('flashcard')) {
+  if (
+    chapterMatch ||
+    lower.includes('quiz') ||
+    lower.includes('flashcard') ||
+    lower.includes('study_suite')
+  ) {
     const num = chapterMatch ? parseInt(chapterMatch[1], 10) : undefined;
     return {
       category: 'quiz',
@@ -118,9 +129,24 @@ function extractHtmlMetadata(
     : humanizeFilename(fallbackFilename);
 
   if (category === 'quiz') {
+    const questionsMatch = htmlSource.match(/(\d+)\s+Questions\s+Available/i);
+    const categoriesMatch = htmlSource.match(/All\s+Categories\s*\((\d+)\)/i);
     const termsMatch = htmlSource.match(/(\d+)\s+Terms\s+Available/i);
-    const parsedCount = termsMatch ? parseInt(termsMatch[1], 10) : undefined;
-    const termPart = parsedCount ? `${parsedCount} Vocabulary Terms` : 'Interactive Quiz & 3D Flashcards';
+
+    const parsedQuestions = questionsMatch ? parseInt(questionsMatch[1], 10) : undefined;
+    const parsedCards = categoriesMatch ? parseInt(categoriesMatch[1], 10) : undefined;
+    const parsedTerms = termsMatch ? parseInt(termsMatch[1], 10) : undefined;
+
+    const parsedCount = parsedQuestions ?? parsedTerms ?? parsedCards;
+    const termPart =
+      parsedQuestions && parsedCards
+        ? `${parsedQuestions} Exam Questions & ${parsedCards} Flashcards`
+        : parsedQuestions
+          ? `${parsedQuestions} Exam-Style Questions`
+          : parsedTerms
+            ? `${parsedTerms} Vocabulary Terms`
+            : 'Interactive Quiz & 3D Flashcards';
+
     const chLabel =
       chapterNumber === 26 ? 'Appendix' : chapterNumber ? `Chapter ${chapterNumber}` : 'Chapter';
     return {

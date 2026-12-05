@@ -36,7 +36,7 @@ export default async function StudyDocumentViewerPage({
 
   const allDocs = await listStudyDocuments();
   const modeQuery =
-    resolvedSearch?.mode && ['quiz', 'flashcards', 'glossary'].includes(resolvedSearch.mode)
+    resolvedSearch?.mode && ['quiz', 'flashcards', 'glossary', 'reference'].includes(resolvedSearch.mode)
       ? `?mode=${encodeURIComponent(resolvedSearch.mode)}`
       : '';
   const rawDocHref = `/api/study/doc/${encodeURIComponent(resolved.meta.slug)}${modeQuery}`;
