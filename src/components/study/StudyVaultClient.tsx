@@ -252,6 +252,12 @@ export default function StudyVaultClient({
             const quizGate = doc.chapterId ? gates[doc.chapterId] : undefined;
             const isSchedule = doc.category === 'schedule';
             const isQuiz = doc.category === 'quiz';
+            const access =
+              isQuiz && doc.chapterId
+                ? getChapterAccessState(doc.chapterId, chapterLabs)
+                : null;
+            const isSealedFuture = access?.state === 'sealed_future';
+            const needsCumGate = access?.state === 'needs_cumulative_gate';
 
             return (
               <Card
@@ -260,7 +266,11 @@ export default function StudyVaultClient({
                   'bg-black/80 transition-colors flex flex-col justify-between overflow-hidden',
                   isSchedule
                     ? 'border-[#33ff33]/45 hover:border-[#33ff33] md:col-span-2'
-                    : 'border-[#00ffff]/30 hover:border-[#33ff33]/70'
+                    : isSealedFuture
+                      ? 'border-slate-800 opacity-65'
+                      : needsCumGate
+                        ? 'border-[#ffaa00]/60 hover:border-[#ffaa00]'
+                        : 'border-[#00ffff]/30 hover:border-[#33ff33]/70'
                 )}
               >
                 <CardHeader className="space-y-3">
@@ -272,11 +282,17 @@ export default function StudyVaultClient({
                           'text-[10px] tracking-widest',
                           isSchedule
                             ? 'border-[#33ff33]/60 text-[#33ff33] bg-[#33ff33]/10'
-                            : 'border-[#00ffff]/50 text-[#00ffff] bg-[#00ffff]/10'
+                            : isSealedFuture
+                              ? 'border-slate-700 text-slate-400 bg-slate-900/70'
+                              : needsCumGate
+                                ? 'border-[#ffaa00]/60 text-[#ffaa00] bg-[#ffaa00]/10'
+                                : 'border-[#00ffff]/50 text-[#00ffff] bg-[#00ffff]/10'
                         )}
                       >
                         {isSchedule ? (
                           <CalendarRange className="h-3 w-3 mr-1" />
+                        ) : isSealedFuture || needsCumGate ? (
+                          <Lock className="h-3 w-3 mr-1" />
                         ) : (
                           <FileCode2 className="h-3 w-3 mr-1" />
                         )}
@@ -284,7 +300,23 @@ export default function StudyVaultClient({
                       </Badge>
 
                       {isQuiz && (
-                        quizGate?.passed ? (
+                        isSealedFuture ? (
+                          <Badge
+                            variant="outline"
+                            className="border-slate-700 text-slate-400 bg-slate-900/70 text-[10px] tracking-widest"
+                          >
+                            <Lock className="h-3 w-3 mr-1" />
+                            LOCKED • COMPLETE {access.blockingLabel} FIRST
+                          </Badge>
+                        ) : needsCumGate ? (
+                          <Badge
+                            variant="outline"
+                            className="border-[#ffaa00]/60 text-[#ffaa00] bg-[#ffaa00]/10 text-[10px] tracking-widest"
+                          >
+                            <ShieldCheck className="h-3 w-3 mr-1" />
+                            85% CUMULATIVE GATE READY ({access.priorRangeLabel})
+                          </Badge>
+                        ) : quizGate?.passed ? (
                           <Badge
                             variant="outline"
                             className="border-[#33ff33]/60 text-[#33ff33] bg-[#33ff33]/15 text-[10px] tracking-widest"
@@ -324,25 +356,42 @@ export default function StudyVaultClient({
                     FILE: study/{doc.filename}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 font-mono">
-                    <Link
-                      href={`/study/${encodeURIComponent(doc.slug)}`}
-                      className="cyber-keypad-btn cyber-keypad-btn-enter flex-1 py-2.5 px-4 rounded-sm text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2"
-                    >
-                      <BookOpen className="h-4 w-4" />
-                      {isQuiz ? 'LAUNCH QUIZ & FLASHCARDS' : 'OPEN IN VAULT VIEWER'}
-                    </Link>
-                    <a
-                      href={`/api/study/doc/${encodeURIComponent(doc.slug)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="cyber-keypad-btn py-2.5 px-3.5 rounded-sm text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-1.5"
-                      title="Open standalone full-screen tab"
-                    >
-                      FULL TAB
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
+                  {isSealedFuture ? (
+                    <div className="py-2.5 px-4 rounded-sm border border-slate-800 bg-slate-950/90 font-mono text-xs font-bold uppercase tracking-widest text-slate-400 flex items-center justify-center gap-2">
+                      <Lock className="h-3.5 w-3.5 shrink-0" />
+                      <span>COMPLETE {access.blockingLabel} &amp; 85% CUMULATIVE GATE FIRST</span>
+                    </div>
+                  ) : needsCumGate ? (
+                    <div className="flex flex-wrap items-center gap-3 font-mono">
+                      <Link
+                        href={`/study/spiral?mode=gate&target=${encodeURIComponent(doc.chapterId ?? '')}`}
+                        className="cyber-keypad-btn flex-1 py-2.5 px-4 rounded-sm text-xs font-bold uppercase tracking-widest border-[#ffaa00]/70 text-[#ffaa00] hover:border-[#ffaa00] flex items-center justify-center gap-2"
+                      >
+                        <ShieldCheck className="h-4 w-4" />
+                        UNLOCK VIA {access.priorRangeLabel} CUMULATIVE QUIZ →
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap items-center gap-3 font-mono">
+                      <Link
+                        href={`/study/${encodeURIComponent(doc.slug)}`}
+                        className="cyber-keypad-btn cyber-keypad-btn-enter flex-1 py-2.5 px-4 rounded-sm text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2"
+                      >
+                        <BookOpen className="h-4 w-4" />
+                        {isQuiz ? 'LAUNCH QUIZ & FLASHCARDS' : 'OPEN IN VAULT VIEWER'}
+                      </Link>
+                      <a
+                        href={`/api/study/doc/${encodeURIComponent(doc.slug)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cyber-keypad-btn py-2.5 px-3.5 rounded-sm text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-1.5"
+                        title="Open standalone full-screen tab"
+                      >
+                        FULL TAB
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             );
