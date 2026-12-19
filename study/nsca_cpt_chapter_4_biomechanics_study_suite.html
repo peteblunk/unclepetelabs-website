@@ -1,0 +1,3007 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSCA-CPT Ch. 4 Study Suite | Biomechanics &amp; Resistance Mechanics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            nsca: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+              950: '#042f2e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    @keyframes popIn {
+      0% { transform: scale(0.97); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-nsca-500 to-nsca-700 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-nsca-700/20">
+          CH 4
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">NSCA-CPT Biomechanics Suite</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-nsca-500/15 text-nsca-600 dark:text-nsca-400 border border-nsca-500/30">
+              3rd Ed.
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Kinetics, Torque &amp; Levers, Muscle Mechanics, Control Formula &amp; Resistance Devices</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Theme Toggle -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="goToStudySchedule()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+          &larr; Study Schedule
+        </button>
+
+        <button type="button" onclick="goToSpiralReview()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-500/10 hover:bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30 transition-colors cursor-pointer">
+          &#8635; Spiral &amp; Gate
+        </button>
+
+        <button type="button" onclick="goToFlashcardMixer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer">
+          &#8644; Mix Chapters
+        </button>
+
+        <nav id="suite-mode-tabs" class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="tablist">
+          <button id="tab-quiz" onclick="switchMode('quiz')" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-nsca-600 text-white shadow-sm">
+            Exam-Style Quiz
+          </button>
+          <button id="tab-flashcards" onclick="switchMode('flashcards')" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            Flashcards
+          </button>
+          <button id="tab-reference" onclick="switchMode('reference')" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            Reference &amp; Tables
+          </button>
+        </nav>
+
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-nsca-500 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Strict Cumulative Pre-Chapter Lock Guard (shown only if Strict Mode is ON and Ch. 4 is not unlocked yet) -->
+    <section id="pre-lock-guard" class="hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-amber-500/45 p-8 sm:p-10 text-center space-y-5 shadow-xl animate-pop">
+      <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mx-auto text-amber-500 text-2xl">
+        &#128274;
+      </div>
+      <div class="space-y-2 max-w-xl mx-auto">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-300">
+          Strict Cumulative Gate Active
+        </span>
+        <h2 id="pre-lock-title" class="text-2xl sm:text-3xl font-extrabold">Chapter 4 Is Currently Locked</h2>
+        <p id="pre-lock-body" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          Complete earlier chapters (85%+ Chapter Quiz) and pass Chapter 4&rsquo;s 85%+ Cumulative Spiral Quiz (Ch. 1&ndash;Ch. 3) to unlock Biomechanics.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button id="pre-lock-action-btn" type="button" onclick="goToSpiralReviewGate()" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition-colors cursor-pointer">
+          Open Cumulative Unlock Gate &rarr;
+        </button>
+        <button type="button" onclick="goToStudySchedule()" class="px-5 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold text-sm transition-colors cursor-pointer">
+          &larr; Return to Study Schedule
+        </button>
+      </div>
+    </section>
+
+    <div id="suite-unlocked-content">
+      <!-- Dual Mastery Overview Bar + 85% Pass Gate Strip -->
+      <div class="mb-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold uppercase tracking-wider text-slate-400">Exam Bank Mastery</span>
+              <span id="quiz-mastered-badge" class="font-bold text-nsca-600 dark:text-nsca-400">0 / 55 Mastered (0%)</span>
+            </div>
+            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div id="quiz-mastery-bar" class="bg-gradient-to-r from-nsca-500 to-emerald-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1.5 gap-2">
+              <span class="font-semibold uppercase tracking-wider text-slate-400">Flashcard Deck Mastery</span>
+              <div class="flex items-center gap-2">
+                <span id="fc-mastered-badge" class="font-bold text-teal-600 dark:text-teal-400">0 / 64 Mastered (0%)</span>
+                <span id="fc-review-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">&#9733; 0 Extra Review</span>
+              </div>
+            </div>
+            <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div id="fc-mastery-bar" class="bg-gradient-to-r from-teal-500 to-cyan-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="gate-status-banner" class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="gate-status-text" class="font-semibold text-slate-600 dark:text-slate-300">
+            Chapter 4 Mastery Gate: Score <strong class="text-nsca-600 dark:text-nsca-400">85%+</strong> on an Exam Quiz to complete Ch. 4 &amp; unlock Ch. 5&rsquo;s Cumulative Gate (unlimited retakes).
+          </span>
+          <span id="gate-status-pill" class="px-2.5 py-1 rounded-full font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+            85%+ Required
+          </span>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 1: EXAM-STYLE QUIZ ==================== -->
+      <section id="view-quiz" class="space-y-6">
+
+        <!-- Quiz Setup -->
+        <div id="quiz-setup" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+              <h2 class="text-xl font-bold">Configure Chapter 4 Exam-Style Quiz</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Scenario, calculation, and applied mechanics items written to NSCA-CPT standards (zero stem giveaways).</p>
+            </div>
+            <span id="available-q-pill" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              55 Questions Available
+            </span>
+          </div>
+
+          <!-- Sub-Topic Filter -->
+          <div class="mb-6">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+              1. Select Biomechanics Sub-Topic
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="setQuizTopic('All')" data-topic="All" class="topic-btn p-3.5 rounded-xl border text-left transition-all border-nsca-500 bg-nsca-500/10 text-nsca-600 dark:text-nsca-400 font-semibold text-sm">
+                <div>All Topics</div>
+                <div class="text-xs opacity-75 font-normal mt-0.5" id="qcount-All">55 questions</div>
+              </button>
+              <button type="button" onclick="setQuizTopic('Mechanical Foundations & Motion')" data-topic="Mechanical Foundations & Motion" class="topic-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+                <div class="font-semibold">Foundations &amp; Motion</div>
+                <div class="text-xs text-slate-500 mt-0.5" id="qcount-Mechanical Foundations & Motion">12 questions</div>
+              </button>
+              <button type="button" onclick="setQuizTopic('Torque, Levers, Work, Power & Energy')" data-topic="Torque, Levers, Work, Power & Energy" class="topic-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+                <div class="font-semibold">Torque, Levers &amp; Power</div>
+                <div class="text-xs text-slate-500 mt-0.5" id="qcount-Torque, Levers, Work, Power & Energy">12 questions</div>
+              </button>
+              <button type="button" onclick="setQuizTopic('Biomechanics of Human Movement')" data-topic="Biomechanics of Human Movement" class="topic-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+                <div class="font-semibold">Human Muscle Mechanics</div>
+                <div class="text-xs text-slate-500 mt-0.5" id="qcount-Biomechanics of Human Movement">11 questions</div>
+              </button>
+              <button type="button" onclick="setQuizTopic('Muscular Control of Movement')" data-topic="Muscular Control of Movement" class="topic-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+                <div class="font-semibold">Muscular Control Formula</div>
+                <div class="text-xs text-slate-500 mt-0.5" id="qcount-Muscular Control of Movement">9 questions</div>
+              </button>
+              <button type="button" onclick="setQuizTopic('Biomechanics of Resistance Exercise')" data-topic="Biomechanics of Resistance Exercise" class="topic-btn p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-left transition-all text-sm">
+                <div class="font-semibold">Resistance Devices &amp; Water</div>
+                <div class="text-xs text-slate-500 mt-0.5" id="qcount-Biomechanics of Resistance Exercise">11 questions</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Length & Unmastered Toggle -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                2. Quiz Length
+              </label>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" onclick="setQuizLength(10)" data-len="10" class="len-btn p-3 rounded-xl border border-nsca-500 bg-nsca-500/10 text-nsca-600 dark:text-nsca-400 font-semibold text-sm text-center transition-all">
+                  10
+                </button>
+                <button type="button" onclick="setQuizLength(20)" data-len="20" class="len-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-sm text-center transition-all">
+                  20
+                </button>
+                <button type="button" onclick="setQuizLength(35)" data-len="35" class="len-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-sm text-center transition-all">
+                  35
+                </button>
+                <button type="button" onclick="setQuizLength('ALL')" data-len="ALL" class="len-btn p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 font-semibold text-sm text-center transition-all">
+                  All 55
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                3. Question Filter
+              </label>
+              <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                <div>
+                  <div class="text-sm font-semibold">Unmastered Only</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Skip questions already marked mastered</div>
+                </div>
+                <button id="unmastered-toggle-btn" type="button" role="switch" aria-checked="false" onclick="toggleUnmasteredOnly()" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 dark:bg-slate-700 transition-colors duration-200 ease-in-out focus:outline-none">
+                  <span id="unmastered-toggle-knob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="startQuiz()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-nsca-600 to-nsca-700 hover:from-nsca-500 hover:to-nsca-600 text-white font-bold text-base shadow-lg shadow-nsca-700/25 transition-all active:scale-[0.99] cursor-pointer">
+            Start Chapter 4 Exam Quiz &rarr;
+          </button>
+        </div>
+
+        <!-- Active Quiz Card -->
+        <div id="quiz-active" class="hidden space-y-5">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button onclick="quitQuiz()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 transition-colors cursor-pointer">
+                &larr; Exit
+              </button>
+              <span id="q-counter" class="text-sm font-bold">Question 1 of 10</span>
+            </div>
+
+            <div class="flex items-center gap-4 text-xs sm:text-sm font-semibold">
+              <span class="text-emerald-600 dark:text-emerald-400">Score: <span id="q-score">0</span></span>
+              <span class="text-amber-600 dark:text-amber-400">Streak: <span id="q-streak">0</span>&#128293;</span>
+            </div>
+          </div>
+
+          <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+            <div id="q-progress-bar" class="bg-nsca-500 h-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+
+          <div id="question-card" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span id="q-topic-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-nsca-500/15 text-nsca-600 dark:text-nsca-400">
+                Torque, Levers, Work, Power &amp; Energy
+              </span>
+              <span id="q-id-label" class="text-xs text-slate-400 font-mono">Q-01</span>
+            </div>
+
+            <p id="q-stem" class="text-base sm:text-lg font-semibold leading-relaxed text-slate-900 dark:text-white mb-6">
+              Loading question...
+            </p>
+
+            <div id="q-options" class="space-y-3"></div>
+
+            <!-- Detailed Rationale Banner -->
+            <div id="q-feedback" class="hidden mt-6 p-4 sm:p-5 rounded-xl border text-sm leading-relaxed space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="q-feedback-title" class="font-bold text-base">Correct!</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="q-review-toggle" type="button" onclick="toggleCurrentQuestionExtraReview()" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer">
+                    + Extra Review
+                  </button>
+                  <button id="q-master-toggle" type="button" onclick="toggleCurrentQuestionMastered()" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer">
+                    + Mark Mastered
+                  </button>
+                </div>
+              </div>
+              <p id="q-feedback-rationale" class="text-slate-700 dark:text-slate-200"></p>
+              <p id="q-feedback-distractors" class="text-xs text-slate-600 dark:text-slate-400 pt-1 border-t border-slate-200/60 dark:border-slate-700/60"></p>
+            </div>
+
+            <div class="mt-6 flex justify-end">
+              <button id="q-next-btn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-6 py-3 rounded-xl bg-nsca-600 hover:bg-nsca-500 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+                Next Question &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Results Summary -->
+        <div id="quiz-summary" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm animate-pop space-y-6">
+          <div class="text-center max-w-lg mx-auto space-y-2">
+            <div id="summary-badge" class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-nsca-500/15 text-nsca-600 dark:text-nsca-400 text-3xl font-extrabold mb-1 border border-nsca-500/30">
+              90%
+            </div>
+            <h2 id="summary-title" class="text-2xl font-extrabold">Exam Practice Complete!</h2>
+            <p id="summary-subtitle" class="text-sm text-slate-500 dark:text-slate-400">You answered 9 out of 10 correctly.</p>
+            <div id="summary-gate-banner" class="mt-3 p-3.5 rounded-xl border text-xs sm:text-sm font-semibold"></div>
+          </div>
+
+          <!-- Domain Breakdown -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Performance by Sub-Topic</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="summary-breakdown"></div>
+          </div>
+
+          <!-- Missed Questions Review -->
+          <div id="missed-section" class="space-y-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-rose-500">Missed Questions &amp; Rationales</h3>
+            <div id="missed-list" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
+            <button id="continue-schedule-btn" type="button" onclick="goToStudySchedule()" class="hidden flex-1 py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+              &#10003; Passed! Return to Schedule &amp; Move On &rarr;
+            </button>
+            <button id="retry-missed-btn" type="button" onclick="retryMissedQuestions()" class="hidden flex-1 py-3 px-5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition-all cursor-pointer">
+              Retry Missed Questions (<span id="missed-count-btn">0</span>)
+            </button>
+            <button type="button" onclick="resetQuizToSetup()" class="flex-1 py-3 px-5 rounded-xl bg-nsca-600 hover:bg-nsca-500 text-white font-bold text-sm transition-all cursor-pointer">
+              Retake / New Quiz (Unlimited)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ACTIVE RECALL FLASHCARDS ==================== -->
+      <section id="view-flashcards" class="hidden space-y-6">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="fc-category-filter" onchange="filterFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
+              <option value="All">All Categories (64)</option>
+              <option value="Mechanical Foundations & Motion">Foundations &amp; Motion (14)</option>
+              <option value="Torque, Levers, Work, Power & Energy">Torque, Levers, Work &amp; Energy (14)</option>
+              <option value="Biomechanics of Human Movement">Human Muscle Mechanics (13)</option>
+              <option value="Muscular Control of Movement">Muscular Control &amp; Recruitment (10)</option>
+              <option value="Biomechanics of Resistance Exercise">Resistance Devices &amp; Aquatic (13)</option>
+            </select>
+
+            <select id="fc-status-filter" onchange="filterFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
+              <option value="all">All Cards</option>
+              <option value="needs_work">Needs Work (Unmastered + Extra Review)</option>
+              <option value="extra_review">&#9733; Marked for Extra Review Only</option>
+              <option value="unmastered">Unmastered Only</option>
+              <option value="mastered">&#10003; Mastered Only</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="goToFlashcardMixer()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer">
+              &#8644; Mix All Chapters
+            </button>
+            <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+              &#128256; Shuffle
+            </button>
+            <span id="fc-counter" class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 px-2">1 / 64</span>
+          </div>
+        </div>
+
+        <div id="fc-empty-state" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center">
+          <p class="text-lg font-bold mb-2">No flashcards match this filter!</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Reset the status filter to keep studying.</p>
+          <button onclick="document.getElementById('fc-status-filter').value='all'; filterFlashcards();" class="px-4 py-2 rounded-xl bg-nsca-600 text-white text-sm font-semibold cursor-pointer">
+            Show All Cards
+          </button>
+        </div>
+
+        <!-- 3D Flip Stage -->
+        <div id="fc-stage" class="perspective-1000">
+          <div id="fc-card" onclick="flipCard()" class="relative w-full min-h-[340px] sm:min-h-[380px] cursor-pointer transition-transform duration-500 transform-style-3d">
+            
+            <!-- Front -->
+            <div class="absolute inset-0 backface-hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-nsca-500/60 p-6 sm:p-10 flex flex-col justify-between shadow-lg transition-colors">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-front-cat" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-nsca-500/15 text-nsca-600 dark:text-nsca-400">
+                  Torque, Levers, Work, Power &amp; Energy
+                </span>
+                <span id="fc-front-status" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
+                  Needs Work
+                </span>
+              </div>
+
+              <div class="text-center my-auto py-6">
+                <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-3">Biomechanics Concept / Formula / Principle</div>
+                <h3 id="fc-term" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">
+                  Torque &amp; Moment Arm
+                </h3>
+              </div>
+
+              <div class="text-center text-xs text-slate-400 font-medium">
+                Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">Space</kbd> to flip &bull; <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">R</kbd> Extra Review &bull; <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">M</kbd> Mastered
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-slate-900 text-white border-2 border-nsca-500 p-6 sm:p-10 flex flex-col justify-between shadow-xl">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-back-term" class="text-sm font-bold text-nsca-400">Torque &amp; Moment Arm</span>
+                <span id="fc-back-cat" class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Torque, Levers, Work, Power &amp; Energy</span>
+              </div>
+
+              <div class="my-auto py-4 space-y-4">
+                <p id="fc-definition" class="text-base sm:text-lg font-medium leading-relaxed text-slate-100"></p>
+                <div class="p-3.5 rounded-xl bg-nsca-950/70 border border-nsca-700/40 text-xs sm:text-sm text-nsca-200 leading-relaxed">
+                  <span class="font-bold text-nsca-400">Training &amp; Exam Application:</span>
+                  <span id="fc-context"></span>
+                </div>
+              </div>
+
+              <div class="text-center text-xs text-slate-400">
+                Press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono">Space</kbd> to flip back
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div id="fc-controls" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button onclick="prevCard()" class="py-3.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500 font-bold text-sm transition-all cursor-pointer">
+            &larr; Prev
+          </button>
+
+          <button id="fc-review-btn" onclick="toggleFlashcardExtraReview()" class="py-3.5 px-4 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+            &#9733; Extra Review
+          </button>
+
+          <button id="fc-master-btn" onclick="toggleFlashcardMastered()" class="py-3.5 px-4 rounded-xl bg-emerald-600/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+            &#10003; Mark Mastered
+          </button>
+
+          <button onclick="nextCard()" class="py-3.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500 font-bold text-sm transition-all cursor-pointer">
+            Next &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: REFERENCE & TABLES ==================== -->
+      <section id="view-reference" class="hidden space-y-6">
+
+        <!-- Quick-Glance Reference Matrices -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+          <!-- Matrix 1: Lever Systems & Mechanical Advantage -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-nsca-600 dark:text-nsca-400">Lever Classes &amp; Mechanical Advantage</h3>
+              <span class="text-xs text-slate-400">MA = F&#8347; : F&#8336;</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-400">
+                    <th class="py-2 pr-2 font-semibold">Class</th>
+                    <th class="py-2 px-2 font-semibold">Middle Element</th>
+                    <th class="py-2 px-2 font-semibold">MA Rule</th>
+                    <th class="py-2 pl-2 font-semibold">Human Example</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                  <tr>
+                    <td class="py-2 pr-2 font-bold text-nsca-600 dark:text-nsca-400">1st Class</td>
+                    <td class="py-2 px-2">Fulcrum (Axis)</td>
+                    <td class="py-2 px-2">&lt;1, =1, or &gt;1</td>
+                    <td class="py-2 pl-2">Atlanto-occipital (C1); elbow extension</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-2 font-bold text-emerald-500">2nd Class</td>
+                    <td class="py-2 px-2">Resistance (F&#8347;)</td>
+                    <td class="py-2 px-2 font-semibold">&gt;1 (F&#8336; wins)</td>
+                    <td class="py-2 pl-2">Standing calf raise (ball of foot fulcrum)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-2 font-bold text-amber-500">3rd Class</td>
+                    <td class="py-2 px-2">Applied (F&#8336;)</td>
+                    <td class="py-2 px-2 font-semibold">&lt;1 (Speed wins)</td>
+                    <td class="py-2 pl-2">Most joints: biceps curl, knee leg curl</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Matrix 2: Core Biomechanics Equations & SI Conversions (Table 4.1) -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-nsca-600 dark:text-nsca-400">Equations &amp; Key SI Conversions</h3>
+              <span class="text-xs text-slate-400">Table 4.1</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-400">
+                    <th class="py-2 pr-2 font-semibold">Variable</th>
+                    <th class="py-2 px-2 font-semibold">Equation</th>
+                    <th class="py-2 pl-2 font-semibold">SI Unit &amp; Conversion</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                  <tr>
+                    <td class="py-1.5 pr-2 font-semibold">Force / Impulse</td>
+                    <td class="py-1.5 px-2 font-mono text-xs">F = m&middot;a | Imp = F&middot;t</td>
+                    <td class="py-1.5 pl-2">1 lb = 4.45 N (1 N = 0.225 lb)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-semibold">Torque</td>
+                    <td class="py-1.5 px-2 font-mono text-xs">T = F &times; d&#8869;</td>
+                    <td class="py-1.5 pl-2">N&middot;m (&times;0.738 = ft-lb)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-semibold">Work</td>
+                    <td class="py-1.5 px-2 font-mono text-xs">W = F &times; d</td>
+                    <td class="py-1.5 pl-2">Joule (1 J = 1 N&middot;m; 1 ft-lb = 1.356 J)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-semibold">Power</td>
+                    <td class="py-1.5 px-2 font-mono text-xs">P = W/t = F &times; v</td>
+                    <td class="py-1.5 pl-2">Watt (1 J/s; 1 hp = 745.7 W = 550 ft-lb/s)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 pr-2 font-semibold">Kinetic / Pot. E</td>
+                    <td class="py-1.5 px-2 font-mono text-xs">&frac12;mv&sup2; | &frac12;I&omega;&sup2; | mgh</td>
+                    <td class="py-1.5 pl-2">Velocity squared! Muscle ~25% efficient</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matrix 3: Technique Variations & Resistance Modalities Cheat Sheet -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="font-bold text-nsca-600 dark:text-nsca-400 mb-1.5">Exercise Variation Shifts</div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Curls:</strong> Supinated = biceps brachii; Neutral/Hammer = brachioradialis; Pronated/Reverse = brachialis (ulnar insertion).<br>
+              <strong>Press:</strong> Flat = sternal pec major; Incline = clavicular pec major (less weight lifted).<br>
+              <strong>Squat/Calf:</strong> Low-bar/forward lean = hip extensors &amp; plantar flexors; Front squat = knee extensors; Wide stance = adds adductors; Seated calf = soleus (flexed knee shortens gastroc).
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="font-bold text-nsca-600 dark:text-nsca-400 mb-1.5">6-Step Muscle Control Formula</div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>1.</strong> Joint movement &bull; <strong>2.</strong> External force effect alone &bull; <strong>3.</strong> Action type: Opposite = <em>concentric</em>; Same + faster = <em>concentric</em>; Same + slower = <em>eccentric</em>; No motion vs force = <em>isometric</em>; Across gravity = <em>concentric</em> &bull; <strong>4.</strong> Plane/axis &bull; <strong>5.</strong> Shortening vs lengthening side &bull; <strong>6.</strong> Combine #3 + #5 with Table 4.2.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="font-bold text-nsca-600 dark:text-nsca-400 mb-1.5">Resistance Devices &amp; Aquatic</div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Constant:</strong> Free weights (F = ma + W vertically), fixed pulleys/Smith.<br>
+              <strong>Variable:</strong> Cams, bands (F = &minus;kx; 10&ndash;15% fatigue drop at 200% stretch in first 50 reps), chains.<br>
+              <strong>Accommodating:</strong> Isokinetic (0&ndash;300&deg;/s ecc, 0&ndash;500&deg;/s conc), flywheel (&le;80% KE stored), fluid/water drag (&prop; &rho;Av&sup2;, always concentric; buoyancy 50% at ASIS hip, 90% at C7 neck).
+            </p>
+          </div>
+        </div>
+
+        <!-- Searchable Glossary Filter -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input id="ref-search" type="text" oninput="renderReference()" placeholder="Search all 64 biomechanics terms, equations, muscles, or devices (e.g., torque, pennation, RFD, Hooke, C7, brachialis)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+
+          <select id="ref-cat-filter" onchange="renderReference()" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-nsca-500">
+            <option value="All">All Categories (64)</option>
+            <option value="Mechanical Foundations & Motion">Foundations &amp; Motion</option>
+            <option value="Torque, Levers, Work, Power & Energy">Torque, Levers, Work &amp; Energy</option>
+            <option value="Biomechanics of Human Movement">Human Muscle Mechanics</option>
+            <option value="Muscular Control of Movement">Muscular Control &amp; Recruitment</option>
+            <option value="Biomechanics of Resistance Exercise">Resistance Devices &amp; Aquatic</option>
+          </select>
+        </div>
+
+        <div id="ref-list" class="space-y-3"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+    NSCA's Essentials of Personal Training (3rd Ed.) &bull; Chapter 4 Biomechanics Suite &bull; Saved under <code class="font-mono">nsca_ch4_vocab_mastery_v1</code>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. EXAM-STYLE QUESTION BANK (55 PSYCHOMETRICALLY CLEAN QUESTIONS)
+    // Standing Ingestion Protocol enforced:
+    // - Zero answer/cognate giveaways in stems
+    // - Parallel 4-option sets (shuffled per attempt)
+    // - Explicit domains & questionType ('recall' | 'applied' | 'calculation' | 'scenario')
+    // =========================================================================
+    const QUIZ_BANK = [
+      // --- MECHANICAL FOUNDATIONS & MOTION (12 Questions) ---
+      {
+        id: "Q01",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations", "Domain III"],
+        questionType: "scenario",
+        stem: "During the descent phase of a barbell back squat, the knee joint moves into flexion while the quadriceps femoris actively controls the rate of lowering. Which statement best explains why functional anatomy must be prioritized over strict anatomical classification here?",
+        options: [
+          "Muscles anatomically classified as joint extensors frequently act eccentrically to control joint flexion against gravity",
+          "Anatomical knee extensors reverse their tendinous insertion angles to pull the tibia posteriorly during deep flexion",
+          "Agonist muscles shut off completely during downward phases while passive ligaments support external loads",
+          "Functional anatomy classifies muscles solely by the plane they occupy in the static anatomical position"
+        ],
+        correct: 0,
+        rationale: "Functional anatomy examines how body systems cooperate to perform tasks; muscles do not always produce the motion named in their anatomical classification—for example, the quadriceps (anatomical knee extensors) act eccentrically to control knee flexion during squat descent.",
+        distractorNote: "Tendon insertions do not reverse direction, ligaments do not actively lower barbells, and functional anatomy is task-specific rather than static."
+      },
+      {
+        id: "Q02",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "In biomechanical analysis, which items properly satisfy the mechanical definition of a 'body'?",
+        options: [
+          "An entire sprinter, an isolated forearm segment, or a piece of lifting chalk",
+          "Only living human organisms capable of voluntary neuromuscular force production",
+          "Exclusively rigid skeletal segments connected across at least one synovial fulcrum",
+          "Only external free-weight implements possessing a fixed center of mass"
+        ],
+        correct: 0,
+        rationale: "Mechanically, a 'body' refers to any collection of matter—whether the entire human body, a single limb segment (such as a thigh or forearm), or an inanimate object like a piece of chalk.",
+        distractorNote: "Limiting 'body' to living organisms, multi-bone joints, or external weights confuses everyday language with the physics definition."
+      },
+      {
+        id: "Q03",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations"],
+        questionType: "applied",
+        stem: "A distance runner travels down a straight track as the hip, knee, and ankle joints rotate cyclically around their respective axes. How is this overall movement pattern classified mechanically?",
+        options: [
+          "General motion combining angular segment rotations to produce linear translation",
+          "Pure rectilinear motion devoid of rotational axes across the lower extremities",
+          "Pure angular motion rotating the center of mass around a stationary external pivot",
+          "Isokinematic motion maintaining constant joint velocity without external ground force"
+        ],
+        correct: 0,
+        rationale: "Most human sport movements (running, jumping, throwing) represent general motion—a combination of angular (rotational) motion of limb segments about joint axes producing linear (rectilinear or curvilinear) motion.",
+        distractorNote: "Pure rectilinear or pure angular motion rarely occurs in isolation during whole-body locomotion."
+      },
+      {
+        id: "Q04",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations"],
+        questionType: "applied",
+        stem: "A coach records that a lifter completed a clean pull in 0.8 seconds, moved the knee through 60 degrees of extension, and reached an angular knee speed of 600 degrees per second—without measuring ground or bar forces. Which branch of mechanics is being used?",
+        options: [
+          "Kinematics",
+          "Kinetics",
+          "Material mechanics",
+          "Fluid dynamics"
+        ],
+        correct: 0,
+        rationale: "Kinematics describes spatial and timing characteristics of motion without regard to the underlying forces, using five primary variables: timing, position/location, displacement, velocity, and acceleration.",
+        distractorNote: "Kinetics assesses the forces causing or controlling motion (force, work, power, torque)."
+      },
+      {
+        id: "Q05",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "Which set of four variables forms the primary basis of a kinetic assessment of exercise?",
+        options: [
+          "Force production, mechanical work performed, mechanical power, and joint torque",
+          "Temporal duration, joint position, angular displacement, and linear velocity",
+          "Pennation angle, resting sarcomere length, fiber type ratio, and limb length",
+          "Metabolic oxygen deficit, blood lactate concentration, heart rate, and ventilation"
+        ],
+        correct: 0,
+        rationale: "Kinetic assessment examines the forces creating or controlling movement through four primary variables: force production, work performed, power, and torque.",
+        distractorNote: "Timing, position, displacement, and velocity are kinematic variables, whereas fiber architecture and oxygen deficit are anatomical/metabolic metrics."
+      },
+      {
+        id: "Q06",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations"],
+        questionType: "applied",
+        stem: "Why can the unit 'kilogram' cause confusion when comparing strict Système International (SI) physics calculations with everyday weight-room terminology?",
+        options: [
+          "In SI physics kilogram measures mass while newtons measure weight, whereas weight-room plates use kilogram to denote resistive force",
+          "In SI physics kilogram measures rotational torque, whereas weight-room plates use kilogram to measure mechanical work",
+          "One weight-room kilogram equals 4.45 pounds, whereas one SI kilogram equals 0.225 pounds at sea level",
+          "SI physics restricts kilograms to fluid density, whereas traditional British units use kilograms for linear velocity"
+        ],
+        correct: 0,
+        rationale: "Mass is a quantity of matter (SI unit: kilogram, kg), whereas weight is gravitational force on a mass (SI unit: newton, N). However, weight rooms commonly label 10 kg or 20 kg plates as units of resistive force.",
+        distractorNote: "1 kg equals ~2.205 lb (while 1 lb = 4.45 N and 1 N = 0.225 lb per Table 4.1)."
+      },
+      {
+        id: "Q07",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations"],
+        questionType: "calculation",
+        stem: "Using standard SI-to-Traditional force conversions (Table 4.1), a client who generates 1,000 N of vertical force on a force plate is producing approximately how many pounds of force?",
+        options: [
+          "225 pounds",
+          "454 pounds",
+          "738 pounds",
+          "4,450 pounds"
+        ],
+        correct: 0,
+        rationale: "According to Table 4.1, newtons convert to pounds by multiplying by 0.225 (1,000 N × 0.225 = 225 lb; conversely, 225 lb × 4.45 ≈ 1,001 N).",
+        distractorNote: "4,450 results from multiplying instead of dividing by 4.45; 738 converts joules/N·m to ft-lb; 454 relates grams to 1 pound."
+      },
+      {
+        id: "Q08",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "Which list captures all seven force-related factors that combine to determine how an applied force alters human movement?",
+        options: [
+          "Magnitude, location, direction, duration, frequency, variability, and rate",
+          "Mass, weight, inertia, velocity, displacement, momentum, and friction",
+          "Preload, afterload, cross-section, pennation, leverage, stiffness, and drag",
+          "Amplitude, wavelength, cadence, symmetry, balance, posture, and plane"
+        ],
+        correct: 0,
+        rationale: "The biomechanical effect of a force depends on seven factors: magnitude (how much), location (where applied), direction, duration (how long), frequency (how often), variability (constant vs changing), and rate (how quickly applied).",
+        distractorNote: "The other lists mix physiological, wave, or general kinematic terms rather than the seven force-application factors."
+      },
+      {
+        id: "Q09",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations"],
+        questionType: "scenario",
+        stem: "During each foot strike in sprinting, the athlete's foot pushes downward and backward against the track, and the track pushes upward and forward with equal magnitude to accelerate the sprinter. Which physical principle directly governs this ground reaction force?",
+        options: [
+          "Newton's third law of motion",
+          "Newton's first law of motion",
+          "Hooke's law of elastic deformation",
+          "Steindler's open-chain principle"
+        ],
+        correct: 0,
+        rationale: "Newton's third law states that for every action force there is an equal and opposite reaction force; the track's equal and opposite ground reaction force against the runner's foot dictates the runner's acceleration.",
+        distractorNote: "Newton's first law addresses inertia, Hooke's law governs elastic bands/springs, and open-chain mechanics involves unconstrained distal segments."
+      },
+      {
+        id: "Q10",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations"],
+        questionType: "calculation",
+        stem: "Ignoring gravity for a purely horizontal shove, if a 100 kg blocking sled experiences a net horizontal force of 350 N, what is the sled's horizontal acceleration?",
+        options: [
+          "3.5 m/s²",
+          "0.29 m/s²",
+          "35.0 m/s²",
+          "35,000 m/s²"
+        ],
+        correct: 0,
+        rationale: "By Newton's second law (ΣF = m × a), acceleration equals net force divided by mass: a = 350 N / 100 kg = 3.5 m/s².",
+        distractorNote: "0.29 m/s² inverts the ratio (m/F), and 35,000 multiplies instead of dividing."
+      },
+      {
+        id: "Q11",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations"],
+        questionType: "scenario",
+        stem: "Why does 'choking up' on a softball bat (sliding the hands closer to the barrel) make the bat noticeably easier to swing even though the bat's total mass has not changed?",
+        options: [
+          "Shifting mass closer to the rotational axis reduces the bat's moment of inertia",
+          "Sliding the hands up converts the bat from a third-class lever into a second-class lever",
+          "Moving toward the barrel reduces gravitational pull acting on the bat's center of mass",
+          "Shortening the grip eliminates linear momentum while doubling elastic strain energy"
+        ],
+        correct: 0,
+        rationale: "Moment of inertia (I)—resistance to change in angular motion—depends on both mass and how that mass is distributed relative to the axis of rotation. Choking up brings more mass closer to the hands (axis), lowering I.",
+        distractorNote: "Neither total mass nor gravitational force changes when choking up on a bat."
+      },
+      {
+        id: "Q12",
+        topic: "Mechanical Foundations & Motion",
+        domains: ["Foundations"],
+        questionType: "applied",
+        stem: "In throwing or jumping sports, what mechanical quantity must be applied to an object—and how is it calculated—to produce a large change in that object's momentum?",
+        options: [
+          "Mechanical impulse, calculated as applied force multiplied by time of force application",
+          "Specific tension, calculated as physiological cross-sectional area divided by contraction time",
+          "Gravitational potential, calculated as object mass multiplied by vertical release height",
+          "Mechanical advantage, calculated as resistance moment arm divided by effort moment arm"
+        ],
+        correct: 0,
+        rationale: "To change (increase or decrease) linear momentum (m × v), a mechanical impulse must be applied, where Impulse = Force (F) × time (t). Increasing force magnitude or application duration increases momentum change.",
+        distractorNote: "Specific tension is force per unit muscle area (N/cm²), PE = mgh measures positional energy, and MA compares lever moment arms."
+      },
+
+      // --- TORQUE, LEVERS, WORK, POWER & ENERGY (12 Questions) ---
+      {
+        id: "Q13",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations"],
+        questionType: "applied",
+        stem: "At what muscle-to-bone angle of pull is a muscle's internal moment arm—and therefore its rotational torque potential for a given tension—at its maximum?",
+        options: [
+          "90 degrees",
+          "180 degrees",
+          "45 degrees",
+          "0 degrees"
+        ],
+        correct: 0,
+        rationale: "The internal moment arm is the shortest perpendicular distance between the joint axis and the muscle's line of action; it reaches its maximum when the muscle pulls on the bone at an angle of 90 degrees.",
+        distractorNote: "At 0° or 180° the line of pull passes nearly through the joint axis, shrinking the moment arm toward zero."
+      },
+      {
+        id: "Q14",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations", "Domain IV"],
+        questionType: "applied",
+        stem: "What occurs mechanically and anatomically when a large compressive force acts directly through the center of a vertebral body's axis of rotation?",
+        options: [
+          "Moment arm and rotational torque equal zero, yet the bone still experiences high injury-producing compressive load",
+          "Maximal rotational torque is generated because the perpendicular distance to the fulcrum is minimized",
+          "The force is dissipated harmlessly because biological tissues only experience stress when net torque is nonzero",
+          "The vertebra acts as a second-class lever that amplifies extensor mechanical advantage above 1.0"
+        ],
+        correct: 0,
+        rationale: "Because T = F × d⊥, a force passing directly through the axis of rotation has a moment arm (d⊥) of zero and produces zero torque—yet the high compressive force still loads the vertebral body and can cause injury.",
+        distractorNote: "Zero torque does NOT mean zero tissue stress when high axial forces pass directly through a joint center."
+      },
+      {
+        id: "Q15",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations", "Domain III"],
+        questionType: "scenario",
+        stem: "A client holds a dumbbell out to the side at 90 degrees of shoulder abduction. If the downward adductor torque from gravity (T1) exceeds the counterbalancing abductor torque of the middle deltoid and supraspinatus (T2), what movement and muscle action occur?",
+        options: [
+          "The arm adducts while the shoulder abductors perform an eccentric action",
+          "The arm abducts further while the shoulder abductors perform a concentric action",
+          "The arm remains stationary while the shoulder abductors perform an isometric action",
+          "The arm adducts while the latissimus dorsi performs a slow eccentric action"
+        ],
+        correct: 0,
+        rationale: "When gravitational adductor torque (T1) exceeds abductor muscle torque (T2), net torque favors gravity so the arm lowers (adducts) under controlled lengthening (eccentric action) of the shoulder abductors.",
+        distractorNote: "T1 = T2 produces an isometric hold, whereas T2 > T1 produces concentric abduction."
+      },
+      {
+        id: "Q16",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "During a standing calf raise, the ball of the foot (metatarsophalangeal joint) acts as the pivot, body weight acts downward through the arch, and the gastrocnemius–Achilles complex pulls upward at the heel. Which lever class and mechanical advantage apply?",
+        options: [
+          "Second-class lever; the applied muscle force always holds a mechanical advantage greater than 1",
+          "Third-class lever; the resistive body-weight load always holds a mechanical advantage less than 1",
+          "First-class lever; neither force holds a mechanical advantage because the fulcrum sits at the ankle",
+          "Third-class lever; the gastrocnemius sacrifices force advantage to maximize distal toe velocity"
+        ],
+        correct: 0,
+        rationale: "In a standing calf raise, the resistive force (body weight over the arch) lies between the fulcrum (ball of the foot) and applied muscle force (Achilles pull at the heel), defining a second-class lever where d⊥A > d⊥R and applied force always has mechanical advantage (>1).",
+        distractorNote: "First-class levers place the fulcrum in the middle (e.g., atlanto-occipital joint), and third-class levers place applied force in the middle (e.g., biceps curl, leg curl)."
+      },
+      {
+        id: "Q17",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations"],
+        questionType: "applied",
+        stem: "Most synovial joints in the human appendicular skeleton operate as third-class levers (mechanical advantage < 1). What functional benefit offsets the high internal muscle force required by this arrangement?",
+        options: [
+          "Small muscle shortening distances produce large distal arc displacements and high linear hand or foot velocities",
+          "Muscle tendons experience lower tensile stress than the external dumbbell or barbell load being lifted",
+          "Joint torque remains completely constant across all angles without sticking regions",
+          "Skeletal muscles achieve nearly 90% metabolic-to-mechanical work efficiency during rapid throws"
+        ],
+        correct: 0,
+        rationale: "Because a muscle in a third-class lever inserts close to the joint axis, a given angular rotation sweeps distal points (hand/foot) through a much longer arc at the same angular velocity—generating high linear speeds crucial for pitching, spiking, and kicking.",
+        distractorNote: "In third-class levers, muscle force must actually be much greater than resistive load, and muscle efficiency remains ~25%."
+      },
+      {
+        id: "Q18",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations"],
+        questionType: "calculation",
+        stem: "A lifter bench-presses an 800 N barbell vertically through 0.5 m on every repetition. Repetition 1 is completed in 1.0 second, whereas Repetition 10 requires 2.0 seconds. How do mechanical work and power compare between Repetition 1 and Repetition 10?",
+        options: [
+          "Both repetitions perform 400 J of work, while power drops from 400 W on Repetition 1 to 200 W on Repetition 10",
+          "Work drops from 800 J on Repetition 1 to 400 J on Repetition 10, while power remains constant at 400 W",
+          "Repetition 10 performs 800 J of work because force was applied twice as long, keeping power at 400 W",
+          "Both repetitions perform 1,600 J of work, while power rises from 200 W to 400 W due to longer time under tension"
+        ],
+        correct: 0,
+        rationale: "Mechanical work (W = F × d) is identical on both reps: 800 N × 0.5 m = 400 J. Mechanical power (P = W / t) drops in half when lift duration doubles: 400 J / 1.0 s = 400 W on Rep 1 versus 400 J / 2.0 s = 200 W on Rep 10.",
+        distractorNote: "Longer duration for the same displacement does not increase mechanical work—it decreases mechanical power."
+      },
+      {
+        id: "Q19",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations", "Domain II"],
+        questionType: "applied",
+        stem: "Why is competitive powerlifting (maximal squat, bench press, and deadlift) biomechanically classified as a strength sport rather than a true power sport compared with Olympic weightlifting?",
+        options: [
+          "Maximal loads constrain bar velocity to slow speeds, yielding power outputs two to three times lower than power cleans or snatches",
+          "Powerlifting movements generate zero mechanical work because the barbell returns to the floor after each lift",
+          "Olympic lifts rely exclusively on isometric coactivation rather than concentric force times velocity",
+          "Powerlifting rules prohibit multi-joint closed-chain torque coupling across the lower extremities"
+        ],
+        correct: 0,
+        rationale: "Because P = F × v, maximal 1RM squats, bench presses, and deadlifts move slowly despite massive force, resulting in mechanical power outputs 2 to 3 times lower than explosive Olympic lifts (power clean, snatch).",
+        distractorNote: "Upward phases of powerlifts perform substantial positive mechanical work and involve multi-joint closed/coupled chains."
+      },
+      {
+        id: "Q20",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations"],
+        questionType: "calculation",
+        stem: "During a power clean, if an athlete increases peak vertical bar velocity by a factor of 2 while lifting the exact same barbell mass, how does the barbell's linear kinetic energy change?",
+        options: [
+          "It increases fourfold because velocity is squared in the kinetic energy equation",
+          "It doubles linearly in direct 1-to-1 proportion with bar velocity",
+          "It remains unchanged because barbell mass and gravity are constant",
+          "It decreases by half because shorter pull time lowers mechanical impulse"
+        ],
+        correct: 0,
+        rationale: "Linear kinetic energy is LKE = ½ × m × v². Because the velocity term is squared, doubling velocity (2²) quadruples kinetic energy (capacity to perform work).",
+        distractorNote: "Momentum (m × v) scales linearly with velocity, whereas kinetic energy (½mv²) scales with velocity squared."
+      },
+      {
+        id: "Q21",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations"],
+        questionType: "calculation",
+        stem: "Approximately how much gravitational potential energy (PE = m × g × h) is possessed by a 60 kg barbell held stationary overhead 2.0 m above the gym floor (use g = 9.81 m/s²)?",
+        options: [
+          "1,177 J",
+          "120 J",
+          "589 J",
+          "2,354 J"
+        ],
+        correct: 0,
+        rationale: "Gravitational potential energy is PE = m × g × h = 60 kg × 9.81 m/s² × 2.0 m = 1,177.2 J.",
+        distractorNote: "120 J omits gravitational acceleration (9.81 m/s²), 589 J omits the 2.0 m height, and 2,354 J doubles the height."
+      },
+      {
+        id: "Q22",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "A stretched calcaneal (Achilles) tendon during running ground contact and a compressed intervertebral disc under load both store which specific form of mechanical energy?",
+        options: [
+          "Deformational (strain) potential energy, some of which dissipates as heat upon recoil",
+          "Angular kinetic energy proportional to moment of inertia times angular velocity squared",
+          "Gravitational potential energy determined strictly by height above sea level",
+          "Pure chemical metabolic energy offering 100% lossless mechanical return"
+        ],
+        correct: 0,
+        rationale: "Deformational (strain) energy is a form of potential energy stored when a body is stretched, compressed, bent, or twisted; when unloaded, it recoils and returns part of the stored energy while some is lost as heat.",
+        distractorNote: "Biological tendon/disc recoil is never 100% lossless; some energy always dissipates as heat."
+      },
+      {
+        id: "Q23",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "Approximately what percentage of metabolic energy expended by human skeletal muscle is converted into external mechanical work—and what happens to the remainder?",
+        options: [
+          "About 25% becomes mechanical work, while roughly 75% is converted to heat or used in recovery processes",
+          "About 75% becomes mechanical work, while roughly 25% is lost through joint friction",
+          "About 50% becomes mechanical work at rest, rising to 95% during maximal sprinting",
+          "About 10% becomes mechanical work, while 90% is stored permanently as tendon strain energy"
+        ],
+        correct: 0,
+        rationale: "Human skeletal muscle is only ~25% mechanically efficient; roughly three-quarters (75%) of metabolic energy input is converted to heat or consumed in energy recovery processes.",
+        distractorNote: "Efficiency is mechanical work output divided by metabolic energy input (~25% in human muscle)."
+      },
+      {
+        id: "Q24",
+        topic: "Torque, Levers, Work, Power & Energy",
+        domains: ["Foundations", "Domain III"],
+        questionType: "applied",
+        stem: "Which combination of movement habits directly degrades running economy by consuming metabolic energy without contributing useful forward mechanical work?",
+        options: [
+          "Excessive antagonist coactivation, jerky accelerations, extraneous arm swing, isometric holds, and large vertical center-of-gravity bounce",
+          "Relaxed antagonist muscles, smooth stride transitions, minimal vertical oscillation, and elastic Achilles recoil",
+          "Recruiting slow-twitch fibers during submaximal jogging while maintaining sagittal-plane arm drive",
+          "Matching oxygen uptake to steady-state demand within the first four minutes of treadmill running"
+        ],
+        correct: 0,
+        rationale: "Chapter 4 identifies five contributors to movement inefficiency: muscular coactivation (antagonist fighting agonist), jerky movements, extraneous movements, isometric actions (zero displacement = zero mechanical work), and excessive center-of-gravity excursions.",
+        distractorNote: "Minimizing these five energy leaks improves exercise economy and endurance performance."
+      }
+    ,
+      // --- BIOMECHANICS OF HUMAN MOVEMENT (11 Questions) ---
+      {
+        id: "Q25",
+        topic: "Biomechanics of Human Movement",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "Which pairing accurately matches all four fundamental physiological properties of skeletal muscle tissue with their functional definitions?",
+        options: [
+          "Excitability (responds to stimulus), contractility (generates pulling tension), extensibility (lengthens), and elasticity (returns to resting shape)",
+          "Conductivity (pumps blood), rigidity (resists all stretch), plasticity (retains deformed length), and automaticity (fires without nerves)",
+          "Viscosity (absorbs synovial fluid), ossification (deposits mineral), contractility (pushes bones apart), and extensibility (splits fibers)",
+          "Excitability (stores glycogen), elasticity (permanently elongates), contractility (expands radially), and compliance (prevents recoil)"
+        ],
+        correct: 0,
+        rationale: "Skeletal muscle (~40%–45% of body weight) exhibits four defining properties: excitability (responds to a stimulus), contractility (generates pulling tension), extensibility (lengthens/stretches), and elasticity (returns to original length and shape when unloaded).",
+        distractorNote: "Muscles can only generate pulling force (tension), never pushing force, and plasticity refers to permanent deformation rather than elastic return."
+      },
+      {
+        id: "Q26",
+        topic: "Biomechanics of Human Movement",
+        domains: ["Foundations"],
+        questionType: "applied",
+        stem: "How does a pennate muscle fiber arrangement (such as the bipennate rectus femoris or multipennate deltoid) alter functional performance compared with a parallel fusiform arrangement?",
+        options: [
+          "Packing more fibers at an angle (<30°) increases physiological cross-sectional area and peak force potential over a shorter shortening range",
+          "Aligning fibers at 90° to the tendon maximizes rapid shortening velocity while minimizing maximal force production",
+          "Resistance training converts fusiform muscles into multipennate muscles within eight weeks of heavy loading",
+          "Pennate fibers eliminate passive connective tissue tension so two-joint muscles face zero sprint strain risk"
+        ],
+        correct: 0,
+        rationale: "Pennation (normally <30° to the line of pull) packs more fibers into a given volume, increasing functional cross-sectional area and force capacity—whereas fusiform muscles (e.g., biceps brachii, semitendinosus) favor rapid shortening. Resistance training cannot change basic muscle architecture class.",
+        distractorNote: "Architecture also helps explain why the two-joint hamstrings (designed for rapid shortening) face higher sprinting/jumping injury risk than the single-joint vasti."
+      },
+      {
+        id: "Q27",
+        topic: "Biomechanics of Human Movement",
+        domains: ["Foundations", "Domain III"],
+        questionType: "scenario",
+        stem: "Based on the length–tension relationship, why does switching a client from a standing calf raise to a seated calf raise (knees flexed to 90 degrees) shift primary muscular demand away from the gastrocnemius and onto the soleus?",
+        options: [
+          "Knee flexion shortens the two-joint gastrocnemius into suboptimal actin–myosin overlap, leaving the single-joint soleus unaffected",
+          "Knee flexion stretches the single-joint gastrocnemius beyond its anatomical limit, triggering complete Golgi tendon inhibition",
+          "Sitting converts the ankle from a second-class lever into a first-class lever that biomechanically bypasses the Achilles tendon",
+          "Flexing the knee locks the subtalar joint so only dorsiflexors can contribute passive noncontractile recoil"
+        ],
+        correct: 0,
+        rationale: "The gastrocnemius crosses both the knee (flexor) and ankle (plantar flexor), whereas the soleus crosses only the ankle. Flexing the knee in a seated calf raise shortens the gastrocnemius onto the low-force left side of the active length–tension curve, shifting demand onto the single-joint soleus.",
+        distractorNote: "When standing (knee extended), the gastrocnemius is lengthened into an optimal force-producing range."
+      },
+      {
+        id: "Q28",
+        topic: "Biomechanics of Human Movement",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "On a whole-muscle length–tension curve, when does the passive noncontractile component (connective tissue sheaths, tendons, titin) begin contributing resistive tension?",
+        options: [
+          "Once the musculotendinous unit is stretched beyond its normal resting length",
+          "Only when sarcomeres are maximally shortened with actin overlapping and myosin pressing against Z-lines",
+          "Exclusively during zero-velocity isometric contractions held below 50% of resting length",
+          "Uniformly at a constant flat tension across every joint angle from full shortening to full stretch"
+        ],
+        correct: 0,
+        rationale: "Active sarcomere force forms an inverted-U curve peaking near optimal resting overlap, whereas passive noncontractile structures contribute resistive recoil tension only after the muscle is stretched past its resting length (summing with active force for total tension).",
+        distractorNote: "When a muscle is shorter than resting length, passive noncontractile elements are slack and contribute zero tension."
+      },
+      {
+        id: "Q29",
+        topic: "Biomechanics of Human Movement",
+        domains: ["Foundations", "Domain II"],
+        questionType: "applied",
+        stem: "According to the skeletal muscle force–velocity relationship, how does maximal force capability compare across concentric, isometric, and eccentric actions—and what training method leverages the highest-force region?",
+        options: [
+          "Eccentric force exceeds isometric force, which exceeds concentric force (where force drops as shortening speed rises), forming the basis for 'negative' training",
+          "Fast concentric actions generate the highest force, followed by slow concentric, isometric, and finally eccentric actions",
+          "Isometric actions generate twice the force of eccentric actions, whereas concentric force increases linearly with bar velocity",
+          "All three muscle actions generate identical peak tension regardless of movement velocity when motor units fire maximally"
+        ],
+        correct: 0,
+        rationale: "During concentric actions, faster shortening speeds yield lower force; isometric actions produce more force than any concentric speed; and eccentric actions generate the highest forces of all (and are less sensitive to speed), providing the rationale for supramaximal/assisted 'negative' training.",
+        distractorNote: "Power (F × v) peaks at intermediate concentric speeds, whereas peak force occurs during eccentric loading."
+      },
+      {
+        id: "Q30",
+        topic: "Biomechanics of Human Movement",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "How is 'specific tension' defined in muscle physiology, and how do isolated human fast-twitch and slow-twitch motor units compare?",
+        options: [
+          "Contractile force produced per unit physiological cross-sectional area (N/cm²); isolated fast-twitch fibers (~22 N/cm²) exceed slow-twitch fibers (~15 N/cm²)",
+          "Passive tendon stiffness per millimeter of stretch (N/mm); slow-twitch fibers exceed fast-twitch fibers by threefold",
+          "Total barbell mass lifted divided by body mass; Type I and Type IIx fibers exhibit identical values in isolated biopsies",
+          "Peak joint torque divided by limb length; whole human muscles vary tenfold due solely to bone mineral density"
+        ],
+        correct: 0,
+        rationale: "Specific tension is force per unit physiological cross-sectional area (N/cm²). Isolated fast-twitch motor units show higher specific tension (~22 N/cm²) than slow-twitch units (~15 N/cm²), and fast-twitch fibers are also larger in cross-section, giving greater absolute force.",
+        distractorNote: "In intact human whole muscles (which contain mixed fiber types), predominantly fast-twitch muscles show only slightly higher specific tension than predominantly slow-twitch muscles."
+      },
+      {
+        id: "Q31",
+        topic: "Biomechanics of Human Movement",
+        domains: ["Foundations", "Domain I"],
+        questionType: "scenario",
+        stem: "A novice client achieves rapid strength gains during the first 4 weeks of resistance training with minimal visible muscle growth, then worries when strength gains slow down in Month 3. How should the personal trainer explain this timeline?",
+        options: [
+          "Initial rapid gains stem primarily from intramuscular and intermuscular neural adaptations, whereas subsequent gains rely on slower muscle fiber hypertrophy",
+          "Early gains reflect temporary intracellular water retention that disappears once Type I fibers convert into Type IIx fibers",
+          "Slower progress in Month 3 indicates overtraining syndrome requiring complete cessation of resistance exercise for four weeks",
+          "Tendon insertion sites migrate distally during Month 1 to enlarge internal moment arms before returning to baseline"
+        ],
+        correct: 0,
+        rationale: "Early strength gains outpace muscle size increases due to neural adaptations—intramuscular (recruitment, rate coding, recruiting larger units) and intermuscular (greater agonist/synergist activation and reduced antagonist coactivation). Later progress relies more on slower hypertrophy, enhancing both strength and physique.",
+        distractorNote: "Tendon insertions never migrate with training, nor does normal Month-3 pacing signify overtraining."
+      },
+      {
+        id: "Q32",
+        topic: "Biomechanics of Human Movement",
+        domains: ["Foundations"],
+        questionType: "applied",
+        stem: "Maximal muscular force requires up to 0.5 seconds to develop, making rate of force development (RFD = ΔF / Δt) decisive in explosive movements lasting <0.5 s. Why must RFD never be equated with mechanical power?",
+        options: [
+          "A maximal isometric effort against an immovable bar can exhibit a very high RFD while producing zero mechanical power due to zero displacement",
+          "RFD is measured in joules per meter whereas mechanical power is measured in newtons per centimeter squared",
+          "Mechanical power can only occur during eccentric braking whereas RFD occurs only during slow aerobic walking",
+          "Plyometric training decreases RFD while increasing maximal isometric time to peak tension beyond two seconds"
+        ],
+        correct: 0,
+        rationale: "RFD is the rate of change of force over time (ΔF/Δt). Force can rise very rapidly during an isometric contraction, giving high RFD—yet because displacement and velocity equal zero, mechanical power (F × v or W / t) is zero.",
+        distractorNote: "Both resistance and plyometric training (via the stretch–shortening cycle) can improve RFD."
+      },
+      {
+        id: "Q33",
+        topic: "Biomechanics of Human Movement",
+        domains: ["Foundations", "Domain III"],
+        questionType: "applied",
+        stem: "Why is reversing a barbell briskly out of the bottom of a back squat easier than lifting the same barbell from a dead stop off safety pins at the identical bottom joint angle?",
+        options: [
+          "An immediate eccentric-to-concentric transition combines 'pre-forcing' (non-zero starting tension) with elastic recoil via the stretch–shortening cycle",
+          "Bouncing off the safety pins eliminates gravitational acceleration acting on the barbell's mass during the first 0.5 seconds",
+          "Resting on safety pins maximally activates the stretch reflex while rapid reversal triggers Golgi tendon autogenic inhibition",
+          "Starting from safety pins shortens the external moment arm at the hip and knee to zero throughout the ascent"
+        ],
+        correct: 0,
+        rationale: "Lifting from rack supports starts concentric action from zero muscle tension. Reversing an eccentric descent utilizes the stretch–shortening cycle (SSC): muscles are already 'pre-forced' with active tension at turnaround, aided by stored elastic strain energy recoil and neural drive.",
+        distractorNote: "Safety pins remove pre-force and elastic recoil, making dead-stop concentric initiation noticeably harder."
+      },
+      {
+        id: "Q34",
+        topic: "Biomechanics of Human Movement",
+        domains: ["Foundations"],
+        questionType: "applied",
+        stem: "Two lifters possess identical biceps brachii cross-sectional area, yet Lifter B's biceps tendon inserts slightly farther distally from the elbow joint axis than Lifter A's. What biomechanical trade-off results?",
+        options: [
+          "Lifter B generates greater elbow flexor torque for a given muscle force, but achieves less angular joint rotation (slower speed) per unit of muscle shortening",
+          "Lifter B generates less elbow flexor torque for a given muscle force, but achieves twice the distal hand velocity per millimeter of shortening",
+          "Lifter B's elbow switches from a third-class lever to a first-class lever with a mechanical advantage above 2.0",
+          "Tendon insertion distance has zero influence on joint torque because internal moment arms remain identical across all humans"
+        ],
+        correct: 0,
+        rationale: "As shown in Figure 4.11, a tendon insertion farther from the joint center creates a larger internal moment arm and greater torque for the same muscular force—at the cost of smaller angular rotation per unit of muscle contraction (slower movement speed). Anatomical moment arms vary substantially among individuals (e.g., supraspinatus SD = 52% of mean).",
+        distractorNote: "Closer insertions favor joint angular speed; farther insertions favor joint torque."
+      },
+      {
+        id: "Q35",
+        topic: "Biomechanics of Human Movement",
+        domains: ["Foundations"],
+        questionType: "applied",
+        stem: "How is the 'sticking point' of a free-weight exercise most accurately defined, and how does a closed kinematic/kinetic chain squat affect multi-joint mechanics?",
+        options: [
+          "Sticking point is where net human positive force capacity is lowest due to combined moment-arm, length–tension, and force–velocity factors; in a closed-chain squat, hip, knee, and ankle motions and torques are coupled",
+          "Sticking point always occurs strictly at the single joint angle where the external barbell's horizontal moment arm is longest; in a closed-chain squat, each joint moves independently",
+          "Sticking point occurs at full lockout where skeletal bones bear load; Steindler defined closed chains as movements where the distal hand or foot moves freely in space",
+          "Sticking point reflects complete ATP exhaustion mid-repetition; open-chain leg curls couple ankle dorsiflexion and hip extension identically to squats"
+        ],
+        correct: 0,
+        rationale: "The sticking point is NOT simply where external moment arm peaks (since muscle internal moment arm may also be large there); it is the ROM region where net positive force capability is lowest from combined mechanical and muscular factors. In a closed chain (e.g., weight-bearing squat), joint motions and internal torques are coupled, so ROM or strength weakness at one joint limits the entire movement.",
+        distractorNote: "Open chains allow one joint to move independently of others (e.g., biceps curl, leg curl)."
+      },
+
+      // --- MUSCULAR CONTROL OF MOVEMENT (9 Questions) ---
+      {
+        id: "Q36",
+        topic: "Muscular Control of Movement",
+        domains: ["Foundations", "Domain III"],
+        questionType: "applied",
+        stem: "In Step 3 of the 6-step Muscle Control Formula, if an observed joint movement occurs in the SAME direction that the external force (gravity) would cause on its own, what decisive question determines whether the active muscles are working concentrically or eccentrically?",
+        options: [
+          "Whether the movement occurs faster than the external force alone would produce (concentric) or slower than the external force alone would produce (eccentric)",
+          "Whether the movement takes place in the sagittal plane (always concentric) or in the frontal plane (always eccentric)",
+          "Whether the client is holding a constant-resistance free weight (always eccentric) or an elastic band (always concentric)",
+          "Whether the prime mover has a fusiform fiber arrangement (concentric) or a multipennate fiber arrangement (eccentric)"
+        ],
+        correct: 0,
+        rationale: "When observed joint motion (#1) and external-force effect (#2) are in opposite directions, action is concentric regardless of speed. When #1 and #2 are in the SAME direction, speed decides: slower than gravity/external force = eccentric control by opposing muscles; faster than gravity/external force = concentric propulsion in that direction.",
+        distractorNote: "For example, slowly lowering a biceps curl uses the elbow flexors eccentrically, whereas slamming the forearm down faster than gravity uses the triceps brachii concentrically!"
+      },
+      {
+        id: "Q37",
+        topic: "Muscular Control of Movement",
+        domains: ["Foundations", "Domain III"],
+        questionType: "applied",
+        stem: "According to the Muscle Control Formula, when a limb segment moves horizontally 'across gravity' (parallel to the floor) with no external cable, band, or fluid force opposing or assisting it, what type of muscle action initiates the movement?",
+        options: [
+          "A concentric muscle action is required to pull the limb segment against its own inertia, regardless of movement speed",
+          "An eccentric muscle action is required across the entire motion because gravity continuously accelerates horizontal rotation",
+          "No active muscle action is required after onset because synovial joints possess zero rotational moment of inertia",
+          "Pure isometric action of the antagonist muscle group generates horizontal angular displacement"
+        ],
+        correct: 0,
+        rationale: "When moving parallel to the ground ('across gravity') with no other external horizontal force acting in that plane, gravity cannot produce that joint rotation—so a shortening (concentric) action is required to accelerate the segment against its own inertia.",
+        distractorNote: "Isometric actions produce zero joint displacement by definition."
+      },
+      {
+        id: "Q38",
+        topic: "Muscular Control of Movement",
+        domains: ["Foundations", "Domain III"],
+        questionType: "scenario",
+        stem: "Applying the 6-step Muscle Control Formula to the lowering phase of a standing barbell curl (elbow extending slowly over 3 seconds under gravitational load), which muscles are actively controlling the movement and via what action?",
+        options: [
+          "Anterior elbow flexors (biceps brachii, brachialis, brachioradialis) acting eccentrically",
+          "Posterior elbow extensors (triceps brachii and anconeus) acting concentrically",
+          "Posterior elbow extensors (triceps brachii and anconeus) acting eccentrically",
+          "Anterior elbow flexors (biceps brachii, brachialis, brachioradialis) acting concentrically"
+        ],
+        correct: 0,
+        rationale: "Step 1: Elbow extension. Step 2: Gravity also tends to extend the elbow. Step 3: Same direction + slower than gravity alone = eccentric action. Steps 4–6: Sagittal plane; anterior muscles are lengthening while controlling extension = biceps brachii, brachialis, and brachioradialis acting eccentrically.",
+        distractorNote: "Triceps brachii would only be the prime mover if the elbow were extended downward faster than gravity would drop it alone (or against an upward cable pull)."
+      },
+      {
+        id: "Q39",
+        topic: "Muscular Control of Movement",
+        domains: ["Foundations", "Domain III"],
+        questionType: "applied",
+        stem: "Why does forearm radioulnar position alter relative recruitment among the biceps brachii, brachioradialis, and brachialis across supinated curls, hammer curls, and reverse (pronated) curls?",
+        options: [
+          "Supination optimizes biceps brachii, neutral midposition optimizes brachioradialis, and pronation disadvantages biceps while leaving ulnar-inserting brachialis unaffected as prime mover",
+          "Pronation maximizes biceps brachii leverage, supination isolates the anconeus, and neutral hammer grip deactivates the brachialis due to radial slack",
+          "All three elbow flexors attach exclusively to the distal radius, so grip rotation alters wrist flexor demand without changing elbow flexor recruitment",
+          "Hammer curls place the brachioradialis in active insufficiency while reverse curls maximize supinator torque at the humeroulnar joint"
+        ],
+        correct: 0,
+        rationale: "Biceps brachii inserts on the radius and is a strong supinator (strongest in supinated curls, disadvantaged when pronated). Brachioradialis is strongest in neutral midposition (hammer curl) and pulls the forearm toward neutral. Brachialis inserts on the ulna (which does not rotate during pronation/supination), making its line of pull unaffected and leaving it as prime mover in reverse curls.",
+        distractorNote: "Ulna stability during forearm rotation is the exact anatomical reason brachialis remains strong in pronated reverse curls."
+      },
+      {
+        id: "Q40",
+        topic: "Muscular Control of Movement",
+        domains: ["Foundations", "Domain III"],
+        questionType: "applied",
+        stem: "How does increasing the bench angle from a flat bench press to a steep incline bench press alter shoulder kinematics, pectoralis major recruitment, and total load capacity?",
+        options: [
+          "Motion shifts from horizontal adduction toward combined horizontal adduction and flexion, targeting the clavicular pectoralis major while reducing sternal involvement and maximal weight lifted",
+          "Motion shifts from sagittal flexion to pure frontal adduction, isolating the sternal pectoralis major and allowing 20% heavier barbell loads",
+          "Steeper incline angles eliminate anterior deltoid contribution while shifting primary torque production to the latissimus dorsi and teres major",
+          "Pectoralis major fiber recruitment remains identical at all bench angles, though gravitational acceleration increases at higher seat heights"
+        ],
+        correct: 0,
+        rationale: "Flat bench press involves primarily horizontal adduction driven heavily by the large sternal portion of pectoralis major. Incline pressing blends horizontal adduction with shoulder flexion, targeting the clavicular head (which performs both) while reducing sternal involvement—resulting in less total weight lifted at steeper inclines.",
+        distractorNote: "Sternal pectoralis major is a shoulder extensor/adductor rather than a shoulder flexor from flexed angles."
+      },
+      {
+        id: "Q41",
+        topic: "Muscular Control of Movement",
+        domains: ["Foundations", "Domain III"],
+        questionType: "applied",
+        stem: "Compared with a narrow-stance back squat, how does adopting a wide-stance back squat modify lower-extremity muscle recruitment and load potential?",
+        options: [
+          "It recruits the hip adductors alongside the hip extensors, engaging greater total muscle mass and allowing heavier loads to be lifted",
+          "It eliminates hip extensor torque completely so the tibialis anterior and peroneus tertius bear the external load",
+          "It restricts joint motion strictly to the sagittal plane and reduces total muscle activation across the thigh",
+          "It locks the tibiofemoral joint in medial rotation throughout full knee extension to unload the gluteus maximus"
+        ],
+        correct: 0,
+        rationale: "In a narrow-stance squat, primary hip drive comes from the hip extensors; widening the stance adds substantial contribution from the hip adductors along with the hip extensors, recruiting more total musculature and permitting heavier weights.",
+        distractorNote: "Note from Table 4.2 that transverse-plane rotation at the knee can occur only when the knee is flexed, never locked in full extension."
+      },
+      {
+        id: "Q42",
+        topic: "Muscular Control of Movement",
+        domains: ["Foundations", "Domain III"],
+        questionType: "recall",
+        stem: "According to Table 4.2 (Muscles and Muscle Actions), which anatomical pairing of prime movers for trunk rotation and scapular upward rotation is accurate?",
+        options: [
+          "Trunk rotation to the right recruits the right internal oblique and left external oblique; scapular upward rotation recruits upper/lower trapezius and serratus anterior",
+          "Trunk rotation to the right recruits the right external oblique and left internal oblique; scapular upward rotation recruits rhomboids and pectoralis minor",
+          "Trunk rotation is driven exclusively by rectus abdominis; scapular upward rotation is driven exclusively by levator scapulae",
+          "Trunk rotation to either side uses only quadratus lumborum; scapular upward rotation uses latissimus dorsi and subscapularis"
+        ],
+        correct: 0,
+        rationale: "Table 4.2 lists internal oblique as prime mover for vertebral rotation to the SAME side and external oblique for rotation to the OPPOSITE side (so rotating right uses right internal oblique + left external oblique). Scapular upward rotation prime movers are trapezius (upper & lower fibers) and serratus anterior (whereas rhomboids, levator scapulae, and pectoralis minor perform downward rotation).",
+        distractorNote: "Same-side internal oblique + opposite-side external oblique is a classic NSCA functional anatomy distinction."
+      },
+      {
+        id: "Q43",
+        topic: "Muscular Control of Movement",
+        domains: ["Foundations", "Domain III"],
+        questionType: "applied",
+        stem: "At what point in the range of motion does a dumbbell exert its greatest resistive external torque during a standing lateral raise versus a side-lying lateral raise?",
+        options: [
+          "At ~90° of shoulder abduction when standing (arm horizontal), versus at the bottom starting position when side-lying (where the arm is already horizontal)",
+          "At the bottom neutral position when standing, versus at 90° of vertical abduction when side-lying",
+          "External resistive torque remains identical at every joint angle in both body positions because free weights provide constant force",
+          "At 180° directly overhead in both positions because gravitational potential energy is highest there"
+        ],
+        correct: 0,
+        rationale: "Although a free weight's vertical downward force (m × g) is constant, its resistive torque (F × d⊥) peaks whenever the limb is horizontal (perpendicular to gravity). Standing, the arm is horizontal at ~90° abduction; side-lying, the arm is horizontal right at the neutral starting position (0° abduction).",
+        distractorNote: "Similarly, a standing curl peaks in external moment arm at 90° elbow flexion, whereas a preacher curl peaks at 90° minus the bench angle."
+      },
+      {
+        id: "Q44",
+        topic: "Muscular Control of Movement",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "According to Table 4.2, under what joint condition can medial and lateral rotation of the knee (tibiofemoral) joint occur, and which muscles act as prime movers?",
+        options: [
+          "Only when the knee is flexed; popliteus, semimembranosus, and semitendinosus medially rotate while biceps femoris laterally rotates",
+          "Only when the knee is locked in full 0° extension; vastus medialis medially rotates while vastus lateralis laterally rotates",
+          "At any knee angle; gastrocnemius medially rotates while soleus laterally rotates",
+          "Only during open-chain ankle eversion; tibialis anterior medially rotates while peroneus longus laterally rotates"
+        ],
+        correct: 0,
+        rationale: "Table 4.2 explicitly notes that knee rotation can occur ONLY when the knee is flexed: popliteus, semimembranosus, and semitendinosus are prime movers for medial rotation, while biceps femoris is the prime mover for lateral rotation.",
+        distractorNote: "When the knee is fully extended, bony congruence and collateral/cruciate ligament tension lock out axial tibial rotation."
+      },
+
+      // --- BIOMECHANICS OF RESISTANCE EXERCISE (11 Questions) ---
+      {
+        id: "Q45",
+        topic: "Biomechanics of Resistance Exercise",
+        domains: ["Foundations", "Domain III"],
+        questionType: "scenario",
+        stem: "To keep the combined center of mass over the base of support, placing a barbell lower on the upper back ('low-bar squat') requires greater forward trunk inclination than a front squat. How does this shift lower-body joint moment arms and muscular demand?",
+        options: [
+          "Forward trunk lean lengthens external moment arms at the hips and ankles while shortening the moment arm at the knees, shifting demand toward hip extensors and plantar flexors",
+          "Forward trunk lean lengthens the external moment arm at the knees while eliminating hip torque, isolating the vastus medialis",
+          "Front squats require extreme forward trunk lean that shifts all mechanical torque away from the quadriceps onto the gastrocnemius",
+          "Bar placement changes spinal compression without altering horizontal moment arms at the hip, knee, or ankle"
+        ],
+        correct: 0,
+        rationale: "Greater forward trunk inclination moves the load anteriorly relative to the hips/ankles and closer to the knees—increasing hip and ankle external moment arms (greater hip extensor and plantar flexor demand) while decreasing the knee moment arm. Conversely, an upright front squat increases knee extensor demand.",
+        distractorNote: "Combined CoM must remain vertically over the foot base of support to maintain balance."
+      },
+      {
+        id: "Q46",
+        topic: "Biomechanics of Resistance Exercise",
+        domains: ["Foundations", "Domain II"],
+        questionType: "applied",
+        stem: "Why can pairing a free-weight back squat with a seated knee extension machine provide complementary quadriceps loading across the full range of motion?",
+        options: [
+          "Quadriceps torque demand in a squat peaks near deep knee flexion and drops near zero at lockout, whereas seated knee extension demand rises as the lower leg approaches horizontal full extension",
+          "Back squats train only eccentric hamstring actions whereas seated knee extensions train only isometric hip flexion",
+          "Seated knee extensions eliminate patellofemoral shear by holding external moment arm at zero when the tibia is horizontal",
+          "Squats provide accommodating fluid resistance whereas seated knee extensions provide constant vertical bar path without pivot constraints"
+        ],
+        correct: 0,
+        rationale: "In a squat, external knee moment arm and quadriceps demand are highest at the bottom (deep flexion) and drop toward zero when standing upright. In a seated knee extension, the lower leg reaches horizontal near full extension, maximizing external moment arm and quadriceps demand near terminal extension.",
+        distractorNote: "Combining multi-joint and single-joint exercises can therefore overload target musculature across complementary ROM segments."
+      },
+      {
+        id: "Q47",
+        topic: "Biomechanics of Resistance Exercise",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "When accelerating a free weight vertically upward versus horizontally, which pair of equations properly represents the resistive force that must be overcome (where W = m × g)?",
+        options: [
+          "Vertical resistance equals m·a + W, whereas horizontal resistance equals m·a (since W = 0 horizontally)",
+          "Vertical resistance equals m·a − W, whereas horizontal resistance equals m·g + v²",
+          "Both vertical and horizontal free-weight resistances equal W regardless of limb acceleration",
+          "Vertical resistance equals −k·x, whereas horizontal resistance equals ρ·A·v²"
+        ],
+        correct: 0,
+        rationale: "Gravity acts strictly vertically downward. Moving a free weight vertically requires overcoming both inertia and weight (F = m·a + W; approximated as constant W when moved slowly so a ≈ 0), whereas horizontally gravity exerts zero opposing weight component so F = m·a.",
+        distractorNote: "−k·x is Hooke's law for elastic bands, and ρ·A·v² governs fluid drag."
+      },
+      {
+        id: "Q48",
+        topic: "Biomechanics of Resistance Exercise",
+        domains: ["Foundations", "Domain II"],
+        questionType: "applied",
+        stem: "What was the engineering goal of variable-radius cam machines—and why has research shown only limited success in achieving that goal across all gym users?",
+        options: [
+          "Cams vary the weight stack's moment arm to match human joint strength curves, but individual strength curves and anatomical moment arms vary too widely for one fixed cam shape to fit everyone",
+          "Cams hold angular limb velocity strictly constant like an isokinetic dynamometer, but cables stretch 50% on every repetition",
+          "Cams store 80% of concentric kinetic energy for eccentric rewind, but only function when submerged underwater",
+          "Cams eliminate gravity completely at the midpoint of motion so lifters never experience muscular torque"
+        ],
+        correct: 0,
+        rationale: "Variable-radius cams alter the horizontal distance (d⊥) between the chain/cable and cam pivot across the ROM to try to match muscle torque capability—yet because human strength curves and limb proportions differ significantly across individuals, fixed cams meet this goal with limited success.",
+        distractorNote: "Isokinetic devices control angular velocity, and flywheels store rotational kinetic energy."
+      },
+      {
+        id: "Q49",
+        topic: "Biomechanics of Resistance Exercise",
+        domains: ["Foundations", "Domain II"],
+        questionType: "calculation",
+        stem: "According to Hooke's law (F = −kx) and elastic material mechanics in Chapter 4, how does stretching a 10-inch resting band out to 20 inches compare with stretching a 20-inch band of the same material out to 40 inches—and what cyclic fatigue occurs at 200% deformation?",
+        options: [
+          "Stretching 20 in. to 40 in. produces greater resistive force despite both being 100% relative stretch; at 200% deformation, bands/tubes lose 10%–15% resistance—mostly within the first 50 repetitions",
+          "Both bands produce identical force and never lose tension even after 10,000 cycles at 300% deformation",
+          "Elastic resistance is highest at unstretched resting length and drops linearly to zero at 40 inches of elongation",
+          "Manufacturer band colors are internationally standardized so every green band equals exactly 2.0× every yellow band"
+        ],
+        correct: 0,
+        rationale: "Chapter 4 notes that stretching a 20-in. band to 40 in. yields larger force than 10 in. to 20 in., and highlights cyclic material fatigue: at 100% deformation (501 cycles), tubing drops 5%–6% and bands drop 9%–12%; at 200% deformation, both drop 10%–15%, mostly within the first 50 reps! Also, color coding varies wildly across brands (e.g., green = 2× yellow in one brand's band vs 5× yellow in another's tubing).",
+        distractorNote: "Elastic bands/tubing must be inspected and replaced periodically to maintain consistent progressive overload."
+      },
+      {
+        id: "Q50",
+        topic: "Biomechanics of Resistance Exercise",
+        domains: ["Foundations", "Domain II"],
+        questionType: "applied",
+        stem: "What are the two primary biomechanical rationale points for hanging heavy metal chains from the ends of a barbell during linear lifts such as the squat or bench press?",
+        options: [
+          "Links unfurl off the floor to increase load as bar moment arms shrink near lockout—overloading terminal ROM and improving deep force/momentum transfer into top-end motion",
+          "Chains float upward at the bottom of the squat to double resistive torque solely at the weakest sticking point",
+          "Chains convert a free-weight barbell into an isokinetic device locked at 60 degrees per second",
+          "Chains eliminate eccentric loading on the descent because every link detaches automatically at peak height"
+        ],
+        correct: 0,
+        rationale: "In linear lifts (squat/bench), external moment arms are largest near the bottom and shrink toward zero at lockout. Chains rest mostly on the floor at the bottom and lift link-by-link during ascent, compensating for shrinking moment arms to (1) overload terminal ROM with task specificity and (2) boost power/momentum transfer from deep ROM into the top end.",
+        distractorNote: "Beware the textbook study-question trap: chains provide LESS added load at the bottom (weakest region) and MORE added load toward the top!"
+      },
+      {
+        id: "Q51",
+        topic: "Biomechanics of Resistance Exercise",
+        domains: ["Foundations"],
+        questionType: "recall",
+        stem: "Why does Chapter 4 note that 'isokinematic' would actually be a more technically accurate name for an isokinetic dynamometer—and what speed ranges do these devices typically govern?",
+        options: [
+          "The term 'isokinetic' literally means 'same force,' whereas the machine actually holds angular velocity constant (0°/s isometric up to 300°/s eccentric and 500°/s concentric)",
+          "The machine holds barbell mass constant while allowing angular velocity to accelerate freely above 2,000°/s",
+          "The device restricts movement strictly to zero-displacement isometric contractions without measuring torque",
+          "The machine supplies constant gravitational weight stacks without accommodating to user effort"
+        ],
+        correct: 0,
+        rationale: "Although 'isokinetic' literally translates to 'same force,' these accommodating-resistance devices actually control the kinematic variable of constant angular velocity (from 0°/s up to ~300°/s eccentrically and ~500°/s concentrically), matching whatever torque the user applies against the speed limit.",
+        distractorNote: "Because resistance matches user effort proportionally, isokinetic dynamometers are accommodating-resistance devices."
+      },
+      {
+        id: "Q52",
+        topic: "Biomechanics of Resistance Exercise",
+        domains: ["Foundations", "Domain II"],
+        questionType: "applied",
+        stem: "How does an inertial flywheel training device generate accommodating concentric AND eccentric resistance?",
+        options: [
+          "Pulling a cord accelerates a weighted rotating disk (harder pull = greater angular acceleration resistance) that stores up to 80% of kinetic energy and rewinds the cord to demand eccentric braking",
+          "Compressed nitrogen gas pushes the handle back at constant force regardless of how gently the user pulls",
+          "An electromagnetic brake locks the cord at the end of the concentric pull so zero eccentric tension ever occurs",
+          "Water pumped into the disk increases buoyant lift by 90% when mounted at neck height"
+        ],
+        correct: 0,
+        rationale: "Flywheels resist cord pull via rotational inertia (resistance rises with angular acceleration—the harder you pull, the greater the resistance) and store up to 80% of kinetic energy, automatically rewinding the cord at the end of the pull so the user must decelerate it eccentrically.",
+        distractorNote: "Hydraulic/pneumatic cylinders lack eccentric return unless actively pushed/pulled both ways, making flywheels uniquely potent for eccentric overload."
+      },
+      {
+        id: "Q53",
+        topic: "Biomechanics of Resistance Exercise",
+        domains: ["Foundations", "Domain II"],
+        questionType: "calculation",
+        stem: "In hydraulic/pneumatic cylinders and underwater aquatic exercises (where drag force follows F ∝ ρ × A × v²), what happens to resistive force if a client doubles movement speed—and what muscle action overcomes fluid drag?",
+        options: [
+          "Resistive force increases fourfold, and overcoming fluid drag always requires concentric muscle actions in both directions",
+          "Resistive force doubles linearly, and returning to the start position requires passive eccentric lowering",
+          "Resistive force drops by half due to fluid momentum, requiring isometric braking at mid-range",
+          "Resistive force increases eightfold, and fluid weight pulls the limb downward at 9.81 m/s²"
+        ],
+        correct: 0,
+        rationale: "Because fluid resistance is proportional to ρ · A · v², doubling velocity (2²) quadruples resistive drag force! Moreover, because fluid drag always opposes the direction of motion (and carries no external weight momentum), both pushing and pulling strokes require concentric muscle actions.",
+        distractorNote: "Absence of external weight momentum lets clients train at high movement velocities safely without eccentric impact spikes."
+      },
+      {
+        id: "Q54",
+        topic: "Biomechanics of Resistance Exercise",
+        domains: ["Foundations", "Domain II"],
+        questionType: "recall",
+        stem: "When standing in a pool, approximately how much upward buoyant offloading of body weight occurs when submerged to the hip (anterior superior iliac spine) versus submerged to the neck (C7 vertebra)?",
+        options: [
+          "Approximately 50% buoyant force at hip (ASIS) depth, increasing to approximately 90% at neck (C7) depth",
+          "Approximately 10% buoyant force at hip (ASIS) depth, increasing to approximately 50% at neck (C7) depth",
+          "Approximately 90% buoyant force at hip (ASIS) depth, reaching 100% weightlessness at waist depth",
+          "Approximately 25% buoyant force at both depths because buoyancy is independent of submerged volume"
+        ],
+        correct: 0,
+        rationale: "Upward buoyant force opposes downward gravity in proportion to submerged body volume: ~50% offloading when submerged to the hip (ASIS level) and up to ~90% offloading when submerged to the neck (C7 level).",
+        distractorNote: "This graded offloading allows progressive low-impact axial joint loading by moving from deep to shallower water."
+      },
+      {
+        id: "Q55",
+        topic: "Biomechanics of Resistance Exercise",
+        domains: ["Foundations", "Domain III"],
+        questionType: "scenario",
+        stem: "A client submerged to neck (C7) depth performs underwater shoulder flexion and extension while holding foam aquatic dumbbells, then repeats the drill bare-handed. How do foam dumbbells and hand orientation modify the exercise?",
+        options: [
+          "Foam dumbbells assist upward shoulder flexion and resist downward shoulder extension via buoyancy; turning the palm toward the midline reduces frontal surface area (A) and makes bare-handed strokes easier than palm-anterior or webbed-glove strokes",
+          "Foam dumbbells resist upward shoulder flexion via gravity and assist downward shoulder extension; webbed gloves reduce surface area to make strokes easier",
+          "Horizontal shoulder abduction/adduction at neck depth is buoyancy-resisted rather than buoyancy-supported",
+          "Underwater drag depends only on water density (ρ), so rotating the palm or wearing paddles has zero effect on effort"
+        ],
+        correct: 0,
+        rationale: "Upward shoulder flexion moves WITH buoyancy (buoyancy-assisted, made easier by foam dumbbells), downward shoulder extension moves AGAINST buoyancy (buoyancy-resisted, made harder by foam dumbbells), and horizontal sweeps parallel to the pool floor are buoyancy-supported. For bare-handed drag (F ∝ ρAv²), slicing with palm facing midline lowers surface area A (easier), whereas palm facing anteriorly or wearing paddles/webbed gloves increases A (harder).",
+        distractorNote: "Distinguishing buoyancy-supported, buoyancy-assisted, and buoyancy-resisted movements—plus drag surface-area manipulation—is essential for aquatic programming."
+      }
+    ];
+
+    // =========================================================================
+    // 2. ACTIVE RECALL FLASHCARD DECK (64 COMPREHENSIVE BIOMECHANICS CARDS)
+    // =========================================================================
+    const FLASHCARD_DECK = [
+      // --- MECHANICAL FOUNDATIONS & MOTION (14 Cards) ---
+      {
+        id: "FC01",
+        category: "Mechanical Foundations & Motion",
+        term: "Functional Anatomy",
+        definition: "The study of how body systems cooperate to perform specific movement tasks—recognizing that muscles do not always act according to their static anatomical name.",
+        context: "Example: Anatomically, the quadriceps are 'knee extensors,' yet functionally they act eccentrically to control knee flexion during squat descent."
+      },
+      {
+        id: "FC02",
+        category: "Mechanical Foundations & Motion",
+        term: "Biomechanics & Its Four Sub-Areas",
+        definition: "The discipline applying mechanical principles to understand living organisms and systems; relevant human areas include movement mechanics, fluid mechanics, material mechanics, and joint mechanics.",
+        context: "Movement mechanics is the primary focus for exercise selection, technique analysis, and injury prevention."
+      },
+      {
+        id: "FC03",
+        category: "Mechanical Foundations & Motion",
+        term: "Mechanical Definition of a 'Body'",
+        definition: "Any collection of matter—whether the entire human body, a single limb segment (e.g., thigh or forearm), or an external object (e.g., barbell or piece of chalk).",
+        context: "Exam study-question favorite: I (human body), II (limb segment), and III (piece of chalk) ALL qualify as a 'body' in biomechanics."
+      },
+      {
+        id: "FC04",
+        category: "Mechanical Foundations & Motion",
+        term: "Linear, Angular & General Motion",
+        definition: "Linear motion translates in a straight line (rectilinear) or curved path (curvilinear); angular motion rotates around an axis/fulcrum; general motion combines linear and angular motion.",
+        context: "Running, jumping, and throwing are general motions where angular joint rotations propel the body linearly."
+      },
+      {
+        id: "FC05",
+        category: "Mechanical Foundations & Motion",
+        term: "Three Cardinal Anatomical Planes",
+        definition: "Sagittal plane divides left/right (flexion/extension); Frontal (coronal) plane divides front/back (abduction/adduction); Transverse plane divides upper/lower (internal/external & trunk rotation).",
+        context: "Defined relative to the body standing upright in the standard anatomical position."
+      },
+      {
+        id: "FC06",
+        category: "Mechanical Foundations & Motion",
+        term: "Kinematics (5 Primary Variables)",
+        definition: "Descriptive study of spatial and timing movement characteristics WITHOUT regard to forces: (1) timing/temporal, (2) position/location, (3) displacement, (4) velocity, and (5) acceleration.",
+        context: "Example: Measuring a 0.8 s lift time, 60° elbow flexion range, or 600°/s knee extension speed."
+      },
+      {
+        id: "FC07",
+        category: "Mechanical Foundations & Motion",
+        term: "Kinetics (4 Primary Variables)",
+        definition: "Assessment of movement WITH respect to the forces causing or controlling it: (1) force production, (2) mechanical work performed, (3) mechanical power, and (4) joint torque.",
+        context: "Evaluates both internal forces (muscles, tendons, ligaments) and external forces (gravity, friction, drag)."
+      },
+      {
+        id: "FC08",
+        category: "Mechanical Foundations & Motion",
+        term: "Mass vs. Weight & The 'Kilogram' Ambiguity",
+        definition: "Mass is quantity of matter (SI unit: kilogram, kg), while weight is gravitational force on a mass (SI unit: newton, N). However, weight rooms also use 'kg' on barbell plates as a practical unit of force.",
+        context: "Table 4.1 conversions: 1 kg = 2.205 lb; 1 N = 0.225 lb (1 lb = 4.45 N)."
+      },
+      {
+        id: "FC09",
+        category: "Mechanical Foundations & Motion",
+        term: "Force & Its 7 Determining Factors",
+        definition: "A mechanical action applied to a body tending to produce acceleration. Its effect depends on: (1) magnitude, (2) location, (3) direction, (4) duration, (5) frequency, (6) variability, and (7) rate.",
+        context: "Force is the only fundamental mechanical element that can start, change, or stop a body's motion."
+      },
+      {
+        id: "FC10",
+        category: "Mechanical Foundations & Motion",
+        term: "Newton's Three Laws of Motion",
+        definition: "1st (Inertia): Body stays at rest/motion unless acted on by outside force. 2nd (Acceleration): ΣF = m × a. 3rd (Action–Reaction): Every force produces an equal and opposite reaction force.",
+        context: "Ground reaction force (GRF) during running foot strike exemplifies Newton's 3rd Law; deadlifting bar acceleration exemplifies Newton's 2nd Law."
+      },
+      {
+        id: "FC11",
+        category: "Mechanical Foundations & Motion",
+        term: "Linear vs. Angular Momentum",
+        definition: "Quantity of motion: Linear momentum = mass × linear velocity (m × v); Angular momentum = moment of inertia × angular velocity (I × ω).",
+        context: "Sequential momentum transfer (legs → trunk → shoulder → arm → hand) powers throwing and striking sports."
+      },
+      {
+        id: "FC12",
+        category: "Mechanical Foundations & Motion",
+        term: "Moment of Inertia (I) & Mass Distribution",
+        definition: "Resistance of a body to changes in angular motion, governed by both total mass and how far that mass is distributed from the axis of rotation.",
+        context: "'Choking up' on a softball bat moves mass closer to the hands (axis), lowering I and making the bat easier to swing without changing its mass."
+      },
+      {
+        id: "FC13",
+        category: "Mechanical Foundations & Motion",
+        term: "Mechanical Impulse (F × t)",
+        definition: "The mathematical product of applied force multiplied by the time duration of force application (Impulse = F × t); required to change (increase or decrease) a body's momentum.",
+        context: "Applying high force over a longer push-off duration maximizes takeoff momentum in vertical jumping."
+      },
+      {
+        id: "FC14",
+        category: "Mechanical Foundations & Motion",
+        term: "Table 4.1 Key SI ↔ Traditional Conversions",
+        definition: "1 m = 3.28 ft | 1 rad = 57.3° | 1 m/s = 2.24 mph | 1 lb = 4.45 N | 1 kg = 2.205 lb | 1 J (or N·m) = 0.738 ft-lb (1 ft-lb = 1.356 J) | 1 hp = 745.7 W = 550 ft-lb/s.",
+        context: "Useful for interpreting force-plate, cycle-ergometer, and velocity-based training metrics."
+      },
+      // --- TORQUE, LEVERS, WORK, POWER & ENERGY (14 Cards) ---
+      {
+        id: "FC15",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Torque (Moment of Force) Equation",
+        definition: "The rotational effect of a force about an axis, creating angular acceleration: Torque (T) = Force (F) × perpendicular moment arm (d⊥), measured in newton-meters (N·m).",
+        context: "When a force passes directly through a joint's axis of rotation (d⊥ = 0), zero torque is created—yet high compressive forces can still injure bone (e.g., vertebral bodies)."
+      },
+      {
+        id: "FC16",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Internal vs. External Moment Arm",
+        definition: "External moment arm is the perpendicular distance from the external load's line of action to the joint axis; internal moment arm is the shortest perpendicular distance from the joint axis to the muscle's line of action.",
+        context: "A muscle's internal moment arm is largest when its angle of pull on the bone is exactly 90 degrees."
+      },
+      {
+        id: "FC17",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Net Joint Torque & Muscle Action Modes",
+        definition: "Movement reflects the sum of opposing internal muscle torques and external gravitational/load torques: Equal & opposite torques = isometric (net 0); muscle > external = concentric; external > muscle = eccentric.",
+        context: "In a 90° lateral raise hold, deltoid/supraspinatus abductor torque (T2) must balance gravitational adductor torque (T1)."
+      },
+      {
+        id: "FC18",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "First-Class Lever",
+        definition: "A lever in which the fulcrum (axis of rotation) sits BETWEEN the applied muscle force (FA) and the resistive force (FR). Mechanical advantage can be <1, =1, or >1 depending on which moment arm is longer.",
+        context: "Anatomical examples: Atlanto-occipital joint of the neck (C1 supporting the skull) and triceps extending the forearm against overhead resistance."
+      },
+      {
+        id: "FC19",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Second-Class Lever",
+        definition: "A lever in which the resistance force (FR) lies BETWEEN the fulcrum and the applied muscle force (FA). Because d⊥A > d⊥R, the applied muscle force ALWAYS has a mechanical advantage (>1).",
+        context: "Relatively rare in the body; classic example is the foot/ankle during a standing calf raise (ball of foot = fulcrum, body weight at arch = FR, Achilles pull = FA)."
+      },
+      {
+        id: "FC20",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Third-Class Lever",
+        definition: "A lever in which the applied muscle force (FA) acts BETWEEN the fulcrum and the resistance force (FR). Resistance force ALWAYS has mechanical advantage (MA < 1), requiring high muscle tension.",
+        context: "Predominant lever class in human joints (e.g., biceps curl at elbow, hamstring leg curl at knee); sacrifices force advantage to amplify distal limb speed and range of motion."
+      },
+      {
+        id: "FC21",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Mechanical Advantage (MA) Ratio",
+        definition: "Defined as FR : FA (or d⊥A : d⊥R for effort leverage; text notation FR : FA / moment-arm ratio where MA > 1 favors applied force, MA = 1 gives neither an advantage, and MA < 1 favors resistance force).",
+        context: "Most human muscles operate at MA < 1 so small sarcomere contractions generate fast distal hand/foot speeds."
+      },
+      {
+        id: "FC22",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Mechanical Work (W = F × d)",
+        definition: "The product of force applied multiplied by the displacement distance through which the object moves (1 Joule = 1 N·m).",
+        context: "Bench-pressing 800 N vertically by 0.5 m performs 400 J per upward phase. Squats also lift a major portion of body weight, whereas horizontal leg presses lift very little body weight."
+      },
+      {
+        id: "FC23",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Mechanical Power (P = W / t = F × v)",
+        definition: "The rate at which mechanical work is performed (Work ÷ time), or equivalently Force × Velocity, measured in watts (1 W = 1 J/s; 1 hp = 745.7 W = 550 ft-lb/s).",
+        context: "Completing 400 J of bench-press work in 1 s yields 400 W, whereas taking 2 s on a fatigued final rep drops power to 200 W despite identical work."
+      },
+      {
+        id: "FC24",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Powerlifting vs. Olympic Lifting Mechanics",
+        definition: "Despite its name, competitive powerlifting (1RM squat, bench press, deadlift) is a maximal strength sport rather than a power sport because heavy loads move slowly—producing 2–3× less power than Olympic lifts.",
+        context: "True power training requires high force at high velocity (power cleans, snatches, jumps, strikes)."
+      },
+      {
+        id: "FC25",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Linear & Angular Kinetic Energy",
+        definition: "Energy of motion (capacity to do mechanical work): Linear KE = ½ × m × v²; Angular KE = ½ × I × ω². Because velocity is squared, small speed gains produce large increases in kinetic energy.",
+        context: "Doubling barbell velocity quadruples linear kinetic energy."
+      },
+      {
+        id: "FC26",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Gravitational Potential Energy (PE = m × g × h)",
+        definition: "Positional capacity to perform mechanical work based on an object's mass, gravitational acceleration (9.81 m/s²), and height above a reference surface (usually the floor).",
+        context: "A barbell held locked overhead possesses substantially greater gravitational PE than the same barbell held at chest height."
+      },
+      {
+        id: "FC27",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Deformational (Strain) Potential Energy",
+        definition: "Potential energy stored inside a structure when stretched, compressed, bent, or twisted (e.g., stretched Achilles tendon, bent vaulting pole, compressed spinal disc).",
+        context: "Upon unloading, part of the stored strain energy returns via elastic recoil while a portion dissipates as heat."
+      },
+      {
+        id: "FC28",
+        category: "Torque, Levers, Work, Power & Energy",
+        term: "Skeletal Muscle Efficiency (~25%) & 5 Economy Leaks",
+        definition: "Human muscle converts only ~25% of metabolic energy into mechanical work (~75% becomes heat/recovery). Five inefficiency leaks: (1) antagonist coactivation, (2) jerky motion, (3) extraneous motion, (4) isometric holds (0 work), and (5) excessive vertical CoG bounce.",
+        context: "Minimizing these five movement leaks improves exercise economy."
+      },
+
+      // --- BIOMECHANICS OF HUMAN MOVEMENT (13 Cards) ---
+      {
+        id: "FC29",
+        category: "Biomechanics of Human Movement",
+        term: "Four Defining Properties of Skeletal Muscle",
+        definition: "Making up 40%–45% of body weight, skeletal muscle displays: (1) Excitability (responds to stimuli), (2) Contractility (generates pulling tension), (3) Extensibility (stretches), and (4) Elasticity (returns to resting length).",
+        context: "Compromise of any one property impairs movement control and force generation."
+      },
+      {
+        id: "FC30",
+        category: "Biomechanics of Human Movement",
+        term: "Fusiform vs. Pennate & Radiating Architecture",
+        definition: "Fusiform fibers run parallel to line of pull (biceps brachii, semitendinosus) for rapid shortening. Pennate fibers angle <30°—unipennate (semimembranosus), bipennate (rectus femoris), multipennate (deltoid)—packing greater cross-section for higher force. Radiating fans out (pec major, lats).",
+        context: "Training cannot change fiber architecture class; two-joint speed-oriented hamstrings carry higher sprint strain risk than single-joint force-oriented vasti."
+      },
+      {
+        id: "FC31",
+        category: "Biomechanics of Human Movement",
+        term: "Active & Passive Length–Tension Relationship",
+        definition: "Active sarcomere force follows an inverted-U (low when overly shortened due to actin overlap/Z-line compression, peak at optimal resting overlap, low when overstretched). Passive noncontractile tissues add recoil tension only beyond resting length.",
+        context: "Total musculotendinous force equals active contractile force plus passive noncontractile recoil."
+      },
+      {
+        id: "FC32",
+        category: "Biomechanics of Human Movement",
+        term: "Standing vs. Seated Calf Raise Mechanics",
+        definition: "Standing keeps the knee extended so the two-joint gastrocnemius is lengthened for strong plantar flexion force; sitting (90° knee flexion) shortens the gastrocnemius, shifting primary demand onto the single-joint soleus.",
+        context: "Classic practical application of the active length–tension curve across biarticular vs. monoarticular muscles."
+      },
+      {
+        id: "FC33",
+        category: "Biomechanics of Human Movement",
+        term: "Force–Velocity Relationship & 'Negative' Training",
+        definition: "In concentric actions, faster shortening speeds yield lower maximal force. Isometric force exceeds any concentric speed, and eccentric force is highest of all (and less affected by velocity).",
+        context: "Higher eccentric force capacity underpins 'negative' training (heavier lowering loads or assisted lifting phases) for strength and hypertrophy."
+      },
+      {
+        id: "FC34",
+        category: "Biomechanics of Human Movement",
+        term: "Specific Tension (N/cm²)",
+        definition: "Contractile force generated per unit of physiological cross-sectional area. Isolated fast-twitch motor units (~22 N/cm²) exceed slow-twitch units (~15 N/cm²), and fast fibers are larger in area.",
+        context: "Whole human muscles mix fiber types, so predominantly fast-twitch whole muscles have only slightly higher specific tension than slow-twitch whole muscles."
+      },
+      {
+        id: "FC35",
+        category: "Biomechanics of Human Movement",
+        term: "Intramuscular vs. Intermuscular Coordination",
+        definition: "Intramuscular: higher firing rate (rate coding), recruiting more units, and recruiting larger units. Intermuscular: greater agonist/synergist activation and reduced antagonist coactivation.",
+        context: "Neural adaptations drive rapid Month-1 strength gains before slower hypertrophy dominates—trainers should prepare clients so slower Month-3 gains don't discourage them."
+      },
+      {
+        id: "FC36",
+        category: "Biomechanics of Human Movement",
+        term: "Time to Peak Force (~0.5 s) & Rate of Force Development (RFD)",
+        definition: "Maximal muscular force requires up to 0.5 seconds to develop. In explosive tasks lasting <0.5 s, RFD (ΔForce / ΔTime) governs performance.",
+        context: "Never confuse RFD with power: an immovable isometric pull can have very high RFD while producing zero mechanical power (0 velocity)."
+      },
+      {
+        id: "FC37",
+        category: "Biomechanics of Human Movement",
+        term: "Stretch–Shortening Cycle (SSC) & 'Pre-Forcing'",
+        definition: "An eccentric action immediately followed by a concentric action enhances force and RFD via: (1) elastic strain energy recoil, (2) enhanced neural drive, and (3) 'pre-forcing' (beginning concentric shortening with active tension already high rather than zero).",
+        context: "Explains why reversing a squat or bench press smoothly at the bottom is easier than lifting from dead-stop rack pins."
+      },
+      {
+        id: "FC38",
+        category: "Biomechanics of Human Movement",
+        term: "Tendon Insertion Distance: Torque vs. Speed Trade-Off",
+        definition: "A tendon inserting farther from the joint axis provides a larger internal moment arm and greater torque per newton of muscle force, but produces less angular rotation (slower speed) per unit of muscle shortening.",
+        context: "Individual moment arms vary widely (e.g., supraspinatus SD = 52% of mean), explaining why people of equal muscle size can differ markedly in strength."
+      },
+      {
+        id: "FC39",
+        category: "Biomechanics of Human Movement",
+        term: "Strength (Precise Definition) & The Sticking Point",
+        definition: "Precisely, strength is maximal force a muscle group can generate at a specified velocity. Practically, lifts are limited by the sticking point—the ROM region of lowest net positive force capability.",
+        context: "Sticking point is NOT merely where external moment arm peaks, because internal muscle moment arm, length–tension, and force–velocity all interact."
+      },
+      {
+        id: "FC40",
+        category: "Biomechanics of Human Movement",
+        term: "Open vs. Closed Kinematic/Kinetic Chains (Steindler)",
+        definition: "Engineers use 'kinematic chain' (Steindler used 'kinetic chain'): Open chain allows one joint to move independently (usually single-joint angular resistance, e.g., leg curl); Closed chain couples multi-joint motions predictably (e.g., weight-bearing squat).",
+        context: "Note: Squat (fixed foot) and leg press (moving footplate) are kinematically and kinetically very similar despite physical terminal-segment differences."
+      },
+      {
+        id: "FC41",
+        category: "Biomechanics of Human Movement",
+        term: "Closed-Chain Joint & Torque Coupling",
+        definition: "In a closed-chain squat, knee flexion cannot occur without simultaneous hip flexion and ankle dorsiflexion, and internal torques rise across all three joints together.",
+        context: "ROM restriction or muscular weakness at ANY single joint in a closed chain limits performance of the entire movement."
+      },
+
+      // --- MUSCULAR CONTROL OF MOVEMENT (10 Cards) ---
+      {
+        id: "FC42",
+        category: "Muscular Control of Movement",
+        term: "6-Step Muscle Control Formula (Steps 1–3: Action Type)",
+        definition: "1. Identify joint movement/position. 2. Ask what movement external force (gravity) would cause alone. 3. Opposite directions = concentric (any speed); Same direction + faster than external = concentric; Same direction + slower = eccentric; No motion vs external force = isometric.",
+        context: "Movements horizontally 'across gravity' with no opposing horizontal force always use concentric action to overcome segment inertia."
+      },
+      {
+        id: "FC43",
+        category: "Muscular Control of Movement",
+        term: "6-Step Muscle Control Formula (Steps 4–6: Active Muscles)",
+        definition: "4. Identify movement plane and joint axis. 5. Identify which side of the joint is shortening vs. lengthening. 6. Match Step 3 + Step 5: if concentric, the shortening side is active; if eccentric, the lengthening side is actively controlling motion.",
+        context: "Prevents the common mistake of assuming joint extension is always driven by anatomical extensors!"
+      },
+      {
+        id: "FC44",
+        category: "Muscular Control of Movement",
+        term: "Slow vs. Fast Elbow Extension Control",
+        definition: "Lowering a curl slowly (slower than gravity) uses the anterior elbow flexors (biceps, brachialis, brachioradialis) eccentrically; driving the forearm downward faster than gravity uses the posterior elbow extensors (triceps brachii, anconeus) concentrically.",
+        context: "Textbook walkthrough illustrating why movement speed relative to gravity is decisive in Step 3."
+      },
+      {
+        id: "FC45",
+        category: "Muscular Control of Movement",
+        term: "Forearm Position in Elbow Flexion Variations",
+        definition: "Supinated curl targets biceps brachii (prime forearm supinator); Neutral hammer curl maximizes brachioradialis (strongest in midposition); Pronated reverse curl makes brachialis the prime mover because its ulnar insertion is unaffected by radial rotation.",
+        context: "Pronation mechanically disadvantages the biceps brachii by wrapping its radial tendon."
+      },
+      {
+        id: "FC46",
+        category: "Muscular Control of Movement",
+        term: "Flat vs. Incline Bench Press Pectoralis Recruitment",
+        definition: "Flat bench press uses horizontal adduction with heavy sternal pectoralis major drive. Incline press blends horizontal adduction and shoulder flexion, targeting the clavicular head while reducing sternal head involvement.",
+        context: "Less sternal pectoralis recruitment explains why maximal loads decrease as bench incline steepens."
+      },
+      {
+        id: "FC47",
+        category: "Muscular Control of Movement",
+        term: "Narrow-Stance vs. Wide-Stance Squat Recruitment",
+        definition: "A narrow-stance squat relies primarily on hip extensors (with knee extensors); widening the stance recruits the hip adductors alongside the hip extensors, engaging greater total muscle mass.",
+        context: "Greater total active muscle mass allows heavier external loads in a wide-stance squat."
+      },
+      {
+        id: "FC48",
+        category: "Muscular Control of Movement",
+        term: "Table 4.2: Hip & Knee Prime Movers & Knee Rotation Rule",
+        definition: "Hip extension: gluteus maximus, semitendinosus, semimembranosus, biceps femoris long head, posterior adductor magnus. Knee rotation occurs ONLY when the knee is flexed (medial: popliteus, semimembranosus, semitendinosus; lateral: biceps femoris).",
+        context: "Full knee extension mechanically locks out transverse-plane tibial rotation."
+      },
+      {
+        id: "FC49",
+        category: "Muscular Control of Movement",
+        term: "Table 4.2: Ankle vs. Subtalar Prime Movers",
+        definition: "Ankle plantar flexion: gastrocnemius, soleus; dorsiflexion: tibialis anterior, extensor digitorum longus. Subtalar inversion: tibialis anterior & tibialis posterior; eversion: peroneus longus, brevis, and tertius.",
+        context: "Notice tibialis anterior is a prime mover for BOTH dorsiflexion and inversion."
+      },
+      {
+        id: "FC50",
+        category: "Muscular Control of Movement",
+        term: "Table 4.2: Scapular (Shoulder Girdle) Prime Movers",
+        definition: "Elevation: levator scapulae, upper traps; Depression: lower traps, pec minor; Retraction: rhomboids, middle traps; Protraction: pec minor, serratus anterior; Upward rotation: upper/lower traps & serratus anterior; Downward rotation: rhomboids, levator scapulae, pec minor.",
+        context: "Upward scapular rotation (traps + serratus anterior) is essential for overhead pressing clearance."
+      },
+      {
+        id: "FC51",
+        category: "Muscular Control of Movement",
+        term: "Table 4.2: Vertebral Column Rotation Rule",
+        definition: "Spinal flexion: rectus abdominis, external/internal obliques; Extension: erector spinae, multifidus. Rotation to the SAME side: internal oblique; Rotation to the OPPOSITE side: external oblique.",
+        context: "Rotating the torso to the left pairs the left internal oblique with the right external oblique."
+      },
+
+      // --- BIOMECHANICS OF RESISTANCE EXERCISE (13 Cards) ---
+      {
+        id: "FC52",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Three Categories of Exercise Resistance",
+        definition: "(1) Constant resistance: external resistive force stays constant (free weights, fixed-axis single-pulley/Smith machines). (2) Variable resistance: resistive force changes across ROM (cams, bands, chains). (3) Accommodating resistance: force scales with user effort/speed (isokinetic, flywheel, fluid).",
+        context: "Even with constant external free-weight force, internal muscle force varies across the ROM because joint moment arms change."
+      },
+      {
+        id: "FC53",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Free-Weight Vertical vs. Horizontal Force Equations",
+        definition: "A free weight has fixed mass and unconstrained motion (barbells, dumbbells, medicine balls, body segments). Vertically: F = m·a + W (approximated as constant W = m·g at slow speeds). Horizontally: F = m·a (since W = 0 horizontally).",
+        context: "To accelerate a barbell upward off the floor, vertical force must exceed its weight W."
+      },
+      {
+        id: "FC54",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Body Position & Peak Free-Weight Moment Arm Shifts",
+        definition: "Free-weight resistive torque peaks whenever the moving limb is horizontal (perpendicular to gravity): ~90° in standing curls/lateral raises, at the 0° bottom start in supine leg curls or side-lying lateral raises, and at (90° − bench angle) in preacher curls.",
+        context: "Allows trainers to shift peak overload to early, mid, or late ROM simply by changing body orientation."
+      },
+      {
+        id: "FC55",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Low-Bar / Forward Lean vs. Front Squat Moment Arms",
+        definition: "Keeping combined center of mass over the feet means low-bar placement increases forward trunk lean—lengthening hip and ankle moment arms (more hip extensor & plantar flexor demand) while shortening knee moment arm. Upright front squats increase knee extensor demand.",
+        context: "Pairing squats (peak quad demand in deep flexion) with seated knee extensions (peak quad demand near horizontal lockout) loads quads through the entire ROM."
+      },
+      {
+        id: "FC56",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Variable-Radius Cam Machines",
+        definition: "Machines utilizing an asymmetrically shaped cam to alter the weight stack's moment arm (d⊥) across the ROM in an attempt to match human joint strength curves.",
+        context: "Meet with limited success in research because strength curves and limb moment arms vary substantially across individuals."
+      },
+      {
+        id: "FC57",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Hooke's Law & Elastic Resistance (F = −k × x)",
+        definition: "Elastic bands, tubing, coils, and springs generate variable resistance proportional to stiffness (spring constant k) and stretch beyond resting length (x), opposing stretch direction (−). Force is minimal at start and peaks at end-ROM.",
+        context: "Stretching a 20-in. band to 40 in. yields greater force than stretching a 10-in. band to 20 in."
+      },
+      {
+        id: "FC58",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Elastic Band Cyclic Fatigue & Color-Code Pitfalls",
+        definition: "At 100% deformation (501 cycles), tubing loses 5%–6% resistance and bands lose 9%–12%; at 200% deformation, both drop 10%–15%—mostly within the first 50 reps! Color coding is NOT standardized across manufacturers (e.g., green = 2× yellow in one brand vs 5× yellow in another).",
+        context: "Replace elastic bands regularly and never assume identical resistance from matching colors across brands."
+      },
+      {
+        id: "FC59",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Heavy Barbell Chains (Linear Variable Resistance)",
+        definition: "At the bottom of a squat or bench press, most chain links rest on the floor; as the bar ascends and skeletal moment arms shrink, links lift off the floor to progressively increase resistive weight.",
+        context: "Two key benefits: (1) task-specific overload in terminal ROM, and (2) improved deep force generation and momentum transfer into top-end ROM."
+      },
+      {
+        id: "FC60",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Isokinetic ('Isokinematic') Dynamometers",
+        definition: "Accommodating-resistance devices holding angular limb velocity constant (0°/s isometric up to ~300°/s eccentric and ~500°/s concentric), matching user torque whenever the limb tries to exceed the preset speed.",
+        context: "Technically 'isokinematic' because velocity (kinematics), not force (kinetics), is held constant."
+      },
+      {
+        id: "FC61",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Inertial Flywheel Devices",
+        definition: "Pulling a cord spins a weighted disk whose resistance scales with angular acceleration (harder pull = higher resistance). Stores up to 80% of kinetic energy and automatically rewinds the cord, requiring eccentric deceleration.",
+        context: "Delivers accommodating effort-matched overload in BOTH concentric and eccentric phases."
+      },
+      {
+        id: "FC62",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Hydraulic, Pneumatic & Fluid Drag Equation (F ∝ ρ · A · v²)",
+        definition: "Pushing liquid (hydraulic), gas (pneumatic), or water creates accommodating drag proportional to fluid density (ρ), frontal surface area (A), and velocity squared (v²). Doubling speed quadruples resistance!",
+        context: "No external weight gains momentum (safe high-speed training), and because drag always opposes motion, overcoming fluid resistance is ALWAYS concentric."
+      },
+      {
+        id: "FC63",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Aquatic Buoyancy Offloading: Hip (ASIS) vs. Neck (C7)",
+        definition: "Upward buoyant force opposes downward gravity based on submerged body volume: ~50% weight offloading when submerged to the hip (ASIS) and ~90% offloading when submerged to the neck (C7).",
+        context: "Creates three aquatic modes: buoyancy-supported (horizontal sweeps), buoyancy-assisted (upward motion), and buoyancy-resisted (downward motion)."
+      },
+      {
+        id: "FC64",
+        category: "Biomechanics of Resistance Exercise",
+        term: "Aquatic Dumbbells, Hand Orientation & Webbed Gloves",
+        definition: "Foam aquatic dumbbells increase buoyancy (making upward flexion easier and downward extension harder). Bare-handed drag (F ∝ ρAv²) is easier with palm facing midline (smaller A) and harder with palm facing anteriorly or wearing webbed gloves/paddles (larger A).",
+        context: "Remember: overcoming water drag itself always requires concentric muscle actions in both directions."
+      }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE (Synced with Study Vault, Mixer, Spiral & Schedule)
+    // =========================================================================
+    const CHAPTER_ID = 'ch4';
+    const PRIOR_CHAPTER_IDS = ['ch1', 'ch2', 'ch3'];
+    const PASS_THRESHOLD_PCT = 85;
+    const STORAGE_KEY = 'nsca_ch4_biomechanics_mastery_v1';
+    const SHARED_MASTERY_KEY = 'nsca_ch4_vocab_mastery_v1';
+    const SHARED_REVIEW_KEY = 'nsca_ch4_vocab_review_v1';
+    const QUIZ_GATES_KEY = 'nsca_cpt_quiz_gates_v1';
+    const CUMULATIVE_GATES_KEY = 'nsca_cpt_cumulative_gates_v1';
+    const CUMULATIVE_GATE_MODE_KEY = 'nsca_cpt_cumulative_gate_mode_v1';
+    const SCHEDULE_TRACKER_KEY = 'nsca_cpt_tracker_v2';
+    const SPIRAL_MISSED_KEY = 'nsca_spiral_missed_v1';
+    const THEME_KEY = 'nsca_ch1_theme_v1';
+
+    let masteredQSet = new Set();
+    let masteredFCSet = new Set();
+    let extraReviewSet = new Set();
+    let currentMode = 'quiz';
+
+    // Quiz runtime state
+    let quizConfig = {
+      topic: 'All',
+      length: 10,
+      unmasteredOnly: false
+    };
+    let activeQuestions = [];
+    let isRetryMissedRun = false;
+    let currentQIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let missedList = [];
+    let topicBreakdown = {};
+    let currentAnswered = false;
+
+    // Flashcard runtime state
+    let filteredDeck = [...FLASHCARD_DECK];
+    let fcIdx = 0;
+    let isFlipped = false;
+
+    function getTodayLocalIso() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function navigateVault(path) {
+      try {
+        if (window.top && window.top !== window) {
+          window.top.location.href = path;
+          return;
+        }
+      } catch (e) {}
+      window.location.href = path;
+    }
+
+    function goToStudySchedule() {
+      navigateVault('/study/nsca_cpt_study_schedule_progress_tracker.html');
+    }
+
+    function goToFlashcardMixer() {
+      navigateVault('/study/flashcards');
+    }
+
+    function goToSpiralReview() {
+      navigateVault('/study/spiral');
+    }
+
+    function goToSpiralReviewGate() {
+      navigateVault('/study/spiral?mode=gate&target=ch4');
+    }
+
+    function evaluatePreLockGuard() {
+      const guardEl = document.getElementById('pre-lock-guard');
+      const unlockedEl = document.getElementById('suite-unlocked-content');
+      const tabsEl = document.getElementById('suite-mode-tabs');
+      if (!guardEl || !unlockedEl) return;
+
+      try {
+        const mode = localStorage.getItem(CUMULATIVE_GATE_MODE_KEY);
+        const isStrict = mode !== 'advisory';
+        const rawGates = localStorage.getItem(QUIZ_GATES_KEY);
+        const gates = rawGates ? JSON.parse(rawGates) : {};
+        const rawCum = localStorage.getItem(CUMULATIVE_GATES_KEY);
+        const cumGates = rawCum ? JSON.parse(rawCum) : {};
+
+        // Already passed Ch. 4 itself or non-strict mode => unlocked
+        if (!isStrict || (gates[CHAPTER_ID] && gates[CHAPTER_ID].passed)) {
+          guardEl.classList.add('hidden');
+          unlockedEl.classList.remove('hidden');
+          if (tabsEl) tabsEl.classList.remove('hidden');
+          return;
+        }
+
+        const unpassedPrior = PRIOR_CHAPTER_IDS.find(pid => !(gates[pid] && gates[pid].passed));
+        const cumPassed = Boolean(cumGates[CHAPTER_ID] && cumGates[CHAPTER_ID].passed);
+
+        if (unpassedPrior || !cumPassed) {
+          const titleEl = document.getElementById('pre-lock-title');
+          const bodyEl = document.getElementById('pre-lock-body');
+          const btnEl = document.getElementById('pre-lock-action-btn');
+
+          if (unpassedPrior) {
+            const labelMap = { ch1: 'Ch. 1', ch2: 'Ch. 2', ch3: 'Ch. 3' };
+            const blk = labelMap[unpassedPrior] || unpassedPrior.toUpperCase();
+            titleEl.textContent = `Chapter 4 Locked — Complete ${blk} First`;
+            bodyEl.innerHTML = `In Strict Cumulative Gate Mode, finish <strong>${blk}</strong> (85%+ Chapter Quiz) and pass <strong>Chapter 4&rsquo;s Ch. 1&ndash;Ch. 3 Cumulative Quiz (85%+)</strong> to unlock Biomechanics.`;
+            btnEl.textContent = 'Return to Study Schedule \u2192';
+            btnEl.onclick = goToStudySchedule;
+          } else {
+            titleEl.textContent = 'Unlock Chapter 4 via Ch. 1\u2013Ch. 3 Cumulative Quiz';
+            bodyEl.innerHTML = 'All prior chapters (Ch. 1&ndash;Ch. 3) are complete! Score <strong>85%+</strong> on the stratified <strong>Ch. 1&ndash;Ch. 3 Cumulative Spiral Quiz</strong> to unlock Chapter 4: Biomechanics.';
+            btnEl.textContent = 'Take Ch. 1\u2013Ch. 3 Cumulative Unlock Quiz \u2192';
+            btnEl.onclick = goToSpiralReviewGate;
+          }
+
+          guardEl.classList.remove('hidden');
+          unlockedEl.classList.add('hidden');
+          if (tabsEl) tabsEl.classList.add('hidden');
+          return;
+        }
+      } catch (e) {}
+
+      guardEl.classList.add('hidden');
+      unlockedEl.classList.remove('hidden');
+      if (tabsEl) tabsEl.classList.remove('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadTheme();
+      loadState();
+      evaluatePreLockGuard();
+      updateTopicCounts();
+      updateMasteryBars();
+      updateGateBanner();
+      filterFlashcards();
+      renderReference();
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedMode = params.get('mode');
+      if (requestedMode === 'flashcards') {
+        switchMode('flashcards');
+      } else if (requestedMode === 'glossary' || requestedMode === 'reference') {
+        switchMode('reference');
+      } else if (requestedMode === 'quiz') {
+        switchMode('quiz');
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (
+        e.key === SHARED_MASTERY_KEY ||
+        e.key === SHARED_REVIEW_KEY ||
+        e.key === QUIZ_GATES_KEY ||
+        e.key === CUMULATIVE_GATES_KEY ||
+        e.key === CUMULATIVE_GATE_MODE_KEY ||
+        e.key === STORAGE_KEY
+      ) {
+        loadState();
+        evaluatePreLockGuard();
+        updateMasteryBars();
+        updateGateBanner();
+        if (currentMode === 'flashcards') renderFlashcard();
+        if (currentMode === 'reference') renderReference();
+      }
+    });
+
+    function loadTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    }
+
+    function loadState() {
+      const qIds = new Set(QUIZ_BANK.map(q => q.id));
+      const fcIds = new Set(FLASHCARD_DECK.map(c => c.id));
+      masteredQSet = new Set();
+      masteredFCSet = new Set();
+      extraReviewSet = new Set();
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.masteredQuestions)) {
+            parsed.masteredQuestions.forEach(id => { if (qIds.has(id)) masteredQSet.add(id); });
+          }
+          if (parsed && Array.isArray(parsed.masteredCards)) {
+            parsed.masteredCards.forEach(id => { if (fcIds.has(id)) masteredFCSet.add(id); });
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const rawShared = localStorage.getItem(SHARED_MASTERY_KEY);
+        if (rawShared) {
+          const arr = JSON.parse(rawShared);
+          if (Array.isArray(arr)) {
+            arr.forEach(id => {
+              if (fcIds.has(id)) masteredFCSet.add(id);
+              if (qIds.has(id)) masteredQSet.add(id);
+            });
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const rawRev = localStorage.getItem(SHARED_REVIEW_KEY);
+        if (rawRev) {
+          const arr = JSON.parse(rawRev);
+          if (Array.isArray(arr)) {
+            arr.forEach(id => {
+              if (fcIds.has(id) || qIds.has(id)) extraReviewSet.add(id);
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          masteredQuestions: [...masteredQSet],
+          masteredCards: [...masteredFCSet]
+        }));
+        localStorage.setItem(
+          SHARED_MASTERY_KEY,
+          JSON.stringify([...new Set([...masteredFCSet, ...masteredQSet])])
+        );
+        localStorage.setItem(
+          SHARED_REVIEW_KEY,
+          JSON.stringify([...extraReviewSet])
+        );
+      } catch (e) {
+        console.warn('Failed to save mastery state:', e);
+      }
+      updateMasteryBars();
+    }
+
+    function updateMasteryBars() {
+      const qTotal = QUIZ_BANK.length;
+      const qCount = masteredQSet.size;
+      const qPct = Math.round((qCount / qTotal) * 100);
+      document.getElementById('quiz-mastered-badge').textContent = `${qCount} / ${qTotal} Mastered (${qPct}%)`;
+      document.getElementById('quiz-mastery-bar').style.width = `${qPct}%`;
+
+      const fcTotal = FLASHCARD_DECK.length;
+      const fcCount = masteredFCSet.size;
+      const fcPct = Math.round((fcCount / fcTotal) * 100);
+      document.getElementById('fc-mastered-badge').textContent = `${fcCount} / ${fcTotal} Mastered (${fcPct}%)`;
+      document.getElementById('fc-mastery-bar').style.width = `${fcPct}%`;
+
+      const revCount = FLASHCARD_DECK.filter(c => extraReviewSet.has(c.id)).length;
+      const revBadge = document.getElementById('fc-review-badge');
+      if (revBadge) {
+        revBadge.innerHTML = `&#9733; ${revCount} Extra Review`;
+      }
+    }
+
+    function getQuizGateRecord() {
+      const fallback = { passed: false, bestScorePct: 0, lastScorePct: null, attempts: 0, passedAt: '' };
+      try {
+        const raw = localStorage.getItem(QUIZ_GATES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed[CHAPTER_ID]) {
+            return { ...fallback, ...parsed[CHAPTER_ID] };
+          }
+        }
+      } catch (e) {}
+      return fallback;
+    }
+
+    function updateGateBanner() {
+      const gate = getQuizGateRecord();
+      const textEl = document.getElementById('gate-status-text');
+      const pillEl = document.getElementById('gate-status-pill');
+      if (!textEl || !pillEl) return;
+
+      if (gate.passed) {
+        textEl.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-bold">&#10003; Chapter 4 Mastery Gate Passed!</span> Best Score: <strong>${gate.bestScorePct}%</strong> across ${gate.attempts} attempt${gate.attempts === 1 ? '' : 's'}. Ch. 5&rsquo;s Cumulative Unlock Quiz is now ready!`;
+        pillEl.innerHTML = `&#10003; Passed (${gate.bestScorePct}%)`;
+        pillEl.className = 'px-2.5 py-1 rounded-full font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
+      } else if (gate.attempts > 0) {
+        textEl.innerHTML = `Current Best: <strong>${gate.bestScorePct}%</strong> (${gate.attempts} attempt${gate.attempts === 1 ? '' : 's'}). Score <strong class="text-nsca-600 dark:text-nsca-400">${PASS_THRESHOLD_PCT}%+</strong> to complete Ch. 4 &amp; unlock Ch. 5&rsquo;s Cumulative Gate.`;
+        pillEl.textContent = `Best: ${gate.bestScorePct}% • Need ${PASS_THRESHOLD_PCT}%+`;
+        pillEl.className = 'px-2.5 py-1 rounded-full font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30';
+      }
+    }
+
+    function syncChapterPassToSchedule(passedAtIso) {
+      try {
+        const raw = localStorage.getItem(SCHEDULE_TRACKER_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.chapters)) return;
+        const ch = parsed.chapters.find(c => c.id === CHAPTER_ID);
+        if (!ch) return;
+
+        ch.completed = true;
+        ch.manuallyUnchecked = false;
+        if (!ch.actualDate) {
+          ch.actualDate = passedAtIso;
+        }
+        if (Array.isArray(ch.subtopics)) {
+          ch.subtopicsChecked = ch.subtopics.map(() => true);
+          const prevDates = Array.isArray(ch.subtopicsDates) ? ch.subtopicsDates : [];
+          ch.subtopicsDates = ch.subtopics.map((_, idx) => prevDates[idx] || passedAtIso);
+        }
+        localStorage.setItem(SCHEDULE_TRACKER_KEY, JSON.stringify(parsed));
+      } catch (e) {}
+    }
+
+    function recordOfficialQuizAttempt(pct) {
+      const todayIso = getTodayLocalIso();
+      const prev = getQuizGateRecord();
+      const passedNow = pct >= PASS_THRESHOLD_PCT;
+      const passed = Boolean(prev.passed) || passedNow;
+      const passedAt = passed ? (prev.passedAt || todayIso) : '';
+
+      const updated = {
+        passed,
+        bestScorePct: Math.max(prev.bestScorePct || 0, pct),
+        lastScorePct: pct,
+        attempts: (prev.attempts || 0) + 1,
+        passedAt
+      };
+
+      try {
+        const raw = localStorage.getItem(QUIZ_GATES_KEY);
+        const allGates = raw ? JSON.parse(raw) : {};
+        allGates[CHAPTER_ID] = updated;
+        localStorage.setItem(QUIZ_GATES_KEY, JSON.stringify(allGates));
+      } catch (e) {}
+
+      if (passedNow) {
+        syncChapterPassToSchedule(passedAt);
+      }
+
+      updateGateBanner();
+      return updated;
+    }
+
+    function syncSpiralMissedQuestion(questionId, wasCorrect) {
+      try {
+        const uid = `${CHAPTER_ID}::${questionId}`;
+        const raw = localStorage.getItem(SPIRAL_MISSED_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(arr)) return;
+        const set = new Set(arr);
+        if (wasCorrect) {
+          if (set.delete(uid)) {
+            localStorage.setItem(SPIRAL_MISSED_KEY, JSON.stringify([...set]));
+          }
+        } else if (!set.has(uid)) {
+          set.add(uid);
+          localStorage.setItem(SPIRAL_MISSED_KEY, JSON.stringify([...set]));
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // TAB SWITCHING
+    // =========================================================================
+    function switchMode(mode) {
+      currentMode = mode;
+      ['quiz', 'flashcards', 'reference'].forEach(m => {
+        const view = document.getElementById(`view-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (m === mode) {
+          view.classList.remove('hidden');
+          tab.classList.add('bg-nsca-600', 'text-white', 'shadow-sm');
+          tab.classList.remove('text-slate-600', 'dark:text-slate-300');
+        } else {
+          view.classList.add('hidden');
+          tab.classList.remove('bg-nsca-600', 'text-white', 'shadow-sm');
+          tab.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      });
+
+      if (mode === 'flashcards') filterFlashcards();
+      if (mode === 'reference') renderReference();
+    }
+
+    // =========================================================================
+    // EXAM-STYLE QUIZ LOGIC
+    // =========================================================================
+    function updateTopicCounts() {
+      const counts = {
+        'All': QUIZ_BANK.length,
+        'Mechanical Foundations & Motion': 0,
+        'Torque, Levers, Work, Power & Energy': 0,
+        'Biomechanics of Human Movement': 0,
+        'Muscular Control of Movement': 0,
+        'Biomechanics of Resistance Exercise': 0
+      };
+      QUIZ_BANK.forEach(q => { counts[q.topic] = (counts[q.topic] || 0) + 1; });
+      Object.keys(counts).forEach(t => {
+        const el = document.getElementById(`qcount-${t}`);
+        if (el) el.textContent = `${counts[t]} questions`;
+      });
+      updateAvailableQuizPill();
+    }
+
+    function getFilteredQuestions() {
+      return QUIZ_BANK.filter(q => {
+        const topicMatch = quizConfig.topic === 'All' || q.topic === quizConfig.topic;
+        const mastMatch = !quizConfig.unmasteredOnly || !masteredQSet.has(q.id);
+        return topicMatch && mastMatch;
+      });
+    }
+
+    function updateAvailableQuizPill() {
+      const pool = getFilteredQuestions();
+      document.getElementById('available-q-pill').textContent = `${pool.length} Questions Available`;
+    }
+
+    function setQuizTopic(topic) {
+      quizConfig.topic = topic;
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        if (btn.dataset.topic === topic) {
+          btn.classList.add('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800');
+        } else {
+          btn.classList.remove('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.add('border-slate-200', 'dark:border-slate-800');
+        }
+      });
+      updateAvailableQuizPill();
+    }
+
+    function setQuizLength(len) {
+      quizConfig.length = len;
+      document.querySelectorAll('.len-btn').forEach(btn => {
+        if (String(btn.dataset.len) === String(len)) {
+          btn.classList.add('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800');
+        } else {
+          btn.classList.remove('border-nsca-500', 'bg-nsca-500/10', 'text-nsca-600', 'dark:text-nsca-400');
+          btn.classList.add('border-slate-200', 'dark:border-slate-800');
+        }
+      });
+    }
+
+    function toggleUnmasteredOnly() {
+      quizConfig.unmasteredOnly = !quizConfig.unmasteredOnly;
+      const btn = document.getElementById('unmastered-toggle-btn');
+      const knob = document.getElementById('unmastered-toggle-knob');
+      btn.setAttribute('aria-checked', String(quizConfig.unmasteredOnly));
+      if (quizConfig.unmasteredOnly) {
+        btn.classList.remove('bg-slate-300', 'dark:bg-slate-700');
+        btn.classList.add('bg-nsca-600');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+      } else {
+        btn.classList.add('bg-slate-300', 'dark:bg-slate-700');
+        btn.classList.remove('bg-nsca-600');
+        knob.classList.add('translate-x-0');
+        knob.classList.remove('translate-x-5');
+      }
+      updateAvailableQuizPill();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(customQuestions = null) {
+      isRetryMissedRun = Array.isArray(customQuestions) && customQuestions.length > 0;
+      let pool = customQuestions || getFilteredQuestions();
+      if (pool.length === 0) {
+        pool = QUIZ_BANK.filter(q => quizConfig.topic === 'All' || q.topic === quizConfig.topic);
+      }
+
+      const shuffled = shuffleArray(pool);
+      const count = isRetryMissedRun
+        ? shuffled.length
+        : (quizConfig.length === 'ALL' ? shuffled.length : Math.min(quizConfig.length, shuffled.length));
+
+      activeQuestions = shuffled.slice(0, count).map(item => {
+        const correctText = item.options[item.correct];
+        const shuffledOpts = shuffleArray(item.options);
+        return {
+          ...item,
+          shuffledOptions: shuffledOpts,
+          shuffledCorrectIndex: shuffledOpts.indexOf(correctText)
+        };
+      });
+
+      currentQIdx = 0;
+      score = 0;
+      streak = 0;
+      missedList = [];
+      topicBreakdown = {};
+
+      document.getElementById('quiz-setup').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      currentAnswered = false;
+      const q = activeQuestions[currentQIdx];
+      const total = activeQuestions.length;
+
+      document.getElementById('q-counter').textContent = `Question ${currentQIdx + 1} of ${total}`;
+      document.getElementById('q-score').textContent = score;
+      document.getElementById('q-streak').textContent = streak;
+      document.getElementById('q-progress-bar').style.width = `${((currentQIdx + 1) / total) * 100}%`;
+
+      document.getElementById('q-topic-badge').textContent = q.topic;
+      document.getElementById('q-id-label').textContent = `${q.id} • ${(q.questionType || 'applied').toUpperCase()}`;
+      document.getElementById('q-stem').textContent = q.stem;
+
+      document.getElementById('q-feedback').classList.add('hidden');
+      document.getElementById('q-next-btn').classList.add('hidden');
+
+      const optionsEl = document.getElementById('q-options');
+      optionsEl.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.shuffledOptions.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.idx = idx;
+        btn.onclick = () => selectOption(idx);
+        btn.className = 'opt-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 hover:border-nsca-500 hover:bg-nsca-500/5 transition-all flex items-start gap-3.5 group cursor-pointer';
+        btn.innerHTML = `
+          <span class="w-7 h-7 mt-0.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 group-hover:border-nsca-500 flex items-center justify-center text-xs font-bold shrink-0">
+            ${letters[idx]}
+          </span>
+          <span class="font-medium text-sm sm:text-base leading-snug">${optText}</span>
+        `;
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(chosenIdx) {
+      if (currentAnswered) return;
+      currentAnswered = true;
+
+      const q = activeQuestions[currentQIdx];
+      const isCorrect = chosenIdx === q.shuffledCorrectIndex;
+
+      if (!topicBreakdown[q.topic]) {
+        topicBreakdown[q.topic] = { correct: 0, total: 0 };
+      }
+      topicBreakdown[q.topic].total++;
+
+      if (isCorrect) {
+        score++;
+        streak++;
+        topicBreakdown[q.topic].correct++;
+        syncSpiralMissedQuestion(q.id, true);
+      } else {
+        streak = 0;
+        missedList.push(q);
+        syncSpiralMissedQuestion(q.id, false);
+      }
+
+      document.getElementById('q-score').textContent = score;
+      document.getElementById('q-streak').textContent = streak;
+
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.disabled = true;
+        const idx = Number(btn.dataset.idx);
+        if (idx === q.shuffledCorrectIndex) {
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/50');
+          btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300');
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.classList.remove('border-slate-200', 'dark:border-slate-800', 'bg-slate-50/70', 'dark:bg-slate-800/50');
+          btn.classList.add('border-rose-500', 'bg-rose-500/15', 'text-rose-700', 'dark:text-rose-300');
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const fb = document.getElementById('q-feedback');
+      const fbTitle = document.getElementById('q-feedback-title');
+      const fbRationale = document.getElementById('q-feedback-rationale');
+      const fbDistractors = document.getElementById('q-feedback-distractors');
+
+      fb.classList.remove('hidden', 'border-emerald-500/40', 'bg-emerald-500/10', 'border-rose-500/40', 'bg-rose-500/10');
+      if (isCorrect) {
+        fb.classList.add('border-emerald-500/40', 'bg-emerald-500/10');
+        fbTitle.textContent = 'Correct!';
+        fbTitle.className = 'font-bold text-base text-emerald-600 dark:text-emerald-400';
+      } else {
+        fb.classList.add('border-rose-500/40', 'bg-rose-500/10');
+        fbTitle.textContent = 'Incorrect';
+        fbTitle.className = 'font-bold text-base text-rose-600 dark:text-rose-400';
+      }
+
+      fbRationale.innerHTML = `<strong class="font-semibold">Rationale:</strong> ${q.rationale}`;
+      fbDistractors.innerHTML = `<strong class="font-semibold">Why distractors fail:</strong> ${q.distractorNote}`;
+
+      updateQuizActionButtons();
+
+      const nextBtn = document.getElementById('q-next-btn');
+      nextBtn.textContent = currentQIdx < activeQuestions.length - 1 ? 'Next Question \u2192' : 'View Exam Summary \u2192';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function updateQuizActionButtons() {
+      const q = activeQuestions[currentQIdx];
+      const masterBtn = document.getElementById('q-master-toggle');
+      const revBtn = document.getElementById('q-review-toggle');
+      const isMast = masteredQSet.has(q.id);
+      const isRev = extraReviewSet.has(q.id);
+
+      if (isMast) {
+        masterBtn.textContent = '\u2713 Mastered';
+        masterBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-emerald-500/40 bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 cursor-pointer';
+      } else {
+        masterBtn.textContent = '+ Mark Mastered';
+        masterBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-nsca-500 text-slate-600 dark:text-slate-300 cursor-pointer';
+      }
+
+      if (revBtn) {
+        if (isRev) {
+          revBtn.textContent = '\u2605 Extra Review';
+          revBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-amber-500/50 bg-amber-500/20 text-amber-600 dark:text-amber-300 cursor-pointer';
+        } else {
+          revBtn.textContent = '+ Extra Review';
+          revBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-slate-600 dark:text-slate-300 cursor-pointer';
+        }
+      }
+    }
+
+    function toggleCurrentQuestionMastered() {
+      const q = activeQuestions[currentQIdx];
+      if (masteredQSet.has(q.id)) {
+        masteredQSet.delete(q.id);
+      } else {
+        masteredQSet.add(q.id);
+        extraReviewSet.delete(q.id);
+      }
+      saveState();
+      updateQuizActionButtons();
+    }
+
+    function toggleCurrentQuestionExtraReview() {
+      const q = activeQuestions[currentQIdx];
+      if (extraReviewSet.has(q.id)) {
+        extraReviewSet.delete(q.id);
+      } else {
+        extraReviewSet.add(q.id);
+        masteredQSet.delete(q.id);
+      }
+      saveState();
+      updateQuizActionButtons();
+    }
+
+    function nextQuestion() {
+      if (currentQIdx < activeQuestions.length - 1) {
+        currentQIdx++;
+        renderQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.remove('hidden');
+
+      const total = activeQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      const neededCorrect = Math.ceil((PASS_THRESHOLD_PCT / 100) * total);
+
+      document.getElementById('summary-badge').textContent = `${pct}%`;
+      document.getElementById('summary-subtitle').textContent = `You answered ${score} out of ${total} exam questions correctly.`;
+
+      const gateBanner = document.getElementById('summary-gate-banner');
+      const continueBtn = document.getElementById('continue-schedule-btn');
+      const titleEl = document.getElementById('summary-title');
+
+      if (!isRetryMissedRun) {
+        const gateRec = recordOfficialQuizAttempt(pct);
+        if (pct >= PASS_THRESHOLD_PCT) {
+          titleEl.textContent = 'Chapter 4 Mastery Gate Passed!';
+          gateBanner.className = 'mt-3 p-3.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-semibold';
+          gateBanner.innerHTML = `&#10003; Scored <strong>${pct}%</strong> (${PASS_THRESHOLD_PCT}%+ required)! Chapter 4 is stamped complete and Chapter 5&rsquo;s Cumulative Unlock Quiz is now available.`;
+        } else {
+          titleEl.textContent = 'Keep Going — Unlimited Retakes!';
+          gateBanner.className = 'mt-3 p-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-semibold';
+          gateBanner.innerHTML = `Need <strong>${PASS_THRESHOLD_PCT}%+</strong> (${neededCorrect}/${total} correct) on an official quiz to pass Chapter 4. Best so far: <strong>${gateRec.bestScorePct}%</strong>.`;
+        }
+        if (gateRec.passed) {
+          continueBtn.classList.remove('hidden');
+        } else {
+          continueBtn.classList.add('hidden');
+        }
+      } else {
+        titleEl.textContent = 'Missed-Question Drill Complete!';
+        gateBanner.className = 'mt-3 p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-semibold';
+        gateBanner.textContent = 'Missed-item drills sharpen retention without altering your official 85% gate attempt count.';
+        if (getQuizGateRecord().passed) {
+          continueBtn.classList.remove('hidden');
+        } else {
+          continueBtn.classList.add('hidden');
+        }
+      }
+
+      const breakdownEl = document.getElementById('summary-breakdown');
+      breakdownEl.innerHTML = '';
+      Object.keys(topicBreakdown).forEach(topic => {
+        const st = topicBreakdown[topic];
+        const tPct = Math.round((st.correct / st.total) * 100);
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800';
+        card.innerHTML = `
+          <div class="text-xs font-semibold text-slate-400 truncate" title="${topic}">${topic}</div>
+          <div class="text-xl font-extrabold mt-1 text-nsca-600 dark:text-nsca-400">${tPct}%</div>
+          <div class="text-xs text-slate-500 mt-0.5">${st.correct} / ${st.total} correct</div>
+        `;
+        breakdownEl.appendChild(card);
+      });
+
+      const missedSection = document.getElementById('missed-section');
+      const missedListEl = document.getElementById('missed-list');
+      const retryBtn = document.getElementById('retry-missed-btn');
+
+      if (missedList.length === 0) {
+        missedSection.classList.add('hidden');
+        retryBtn.classList.add('hidden');
+      } else {
+        missedSection.classList.remove('hidden');
+        retryBtn.classList.remove('hidden');
+        document.getElementById('missed-count-btn').textContent = missedList.length;
+        missedListEl.innerHTML = '';
+
+        missedList.forEach(item => {
+          const correctOpt = item.options[item.correct];
+          const div = document.createElement('div');
+          div.className = 'p-4 rounded-xl bg-rose-500/5 border border-rose-500/20 text-sm space-y-1.5';
+          div.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold text-rose-500">${item.id} &bull; ${item.topic}</span>
+            </div>
+            <p class="font-semibold text-slate-900 dark:text-slate-100">${item.stem}</p>
+            <p class="text-xs sm:text-sm text-emerald-600 dark:text-emerald-400 font-semibold">&#10003; Correct: ${correctOpt}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400">${item.rationale}</p>
+          `;
+          missedListEl.appendChild(div);
+        });
+      }
+    }
+
+    function retryMissedQuestions() {
+      if (missedList.length > 0) {
+        startQuiz([...missedList]);
+      }
+    }
+
+    function quitQuiz() {
+      resetQuizToSetup();
+    }
+
+    function resetQuizToSetup() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.add('hidden');
+      document.getElementById('quiz-setup').classList.remove('hidden');
+      updateAvailableQuizPill();
+    }
+
+    // =========================================================================
+    // ACTIVE RECALL FLASHCARDS LOGIC (WITH ★ EXTRA REVIEW)
+    // =========================================================================
+    function filterFlashcards() {
+      const cat = document.getElementById('fc-category-filter').value;
+      const status = document.getElementById('fc-status-filter').value;
+
+      filteredDeck = FLASHCARD_DECK.filter(card => {
+        const catMatch = cat === 'All' || card.category === cat;
+        const isMast = masteredFCSet.has(card.id);
+        const isRev = extraReviewSet.has(card.id);
+        let statusMatch = true;
+        if (status === 'mastered') statusMatch = isMast;
+        else if (status === 'extra_review') statusMatch = isRev;
+        else if (status === 'unmastered') statusMatch = !isMast;
+        else if (status === 'needs_work' || status === 'review') statusMatch = !isMast || isRev;
+        return catMatch && statusMatch;
+      });
+
+      fcIdx = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      filteredDeck = shuffleArray(filteredDeck);
+      fcIdx = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const emptyEl = document.getElementById('fc-empty-state');
+      const stageEl = document.getElementById('fc-stage');
+      const controlsEl = document.getElementById('fc-controls');
+      const counterEl = document.getElementById('fc-counter');
+
+      if (filteredDeck.length === 0) {
+        emptyEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        controlsEl.classList.add('hidden');
+        counterEl.textContent = '0 / 0';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+      controlsEl.classList.remove('hidden');
+
+      const card = filteredDeck[fcIdx];
+      const cardEl = document.getElementById('fc-card');
+
+      if (isFlipped) {
+        cardEl.classList.add('rotate-y-180');
+      } else {
+        cardEl.classList.remove('rotate-y-180');
+      }
+
+      counterEl.textContent = `${fcIdx + 1} / ${filteredDeck.length}`;
+      document.getElementById('fc-front-cat').textContent = card.category;
+      document.getElementById('fc-term').textContent = card.term;
+      document.getElementById('fc-back-term').textContent = card.term;
+      document.getElementById('fc-back-cat').textContent = card.category;
+      document.getElementById('fc-definition').textContent = card.definition;
+      document.getElementById('fc-context').textContent = card.context;
+
+      const isMastered = masteredFCSet.has(card.id);
+      const isExtraReview = extraReviewSet.has(card.id);
+      const statusBadge = document.getElementById('fc-front-status');
+      const masterBtn = document.getElementById('fc-master-btn');
+      const reviewBtn = document.getElementById('fc-review-btn');
+
+      if (isExtraReview) {
+        statusBadge.textContent = '\u2605 Extra Review';
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/40';
+      } else if (isMastered) {
+        statusBadge.textContent = '\u2713 Mastered';
+        statusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+      } else {
+        statusBadge.textContent = 'Needs Work';
+        statusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500';
+      }
+
+      if (reviewBtn) {
+        if (isExtraReview) {
+          reviewBtn.textContent = '\u2605 Extra Review (On)';
+          reviewBtn.className = 'py-3.5 px-4 rounded-xl bg-amber-500 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+        } else {
+          reviewBtn.textContent = '\u2605 Extra Review';
+          reviewBtn.className = 'py-3.5 px-4 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+        }
+      }
+
+      if (isMastered) {
+        masterBtn.textContent = '\u2713 Mastered (Undo)';
+        masterBtn.className = 'py-3.5 px-4 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+      } else {
+        masterBtn.textContent = '\u2713 Mark Mastered';
+        masterBtn.className = 'py-3.5 px-4 rounded-xl bg-emerald-600/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer';
+      }
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      renderFlashcard();
+    }
+
+    function nextCard() {
+      if (filteredDeck.length === 0) return;
+      isFlipped = false;
+      fcIdx = (fcIdx + 1) % filteredDeck.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (filteredDeck.length === 0) return;
+      isFlipped = false;
+      fcIdx = (fcIdx - 1 + filteredDeck.length) % filteredDeck.length;
+      renderFlashcard();
+    }
+
+    function toggleFlashcardMastered() {
+      if (filteredDeck.length === 0) return;
+      const card = filteredDeck[fcIdx];
+      if (masteredFCSet.has(card.id)) {
+        masteredFCSet.delete(card.id);
+      } else {
+        masteredFCSet.add(card.id);
+        extraReviewSet.delete(card.id);
+      }
+      saveState();
+      renderFlashcard();
+    }
+
+    function toggleFlashcardExtraReview() {
+      if (filteredDeck.length === 0) return;
+      const card = filteredDeck[fcIdx];
+      if (extraReviewSet.has(card.id)) {
+        extraReviewSet.delete(card.id);
+      } else {
+        extraReviewSet.add(card.id);
+        masteredFCSet.delete(card.id);
+      }
+      saveState();
+      renderFlashcard();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (currentMode === 'flashcards') {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipCard();
+        } else if (e.code === 'ArrowRight') {
+          e.preventDefault();
+          nextCard();
+        } else if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          prevCard();
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          toggleFlashcardExtraReview();
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          toggleFlashcardMastered();
+        }
+      }
+    });
+
+    // =========================================================================
+    // REFERENCE & TABLES VIEW
+    // =========================================================================
+    function renderReference() {
+      const query = document.getElementById('ref-search').value.toLowerCase().trim();
+      const cat = document.getElementById('ref-cat-filter').value;
+      const listEl = document.getElementById('ref-list');
+
+      const matches = FLASHCARD_DECK.filter(item => {
+        const catMatch = cat === 'All' || item.category === cat;
+        const textMatch = !query ||
+          item.term.toLowerCase().includes(query) ||
+          item.definition.toLowerCase().includes(query) ||
+          item.context.toLowerCase().includes(query);
+        return catMatch && textMatch;
+      });
+
+      listEl.innerHTML = '';
+
+      if (matches.length === 0) {
+        listEl.innerHTML = `<div class="p-8 text-center text-sm text-slate-500 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">No matching biomechanics terms found.</div>`;
+        return;
+      }
+
+      matches.forEach(item => {
+        const isMast = masteredFCSet.has(item.id);
+        const isRev = extraReviewSet.has(item.id);
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-nsca-500/40 transition-colors';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${item.term}</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-nsca-500/15 text-nsca-600 dark:text-nsca-400">${item.category}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleRefReview('${item.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${isRev ? 'border-amber-500/50 bg-amber-500/20 text-amber-600 dark:text-amber-300' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:border-amber-500'}">
+                ${isRev ? '\u2605 Extra Review' : '+ Extra Review'}
+              </button>
+              <button onclick="toggleRefMaster('${item.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${isMast ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:border-nsca-500'}">
+                ${isMast ? '\u2713 Mastered' : 'Mark Mastered'}
+              </button>
+            </div>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-2">${item.definition}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"><span class="font-semibold text-nsca-600 dark:text-nsca-400">Training &amp; Exam Application:</span> ${item.context}</p>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function toggleRefMaster(id) {
+      if (masteredFCSet.has(id)) {
+        masteredFCSet.delete(id);
+      } else {
+        masteredFCSet.add(id);
+        extraReviewSet.delete(id);
+      }
+      saveState();
+      renderReference();
+    }
+
+    function toggleRefReview(id) {
+      if (extraReviewSet.has(id)) {
+        extraReviewSet.delete(id);
+      } else {
+        extraReviewSet.add(id);
+        masteredFCSet.delete(id);
+      }
+      saveState();
+      renderReference();
+    }
+  </script>
+</body>
+</html>

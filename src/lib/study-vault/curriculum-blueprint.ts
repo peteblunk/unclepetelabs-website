@@ -91,7 +91,7 @@ export const NSCA_CURRICULUM_LABS: ChapterLabBlueprint[] = [
     domains: ['Foundations'],
     priority: false,
     targetDate: '2026-12-11',
-    expectedStandaloneFilename: 'nsca_cpt_chapter_4_vocabulary_quiz_flashcards.html',
+    expectedStandaloneFilename: 'nsca_cpt_chapter_4_biomechanics_study_suite.html',
     passThresholdPct: 85,
     sections: [
       'Mechanical Foundations',
